@@ -21,4 +21,4 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Any static host works. Live on GitHub Pages: https://aanandkarthikeyan.github.io/mudra-design-system/
+Any static host works. Live on GitHub Pages: https://aanandkarthikeyan.github.io/mudra-ds/
