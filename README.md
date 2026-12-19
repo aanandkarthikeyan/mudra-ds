@@ -1,3 +1,5 @@
+<img src="brand/mudra-lockup-sanskrit.svg" alt="Mudra" height="48">
+
 # Mudra
 
 A design system built for people and for AI. Foundations, 70+ components, patterns, and a full AI section (prompt input, streaming messages, citations, agent controls and a customizable chatbot widget), each with light and dark themes and mobile previews.
