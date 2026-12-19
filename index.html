@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudra</title>
+<meta name="claude:search" content="A documentation website for Mudra, a design system by AK, in the style of Ant Design or Material docs. A left navigation lists foundations, components and patterns; each page shows live, interactive component states in light and dark themes at web and mobile widths, with usage guidelines, accessibility notes, props and design tokens. Covers colours, typography, icons, forms, cards with slots, tables, charts, overlays, navigation, banners and illustrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<header class="s-top">
+  <button class="s-iconbtn s-menu" id="menuBtn" aria-label="Open navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="s-logo" href="#overview"><span class="s-mark">M</span><b>Mudra</b></a>
+</header>
+<div class="s-wrap">
+  <aside class="s-side" id="side">
+    <div class="s-brand">
+      <a class="s-logo" href="#overview"><span class="s-mark">M</span><b>Mudra</b><span class="s-ver">1.0</span></a>
+      <button class="s-iconbtn" id="modeBtn" aria-label="Toggle light or dark theme"></button>
+    </div>
+    <div class="s-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the design system">
+      <kbd>/</kbd>
+      <div class="s-res" id="qres" role="listbox"></div>
+    </div>
+    <nav class="s-nav" id="nav" aria-label="Design system pages"></nav>
+  </aside>
+  <div class="s-scrim"></div>
+  <main class="s-main" id="main" tabindex="-1"><p style="color:#6b7385">Loading the design system…</p></main>
+  <aside class="s-toc" id="toc" aria-label="On this page"></aside>
+</div>
+<script src="icons.js"></script>
+<script src="tokens.js"></script>
+<script src="core.js"></script>
+<script src="pages-motion.js"></script>
+<script src="pages-foundations.js"></script>
+<script src="pages-forms.js"></script>
+<script src="pages-display.js"></script>
+<script src="pages-sheets.js"></script>
+<script src="pages-more.js"></script>
+<script src="pages-ai.js"></script>
+<script src="pages-specs.js"></script>
+<script>boot();</script>
+</body>
+</html>
