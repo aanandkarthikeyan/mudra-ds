@@ -1104,3 +1104,56 @@ table.doc td{border-bottom:1px solid var(--border-subtle);padding:11px 12px}
 /* v5: hero shows the whole phone, never a cropped top half */
 .hero-stage{max-height:none;padding:28px 16px}
 .hero-stage .phone{zoom:.56;margin-bottom:0}
+/* v6: announcement bar keeps dismiss top-right at every width */
+.ann{flex-wrap:nowrap;align-items:flex-start;gap:12px}
+.ann>span{flex:1;min-width:0;padding-left:28px;line-height:20px}
+.ann .x{flex:none;margin-left:0;padding:2px;align-self:flex-start}
+.demo.mobile .ann>span,.phone .ann>span{text-align:left;padding-left:0}
+@media (max-width:600px){.ann>span{text-align:left;padding-left:0}}
+/* v6 mobile: comparison table fits a phone, all plans visible */
+.demo.mobile .cmp,.phone .cmp{min-width:0;table-layout:fixed;font-size:13px}
+.demo.mobile .cmp th,.demo.mobile .cmp td{padding:10px 4px}
+.demo.mobile .cmp th:first-child,.demo.mobile .cmp td:first-child{width:36%;padding-left:8px}
+.demo.mobile .cmp thead th{padding:14px 4px}
+.demo.mobile .cmp .pl{font-size:13px}.demo.mobile .cmp .pr{font-size:20px}.demo.mobile .cmp .pr small{font-size:11px}
+.demo.mobile .cmp .cmp-ds,.demo.mobile .cmp .cmp-pn{display:none}
+.demo.mobile .cmp .cmp-bd{font-size:10px;padding:0 6px;white-space:nowrap}
+.demo.mobile .cmp .btn{margin-top:8px;padding:0 6px}
+.demo.mobile .cmp .grp td{padding:6px 8px}
+@media (max-width:600px){.cmp{min-width:0;table-layout:fixed;font-size:13px}.cmp th,.cmp td{padding:10px 4px}.cmp th:first-child,.cmp td:first-child{width:36%;padding-left:8px}.cmp thead th{padding:14px 4px}.cmp .pr{font-size:20px}.cmp .cmp-ds,.cmp .cmp-pn{display:none}.cmp .cmp-bd{font-size:10px;padding:0 6px}.cmp .btn{margin-top:8px;padding:0 6px}}
+/* plan headers line up: the "Most popular" badge floats above, never pushes the column down */
+.cmp thead th{padding-top:40px}
+.cmp thead br{display:none}
+.cmp .cmp-bd{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0!important;white-space:nowrap}
+.demo.mobile .cmp thead th{padding-top:34px}
+.demo.mobile .cmp .cmp-bd{top:8px}
+@media (max-width:600px){.cmp thead th{padding-top:34px}.cmp .cmp-bd{top:8px}}
+.cmp .btn{gap:0}.cmp .cmp-pn{margin-left:.3em}
+.cmp thead th{border-top:3px solid transparent}
+
+/* v6 banners in the phone-width preview, same as real phones */
+.demo.mobile .ban.lg,.phone .ban.lg{flex-direction:column-reverse;align-items:flex-start;text-align:left;min-height:0;padding:24px;gap:16px}
+.demo.mobile .ban.lg h3,.phone .ban.lg h3{font-size:26px}
+.demo.mobile .ban.lg p,.phone .ban.lg p{font-size:15px}
+.demo.mobile .ban.lg .art,.phone .ban.lg .art{max-width:160px;flex:none;align-self:flex-start}
+.demo.mobile .ban.md,.phone .ban.md{flex-direction:column;align-items:flex-start;padding:20px}
+.demo.mobile .ban.md .art,.phone .ban.md .art{display:none}
+@media(max-width:600px){.ban.lg{padding:24px;gap:16px}.ban.lg h3{font-size:26px}.ban.lg .art{max-width:160px}}
+.ban.xs .art{align-self:flex-start}
+.ban.xs a{white-space:nowrap}
+
+/* v6 avatar group: tinted avatars sit on a solid disc so overlaps never show through */
+.av{--avbg:var(--primary-subtle)}
+.av.c2{--avbg:var(--secondary-subtle)}.av.c3{--avbg:var(--success-subtle)}.av.c4{--avbg:var(--warning-subtle)}.av.c5{--avbg:var(--error-subtle)}.av.more{--avbg:var(--bg-hover)}
+.av-group .av:not(.img):not(.img2):not(.img3){background:linear-gradient(var(--avbg),var(--avbg)),var(--bg-surface)}
+.av-group .av{box-shadow:0 0 0 2px var(--av-ring,var(--bg-surface))}
+.av-group .av{margin-left:calc(var(--s)*-.2)}.av-group .av:first-child{margin-left:0}
+@media (max-width:600px){
+  .cmp .pr{font-size:20px}.cmp .pr small{font-size:11px}.cmp .pl{font-size:13px}
+  .demo-bar{flex-wrap:nowrap}.demo-bar .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .demo-bar>*:not(.t){flex:none}
+}
+.demo.mobile .cmp th:first-child,.demo.mobile .cmp td:first-child{width:34%}
+.demo.mobile .cmp td{font-size:12px}.demo.mobile .cmp td:not(:first-child){padding-left:2px;padding-right:2px}
+@media (max-width:600px){.cmp th:first-child,.cmp td:first-child{width:34%}.cmp td{font-size:12px}.cmp td:not(:first-child){padding-left:2px;padding-right:2px}}
+.cal-g button.mute{color:var(--text-tertiary)}
