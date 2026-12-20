@@ -65,14 +65,14 @@ const MOTION = {
 };
 /* Type scale. size/line-height in px, weight, tracking in em. Mobile overrides apply below 600px. */
 const TYPE = [
-  ['display/lg',56,64,300,-0.02,'Hero headlines on marketing pages',40,48],
-  ['display/md',44,52,300,-0.02,'Section heroes, empty landing states',34,42],
-  ['heading/h1',36,44,300,-0.015,'Page title, one per page',30,38],
-  ['heading/h2',30,38,300,-0.01,'Major sections',26,34],
-  ['heading/h3',24,32,300,-0.005,'Sub-sections, card groups',22,30],
-  ['heading/h4',20,28,300,0,'Card titles, modal titles',20,28],
-  ['heading/h5',18,26,400,0,'Small group titles',18,26],
-  ['heading/h6',16,24,400,0,'List headers, form sections',16,24],
+  ['display/lg',56,64,400,-0.02,'Hero headlines on marketing pages',40,48],
+  ['display/md',44,52,400,-0.02,'Section heroes, empty landing states',34,42],
+  ['heading/h1',36,44,400,-0.015,'Page title, one per page',30,38],
+  ['heading/h2',30,38,400,-0.01,'Major sections',26,34],
+  ['heading/h3',24,32,400,-0.005,'Sub-sections, card groups',22,30],
+  ['heading/h4',20,28,400,0,'Card titles, modal titles',20,28],
+  ['heading/h5',18,26,500,0,'Small group titles',18,26],
+  ['heading/h6',16,24,500,0,'List headers, form sections',16,24],
   ['body/lg',18,28,400,0,'Intros and long-form reading',17,26],
   ['body/md',16,24,400,0,'Default body copy',16,24],
   ['body/sm',14,20,400,0,'Dense UI, tables, helper text',14,20],
