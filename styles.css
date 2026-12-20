@@ -1246,3 +1246,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .dl:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
 .dl>svg{color:var(--primary-text);flex:none}.dl b{display:block;font-size:14px;font-weight:600}.dl small{display:block;font-size:12.5px;color:var(--text-tertiary)}
 .dl:first-child{border-color:var(--primary-default);background:var(--primary-subtle)}
+/* v7 blue logo tile (AK's pick) */
+.s-mark,.s-mark.has-mk{background:var(--blue-600);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(37,99,235,.3)}
