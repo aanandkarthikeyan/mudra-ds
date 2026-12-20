@@ -1318,3 +1318,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @container (max-width:900px){.topbar nav a:nth-child(n+4){display:none}}@container (max-width:720px){.topbar nav a:nth-child(n+3){display:none}}
 @container (max-width:560px){.topbar nav,.topbar .sp{display:none}.topbar .ctl.search{flex:1 1 auto;min-width:0}.topbar .brand{font-size:0;gap:0}}
 @media (max-width:600px){.topbar .brand{font-size:0;gap:0}}
+
+/* v9 type pairing: Literata Light headings, Inter body (AK, 2026-12-20) */
+body{font-family:var(--font-body)}
+:is(h1,h2,h3,h4,h5,h6,.p-title,.ptitle,.slot-header .tt,.cover h1){font-family:var(--font-heading)!important;font-weight:300!important;font-optical-sizing:auto;letter-spacing:-.01em!important;font-feature-settings:normal}
+:is(h1,.p-title,.cover h1){letter-spacing:-.018em!important}
+:is(h5,h6){font-weight:400!important;letter-spacing:0!important}
+.tp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tp-card{border:1px solid var(--border-default);border-radius:var(--radius-lg);padding:24px;background:var(--bg-surface);display:flex;flex-direction:column;gap:4px}
+.tp-aa{font-size:72px;line-height:1;margin-bottom:14px;color:var(--text-primary)}
+.tp-card b{font-size:16px;font-weight:600}.tp-card small{font-size:13px;color:var(--text-tertiary)}
+.tp-card p{font-size:20px;line-height:28px;margin:14px 0 12px;color:var(--text-secondary)}
+.tp-card code{align-self:flex-start;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--bg-surface-sunken);color:var(--text-secondary)}
+.tp-weights{display:flex;flex-wrap:wrap;gap:40px}.tp-weights>div>small{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px}
+@media (max-width:600px){.tp-pair{grid-template-columns:1fr}.tp-aa{font-size:56px}.tp-card{padding:20px}}

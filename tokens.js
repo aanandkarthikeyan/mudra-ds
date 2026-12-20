@@ -65,14 +65,14 @@ const MOTION = {
 };
 /* Type scale. size/line-height in px, weight, tracking in em. Mobile overrides apply below 600px. */
 const TYPE = [
-  ['display/lg',56,64,700,-0.02,'Hero headlines on marketing pages',40,48],
-  ['display/md',44,52,700,-0.02,'Section heroes, empty landing states',34,42],
-  ['heading/h1',36,44,700,-0.02,'Page title, one per page',30,38],
-  ['heading/h2',30,38,600,-0.015,'Major sections',26,34],
-  ['heading/h3',24,32,600,-0.01,'Sub-sections, card groups',22,30],
-  ['heading/h4',20,28,600,-0.01,'Card titles, modal titles',20,28],
-  ['heading/h5',18,26,600,0,'Small group titles',18,26],
-  ['heading/h6',16,24,600,0,'List headers, form sections',16,24],
+  ['display/lg',56,64,300,-0.02,'Hero headlines on marketing pages',40,48],
+  ['display/md',44,52,300,-0.02,'Section heroes, empty landing states',34,42],
+  ['heading/h1',36,44,300,-0.015,'Page title, one per page',30,38],
+  ['heading/h2',30,38,300,-0.01,'Major sections',26,34],
+  ['heading/h3',24,32,300,-0.005,'Sub-sections, card groups',22,30],
+  ['heading/h4',20,28,300,0,'Card titles, modal titles',20,28],
+  ['heading/h5',18,26,400,0,'Small group titles',18,26],
+  ['heading/h6',16,24,400,0,'List headers, form sections',16,24],
   ['body/lg',18,28,400,0,'Intros and long-form reading',17,26],
   ['body/md',16,24,400,0,'Default body copy',16,24],
   ['body/sm',14,20,400,0,'Dense UI, tables, helper text',14,20],
@@ -100,7 +100,10 @@ function themeBlock(mode){
   out += `--shadow-color-scale:${mode==='dark'?2.2:1};`;
   return out;
 }
+const FONTS = { heading: '"Literata", Georgia, "Times New Roman", serif', body: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif', mono: '"JetBrains Mono", ui-monospace, Menlo, monospace' };
 let css = ':root{';
+for (const k in FONTS) css += `--font-${k}:${FONTS[k]};`;
+TYPE.forEach(t => { const n = t[0].replace('/', '-'); css += `--type-${n}-size:${t[1]}px;--type-${n}-line:${t[2]}px;--type-${n}-weight:${t[3]};`; });
 for (const f in PRIM) for (const s in PRIM[f]) css += `--${f}-${s}:${PRIM[f][s]};`;
 for (const k in SPACE) css += `--space-${String(k).replace('.','_')}:${SPACE[k]}px;`;
 for (const k in RADIUS) css += `--radius-${k}:${RADIUS[k]}px;`;
@@ -122,5 +125,5 @@ const hex2rgb = h => { h=h.replace('#',''); return [0,2,4].map(i=>parseInt(h.sli
 const lum = h => { const [r,g,b]=hex2rgb(h).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4); return .2126*r+.7152*g+.0722*b; };
 const contrast = (a,b) => { const L1=lum(a),L2=lum(b); return (Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05); };
 
-window.DS = {PRIM,SEM,VIZ,SPACE,RADIUS,BORDER,SHADOW,MOTION,TYPE,BREAKPOINTS,ref,cssName,contrast};
+window.DS = {FONTS,PRIM,SEM,VIZ,SPACE,RADIUS,BORDER,SHADOW,MOTION,TYPE,BREAKPOINTS,ref,cssName,contrast};
 }
