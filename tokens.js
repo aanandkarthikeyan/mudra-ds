@@ -18,7 +18,7 @@ const SEM = {
   light: {
     'bg/canvas':'neutral.50', 'bg/surface':'neutral.0', 'bg/surface-sunken':'neutral.50', 'bg/surface-raised':'neutral.0', 'bg/hover':'neutral.100', 'bg/pressed':'neutral.200', 'bg/inverse':'neutral.900', 'bg/disabled':'neutral.100', 'bg/overlay':'rgba(11,13,17,.48)',
     'text/primary':'neutral.900', 'text/secondary':'neutral.600', 'text/tertiary':'neutral.500', 'text/disabled':'neutral.400', 'text/inverse':'neutral.0', 'text/on-color':'neutral.0', 'text/brand':'blue.700', 'text/link':'blue.700',
-    'border/subtle':'neutral.100', 'border/default':'neutral.200', 'border/strong':'neutral.300', 'border/input':'neutral.500', 'border/focus':'blue.600',
+    'border/subtle':'neutral.100', 'border/default':'neutral.200', 'border/strong':'neutral.300', 'border/input':'neutral.200', 'border/focus':'blue.600',
     'primary/default':'blue.600', 'primary/hover':'blue.700', 'primary/pressed':'blue.800', 'primary/subtle':'blue.50', 'primary/subtle-hover':'blue.100', 'primary/text':'blue.700',
     'secondary/default':'indigo.600', 'secondary/hover':'indigo.700', 'secondary/pressed':'indigo.800', 'secondary/subtle':'indigo.50', 'secondary/text':'indigo.700',
     'success/default':'green.700', 'success/subtle':'green.50', 'success/border':'green.200', 'success/text':'green.700',
@@ -29,7 +29,7 @@ const SEM = {
   dark: {
     'bg/canvas':'neutral.950', 'bg/surface':'neutral.900', 'bg/surface-sunken':'neutral.950', 'bg/surface-raised':'neutral.850', 'bg/hover':'neutral.800', 'bg/pressed':'neutral.700', 'bg/inverse':'neutral.50', 'bg/disabled':'neutral.850', 'bg/overlay':'rgba(0,0,0,.64)',
     'text/primary':'neutral.50', 'text/secondary':'neutral.300', 'text/tertiary':'neutral.400', 'text/disabled':'neutral.600', 'text/inverse':'neutral.900', 'text/on-color':'neutral.0', 'text/brand':'blue.400', 'text/link':'blue.400',
-    'border/subtle':'neutral.850', 'border/default':'neutral.800', 'border/strong':'neutral.700', 'border/input':'neutral.500', 'border/focus':'blue.400',
+    'border/subtle':'neutral.850', 'border/default':'neutral.800', 'border/strong':'neutral.700', 'border/input':'neutral.700', 'border/focus':'blue.400',
     'primary/default':'blue.600', 'primary/hover':'blue.700', 'primary/pressed':'blue.800', 'primary/subtle':'rgba(59,130,246,.16)', 'primary/subtle-hover':'rgba(59,130,246,.24)', 'primary/text':'blue.400',
     'secondary/default':'indigo.600', 'secondary/hover':'indigo.500', 'secondary/pressed':'indigo.700', 'secondary/subtle':'rgba(99,102,241,.18)', 'secondary/text':'indigo.300',
     'success/default':'green.700', 'success/subtle':'rgba(34,197,94,.14)', 'success/border':'rgba(34,197,94,.32)', 'success/text':'green.400',
