@@ -1,5 +1,5 @@
 /* Mudra — docs engine: helpers, page registry, router, nav, search, interactive behaviours. */
-const I = (n, s = 20, cls = '') => `<svg class="i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const I = (n, s = 20, cls = '') => `<svg class="i ${cls}" data-i="${n}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PAGES = [];
 const GROUPS = [];
@@ -158,7 +158,7 @@ function route() {
   const p = PAGES.find(x => x.id === id) || PAGES[0];
   const same = curPage === p;
   curPage = p; curTab = tab; demoN = 0;
-  main.innerHTML = renderPage(p, tab); { const nc = document.getElementById('pagecount'); if (nc) nc.textContent = PAGES.length; }
+  main.innerHTML = renderPage(p, tab); nameControls(main); { const nc = document.getElementById('pagecount'); if (nc) nc.textContent = PAGES.length; }
   document.title = (p.id === 'overview' ? 'Mudra' : p.title + ' · Mudra');
   buildNav(); buildToc(); watchToc();
   const on = navEl.querySelector('a.on'); if (on && !same) { const r = on.getBoundingClientRect(), nr = navEl.getBoundingClientRect(); if (r.top < nr.top || r.bottom > nr.bottom) on.scrollIntoView({ block: 'center' }); }
@@ -431,4 +431,20 @@ function boot() {
   const nc = document.getElementById('pagecount'); if (nc) nc.textContent = PAGES.length;
   route();
   matchMedia('(max-width:960px)').addEventListener('change', buildNav);
+}
+
+/* Accessible names for demo controls: icon-only buttons get a name from their icon, fields from their label */
+const ICON_NAMES = { ArrowLeft01: 'Previous', ArrowRight01: 'Next', Search01: 'Search', Heart: 'Like', Comment01: 'Comment', Share01: 'Share', MinusSign: 'Decrease', PlusSign: 'Increase', Home01: 'Home', Cancel01: 'Close', MoreHorizontal: 'More options', MoreVertical: 'More options', Delete02: 'Delete', Edit02: 'Edit', Copy01: 'Copy', Settings01: 'Settings', Notification01: 'Notifications', Menu01: 'Menu' };
+function nameControls(root) {
+  root.querySelectorAll('button, a[href], [role=button]').forEach(el => {
+    if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.textContent.trim()) return;
+    const ic = el.querySelector('svg[data-i]'); if (!ic) return;
+    const n = ic.dataset.i; el.setAttribute('aria-label', ICON_NAMES[n] || n.replace(/\d+$/, '').replace(/([a-z])([A-Z])/g, '$1 $2'));
+  });
+  root.querySelectorAll('input, textarea, select').forEach(el => {
+    if (el.type === 'hidden' || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.closest('label') || (el.id && root.querySelector(`label[for="${el.id}"]`))) return;
+    const f = el.closest('.field, .fld, .form-row'); const lb = f && f.querySelector('label, .lbl, .label');
+    const t = (lb && lb.textContent.trim()) || el.placeholder || (el.type === 'password' ? 'Password' : el.type === 'file' ? 'Upload file' : el.tagName === 'TEXTAREA' ? 'Message' : 'Text field');
+    el.setAttribute('aria-label', t.replace(/\s*\*$/, '').replace(/\s*\(optional\)$/i, ''));
+  });
 }
