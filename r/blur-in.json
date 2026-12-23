@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "blur-in",
+ "type": "registry:component",
+ "title": "Blur into focus",
+ "description": "Letters sharpen from a soft blur, like a lens finding focus. Calm enough for a sentence.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-blur-in",
+ "files": [
+  {
+   "path": "mudra/blur-in.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/blur-in.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './blur-in.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\n/* True when the person asked their device for less motion */\nconst calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n/* Plays keyframes. With reduced motion it jumps straight to the end. */\nfunction move(el, frames, options = {}) {\n  const o = { duration: 300, easing: 'cubic-bezier(.2,0,0,1)', fill: 'both', ...options };\n  return el.animate(frames, calm() ? { duration: 1, fill: o.fill } : o);\n}\n\nfunction blurIn(root, signal) {\n  const text = root.getAttribute('aria-label');\n  root.innerHTML = text.split(' ').map(w => `<span aria-hidden=\"true\">${[...w].map(c => `<i>${c}</i>`).join('')}</span>`).join(' ');\n  const io = new IntersectionObserver(([e]) => {\n    if (!e.isIntersecting) return;\n    io.disconnect();\n    root.querySelectorAll('i').forEach((c, i) => move(c, [{ filter: 'blur(12px)', opacity: 0, transform: 'translateY(8px)' }, { filter: 'blur(0)', opacity: 1, transform: 'none' }], { duration: 600, delay: i * 22 }));\n  }, { threshold: .5 });\n  io.observe(root);\n  signal.addEventListener('abort', () => io.disconnect());\n}\n\nexport default function BlurIn({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    blurIn(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <p className={`mx-focus ${className}`} aria-label=\"A good system disappears and leaves only the work\" ref={ref} {...props}>\n      A good system disappears and leaves only the work\n    </p>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/blur-in.css",
+   "type": "registry:file",
+   "target": "components/mudra/blur-in.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-focus{--font-heading:\"Literata\", Georgia, \"Times New Roman\", serif;--text-primary:#13161c}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-focus{--text-primary:#f6f7f9}\n@supports(corner-shape:squircle){.mx-focus,.mx-focus *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-focus,.mx-focus *,.mx-focus ::before,.mx-focus ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-focus,.mx-focus *{box-sizing:border-box}\n\n.mx-focus{max-width:440px;margin:0;font:400 32px/1.3 var(--font-heading);letter-spacing:-.015em;text-align:center;color:var(--text-primary);text-wrap:balance}\n.mx-focus span{display:inline-block;white-space:nowrap}\n.mx-focus i{display:inline-block;font-style:normal}\n@media(max-width:480px){.mx-focus{font-size:27px}}\n"
+  }
+ ]
+}

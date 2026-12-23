@@ -1,0 +1,59 @@
+<!--
+title: Skeleton to fund card
+group: Fintech in motion
+motion: Reveal
+try: Press reload
+about: The skeleton has the exact shape of the card, so nothing jumps. Each part then resolves in reading order: name, value, chart.
+moves: Grey blocks cross-fade into content, the line draws, the number counts up
+timing: 1.4s of loading, then 700ms to resolve
+auto: .again
+frame: phone
+-->
+<style>
+.mx-fload{width:300px;max-width:100%;padding:18px;border:1px solid var(--border-default);border-radius:var(--radius-2xl);background:var(--bg-surface);font:500 14px/1.4 var(--font-body);color:var(--text-primary)}
+.mx-fload .head{display:flex;align-items:center;gap:12px}
+.mx-fload .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-lg);background:var(--primary-subtle);color:var(--primary-text)}
+.mx-fload .head div{flex:1}.mx-fload .head b{display:block;font-size:15px;font-weight:600}
+.mx-fload .head small{font-size:12px;color:var(--text-tertiary)}
+.mx-fload .again{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--bg-hover);color:var(--text-secondary);cursor:pointer}
+.mx-fload .again:focus-visible{outline:2px solid var(--border-focus)}
+.mx-fload .val{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px;font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mx-fload .val em{font:600 13px/1 var(--font-body);color:var(--success-text,#15803d);letter-spacing:0}
+.mx-fload svg.line{display:block;width:100%;height:72px;overflow:visible;border-radius:10px;color:var(--primary-default);transition:background .3s .2s}
+.mx-fload .line .s{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s var(--ease-standard) .25s}
+.mx-fload .line .a{fill:currentColor;opacity:.12;transition:opacity .5s .7s}
+.mx-fload [data-s]{position:relative;transition:color .3s calc(var(--i)*90ms)}
+.mx-fload [data-s]::after{content:"";position:absolute;inset:-1px;border-radius:7px;background:linear-gradient(100deg,var(--bg-hover) 35%,var(--bg-surface-sunken) 50%,var(--bg-hover) 65%) 0 0/300% 100%;opacity:0;transition:opacity .3s calc(var(--i)*90ms);pointer-events:none}
+.mx-fload.load [data-s]::after{opacity:1;transition:none;animation:mx-shim 1.2s linear infinite}
+.mx-fload.load [data-s]{color:transparent;transition:none}
+.mx-fload.load svg.line{background:var(--bg-hover)}
+.mx-fload.load .line .s{stroke-dashoffset:1;transition:none}.mx-fload.load .line .a{opacity:0;transition:none}
+.mx-fload.load .again svg{animation:mx-spin 1s linear infinite}
+@keyframes mx-shim{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes mx-spin{to{rotate:1turn}}
+</style>
+<article class="mx-fload"><div class="head"><span class="ic" data-s style="--i:0">{{ChartIncrease 22}}</span><div><b><span data-s style="--i:1">Bluechip Growth</span></b><small data-s style="--i:2">Large cap · 5 years</small></div><button class="again" aria-label="Reload">{{Refresh 18}}</button></div><div class="val"><span data-s class="num" style="--i:3">₹1,24,800</span><em data-s style="--i:4">+14.2%</em></div><svg class="line" viewBox="0 0 264 72" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 58C24 54 36 60 58 48S92 40 112 44s34-22 58-20 30 8 50-6 30-12 44-16v70H0z"/><path class="s" pathLength="1" d="M0 58C24 54 36 60 58 48S92 40 112 44s34-22 58-20 30 8 50-6 30-12 44-16"/></svg></article>
+<script>
+function fundLoading(root, signal) {
+  const num = root.querySelector('.num'), end = 124800;
+  let id;
+  const load = () => {
+    clearTimeout(id);
+    root.classList.add('load');
+    root.setAttribute('aria-busy', 'true');
+    id = setTimeout(() => {                              // your data has arrived
+      root.classList.remove('load');
+      root.removeAttribute('aria-busy');
+      const t0 = performance.now();
+      const count = t => {
+        const p = calm() ? 1 : Math.min(1, (t - t0) / 700), ease = 1 - (1 - p) ** 4;
+        num.textContent = '₹' + Math.round(end * Math.max(0, ease)).toLocaleString('en-IN');
+        if (p < 1 && !signal.aborted) requestAnimationFrame(count);
+      };
+      requestAnimationFrame(count);
+    }, 1400);
+  };
+  root.querySelector('.again').addEventListener('click', load, { signal });
+  signal.addEventListener('abort', () => clearTimeout(id));
+}
+</script>

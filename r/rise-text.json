@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "rise-text",
+ "type": "registry:component",
+ "title": "Headline that rises",
+ "description": "Words climb out from behind a hidden edge, one after another. Made for the first line on a page.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-rise-text",
+ "files": [
+  {
+   "path": "mudra/rise-text.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/rise-text.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './rise-text.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\n/* True when the person asked their device for less motion */\nconst calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n/* Plays keyframes. With reduced motion it jumps straight to the end. */\nfunction move(el, frames, options = {}) {\n  const o = { duration: 300, easing: 'cubic-bezier(.2,0,0,1)', fill: 'both', ...options };\n  return el.animate(frames, calm() ? { duration: 1, fill: o.fill } : o);\n}\n\nfunction riseText(root, signal) {\n  const text = root.textContent.trim().split(/\\s+/);\n  root.innerHTML = text.map(w => `<span><i>${w}</i></span>`).join(' ');\n  const io = new IntersectionObserver(([e]) => {\n    if (!e.isIntersecting) return;\n    io.disconnect();\n    root.querySelectorAll('i').forEach((w, i) => move(w, [{ transform: 'translateY(115%) rotate(6deg)' }, { transform: 'none' }], { duration: 700, delay: i * 70 }));\n  }, { threshold: .5 });\n  io.observe(root);\n  signal.addEventListener('abort', () => io.disconnect());\n}\n\nexport default function RiseText({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    riseText(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <h2 className={`mx-rise ${className}`} ref={ref} {...props}>\n      Money that moves the way you do\n    </h2>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/rise-text.css",
+   "type": "registry:file",
+   "target": "components/mudra/rise-text.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-rise{--font-heading:\"Literata\", Georgia, \"Times New Roman\", serif;--text-primary:#13161c}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-rise{--text-primary:#f6f7f9}\n@supports(corner-shape:squircle){.mx-rise,.mx-rise *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-rise,.mx-rise *,.mx-rise ::before,.mx-rise ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-rise,.mx-rise *{box-sizing:border-box}\n\n.mx-rise{max-width:460px;margin:0;font:400 40px/1.15 var(--font-heading);letter-spacing:-.02em;text-align:center;color:var(--text-primary);text-wrap:balance}\n.mx-rise span{display:inline-block;overflow:hidden;padding:.05em .02em .16em;margin-bottom:-.16em;vertical-align:top}\n.mx-rise i{display:inline-block;font-style:normal}\n@media(max-width:480px){.mx-rise{font-size:32px}}\n"
+  }
+ ]
+}

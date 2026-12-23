@@ -1,0 +1,36 @@
+<!--
+title: Confetti button
+group: Animated buttons
+motion: Burst
+try: Click
+about: A small party for a real win: a reward claimed, a goal reached, a first order.
+moves: 36 pieces launch, spin and fall with gravity
+timing: 1.1 to 1.7s, random per piece
+controls: size, color
+auto: .mx-party
+-->
+<style>
+/* @use btn */
+.mx-party{transition:scale .3s var(--ease-spring)}
+.mx-party:active{scale:.94}
+.mx-party i{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;pointer-events:none}
+</style>
+<button class="mx-btn mx-party">{{Gift 18}}Claim reward</button>
+<script>
+function confetti(root, signal) {
+  const colors = ['#2563eb', '#0d9488', '#f59e0b', '#db2777', '#ea580c'];
+  root.addEventListener('click', () => {
+    if (calm()) return;
+    for (let n = 0; n < 36; n++) {
+      const bit = document.createElement('i'), side = (Math.random() - .5) * 300, up = 60 + Math.random() * 120, turn = Math.random() * 900 - 450;
+      bit.style.background = colors[n % colors.length];
+      root.append(bit);
+      move(bit, [
+        { transform: 'translate(-50%,-50%) scale(0)', opacity: 1, easing: 'cubic-bezier(.1,.7,.4,1)' },
+        { transform: `translate(${side * .7}px,${-up}px) rotate(${turn / 2}deg) scale(1)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,.9,.6)' },
+        { transform: `translate(${side}px,${120 - up * .3}px) rotate(${turn}deg) scale(.8)`, opacity: 0 },
+      ], { duration: 1100 + Math.random() * 600 }).finished.then(() => bit.remove(), () => { });
+    }
+  }, { signal });
+}
+</script>

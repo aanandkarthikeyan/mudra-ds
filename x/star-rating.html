@@ -1,0 +1,33 @@
+<!--
+title: Star rating
+group: Micro-interactions
+motion: Stagger
+try: Pick a rating
+about: Stars fill one after another up to your pick, each with a small spin, and the word under them changes.
+moves: Fill, scale and a 72 degree turn
+timing: 400ms spring, 50ms apart
+auto: label:nth-of-type(4)
+-->
+<style>
+.mx-stars{border:0;margin:0;padding:0;text-align:center;font:500 14px/1.4 var(--font-body);color:var(--text-secondary)}
+.mx-stars .mx-row{display:flex;justify-content:center}
+.mx-stars label{position:relative;display:grid;padding:6px;color:var(--border-strong);cursor:pointer;border-radius:12px}
+.mx-stars label:has(:focus-visible){outline:2px solid var(--border-focus)}
+.mx-stars input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mx-stars svg{grid-area:1/1}
+.mx-stars svg:last-child{color:#f59e0b;scale:0;rotate:-72deg;transition:scale .2s,rotate .2s}
+.mx-stars label.on svg:last-child{scale:1;rotate:0deg;transition:scale .4s var(--ease-spring) calc(var(--i)*50ms),rotate .4s var(--ease-spring) calc(var(--i)*50ms)}
+.mx-stars output{display:block;height:1.4em;margin-top:6px}
+</style>
+<fieldset class="mx-stars" aria-label="Rate your experience"><div class="mx-row"><label style="--i:0"><input type="radio" name="mx-star" value="1" aria-label="1 star">{{Star 32}}{{Star 32 f}}</label><label style="--i:1"><input type="radio" name="mx-star" value="2" aria-label="2 stars">{{Star 32}}{{Star 32 f}}</label><label style="--i:2"><input type="radio" name="mx-star" value="3" aria-label="3 stars">{{Star 32}}{{Star 32 f}}</label><label style="--i:3"><input type="radio" name="mx-star" value="4" aria-label="4 stars">{{Star 32}}{{Star 32 f}}</label><label style="--i:4"><input type="radio" name="mx-star" value="5" aria-label="5 stars">{{Star 32}}{{Star 32 f}}</label></div><output>How was it?</output></fieldset>
+<script>
+function starRating(root, signal) {
+  const words = ['Poor', 'Not great', 'Okay', 'Good', 'Loved it'], out = root.querySelector('output');
+  root.addEventListener('change', e => {
+    const n = +e.target.value;
+    root.querySelectorAll('label').forEach((l, i) => l.classList.toggle('on', i < n));
+    out.textContent = words[n - 1];
+    move(out, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 250 });
+  }, { signal });
+}
+</script>

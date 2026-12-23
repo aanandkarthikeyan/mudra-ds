@@ -1,0 +1,48 @@
+<!--
+title: Download button
+group: Animated buttons
+motion: Progress
+try: Click
+about: The button becomes its own progress bar, counts up, and lands on Open.
+moves: A bar fills behind the label while the number climbs
+timing: Follows the real download
+controls: size, color
+auto: .mx-down
+-->
+<style>
+/* @use btn */
+.mx-down{--p:0;min-width:calc(var(--fs)*11.5);overflow:hidden;isolation:isolate;transition:background .3s}
+.mx-down::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mx-color);transform-origin:left;scale:var(--p) 1}
+.mx-down[data-state=busy]{background:color-mix(in srgb,var(--mx-color) 60%,#0b1220);pointer-events:none}
+.mx-down svg{transition:translate .3s}
+.mx-down:hover svg{animation:mx-nudge .7s var(--ease-standard)}
+.mx-down span{font-variant-numeric:tabular-nums}
+@keyframes mx-nudge{40%{translate:0 4px}}
+.mx-down i{display:grid}
+.mx-down .b,.mx-down[data-state=done] .a{display:none}
+.mx-down[data-state=done] .b{display:grid;animation:mx-tick .4s var(--ease-spring)}
+@keyframes mx-tick{from{scale:0}}
+</style>
+<button class="mx-btn mx-down" data-state="idle"><i class="a">{{Download01 18}}</i><i class="b">{{Tick02 18}}</i><span aria-live="polite">Statement</span></button>
+<script>
+function download(root, signal) {
+  const text = root.querySelector('span'), first = text.textContent;
+  const set = p => root.style.setProperty('--p', p);
+  root.addEventListener('click', () => {
+    if (root.dataset.state !== 'idle') return;
+    root.dataset.state = 'busy';
+    let p = 0;
+    const id = setInterval(() => {                       // use your real progress instead
+      p = Math.min(1, p + .02 + Math.random() * .06);
+      set(p);
+      text.textContent = Math.round(p * 100) + '%';
+      if (p < 1) return;
+      clearInterval(id);
+      root.dataset.state = 'done';
+      text.textContent = 'Open file';
+      setTimeout(() => { root.dataset.state = 'idle'; text.textContent = first; set(0); }, 2200);
+    }, 70);
+    signal.addEventListener('abort', () => clearInterval(id));
+  }, { signal });
+}
+</script>

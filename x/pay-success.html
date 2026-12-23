@@ -1,0 +1,41 @@
+<!--
+title: Payment sent
+group: Fintech in motion
+motion: Story
+try: Press Pay again
+about: The moment people wait for. A ring closes, the tick lands, and the receipt prints itself line by line.
+moves: Ring, tick, ripple, then the receipt slides out
+timing: 1.6s in four beats
+auto: .again
+frame: phone
+-->
+<style>
+.mx-paid{position:relative;width:280px;max-width:100%;text-align:center;font:500 14px/1.4 var(--font-body);color:var(--text-secondary)}
+.mx-paid .mx-badge{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 auto 12px;color:#16a34a}
+.mx-paid .mx-badge::before{content:"";position:absolute;inset:6px;border-radius:50%;background:currentColor;opacity:0}
+.mx-paid svg.t{position:relative}.mx-paid circle{fill:color-mix(in srgb,currentColor 14%,transparent)}
+.mx-paid h4{margin:0;font:600 26px/1.2 var(--font-body);letter-spacing:-.02em;color:var(--text-primary)}
+.mx-paid p{margin:4px 0 14px}
+.mx-paid .mx-slot{overflow:hidden;border-top:3px solid var(--border-strong);border-radius:3px;padding:0 10px}
+.mx-paid .bill{padding:14px 14px 20px;background:var(--bg-surface);box-shadow:0 0 0 1px var(--border-default);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 100%}
+.mx-paid .bill div{display:flex;justify-content:space-between;padding:5px 0}.mx-paid .bill b{color:var(--text-primary);font-weight:600}
+.mx-paid .again{height:36px;margin-top:12px;padding:0 14px;border:0;border-radius:99px;background:var(--bg-hover);color:var(--text-primary);font:600 13px/1 var(--font-body);cursor:pointer}
+.mx-paid .again:focus-visible{outline:2px solid var(--border-focus)}
+</style>
+<div class="mx-paid"><span class="mx-badge"><svg class="t" width="76" height="76" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Payment sent"><circle cx="38" cy="38" r="33" pathLength="1" stroke-dasharray="1" transform="rotate(-90 38 38)"/><path d="M24 39l10 10 19-21" pathLength="1" stroke-dasharray="1"/></svg></span><h4>₹2,500 sent</h4><p>to Meera Iyer</p><div class="mx-slot"><div class="bill"><div><span>From</span><b>HDFC ••42</b></div><div><span>Reference</span><b>MD84 2210</b></div><div><span>Time</span><b>10:42 am</b></div></div></div><button class="again">Pay again</button></div>
+<script>
+function paySuccess(root, signal) {
+  const $ = s => root.querySelector(s);
+  const play = () => {
+    const draw = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
+    move($('circle'), draw, { duration: 600 });
+    move($('.t path'), draw, { duration: 300, delay: 480 });
+    move($('.t'), [{ transform: 'none' }, { transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 380, delay: 620 });
+    $('.mx-badge').animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(1.9)', opacity: 0 }], { duration: calm() ? 1 : 800, delay: calm() ? 0 : 640, pseudoElement: '::before', easing: 'cubic-bezier(0,0,0,1)', fill: 'both' });
+    move($('h4'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 350, delay: 700 });
+    move($('p'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 820 });
+    move($('.bill'), [{ transform: 'translateY(-101%)' }, { transform: 'translateY(-58%)', offset: .35 }, { transform: 'translateY(-58%)', offset: .5 }, { transform: 'none' }], { duration: 900, delay: 900, easing: 'ease-in-out' });
+  };
+  $('.again').addEventListener('click', play, { signal });
+}
+</script>

@@ -1,0 +1,39 @@
+<!--
+title: Jelly toggle
+group: Micro-interactions
+motion: Spring
+try: Tap, or drag the knob
+about: The knob stretches as it moves and settles like jelly. You can catch it halfway.
+moves: Position, with stretch taken from its speed
+timing: Spring, stiffness 220, damping 16
+controls: color
+auto: .mx-jelly
+-->
+<style>
+.mx-jelly{--mx-color:var(--primary-default);--p:0;position:relative;width:72px;height:42px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--mx-color) calc(var(--p)*100%),var(--border-strong));cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.mx-jelly:focus-visible{outline:3px solid var(--border-focus);outline-offset:3px}
+.mx-jelly i{position:absolute;left:4px;top:4px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.25)}
+</style>
+<button class="mx-jelly" role="switch" aria-checked="false" aria-label="Autopay"><i></i></button>
+<script>
+function jellyToggle(root, signal) {
+  const knob = root.firstElementChild, room = 30;
+  let last = 0, from = null, moved = false;
+  const go = spring({ x: 0 }, p => {
+    const pull = Math.min(.32, Math.abs(p.x - last) * .07);
+    last = p.x;
+    knob.style.transform = `translateX(${p.x}px) scale(${1 + pull},${1 - pull * .7})`;
+    root.style.setProperty('--p', Math.min(1, Math.max(0, p.x / room)));
+  }, { stiffness: 220, damping: 16, signal });
+  const set = on => { root.setAttribute('aria-checked', on); go({ x: on ? room : 0 }); };
+  root.addEventListener('pointerdown', e => { from = e.clientX - last; moved = false; root.setPointerCapture(e.pointerId); }, { signal });
+  root.addEventListener('pointermove', e => {
+    if (from === null) return;
+    const x = Math.min(room + 4, Math.max(-4, e.clientX - from));
+    if (Math.abs(x - last) > 3) moved = true;
+    if (moved) go({ x });
+  }, { signal });
+  root.addEventListener('pointerup', () => { if (moved) set(last > room / 2); from = null; }, { signal });
+  root.addEventListener('click', () => { if (!moved) set(root.getAttribute('aria-checked') !== 'true'); moved = false; }, { signal });
+}
+</script>

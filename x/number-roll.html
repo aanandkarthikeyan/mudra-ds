@@ -1,0 +1,35 @@
+<!--
+title: Rolling number
+group: Moving text
+motion: Stagger
+try: Tap the number
+about: Every digit is a wheel. When the number changes, only the wheels that need to turn do.
+moves: Columns of digits slide to the new value
+timing: 900ms, later digits land last
+auto: -
+-->
+<style>
+.mx-wheel{display:inline-flex;padding:4px 8px;border:0;border-radius:12px;background:none;font:600 52px/1.1 var(--font-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--text-primary);cursor:pointer}
+.mx-wheel:focus-visible{outline:3px solid var(--border-focus)}
+.mx-wheel .d{height:1.1em;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14% 86%,transparent);mask:linear-gradient(transparent,#000 14% 86%,transparent)}
+.mx-wheel .d span{display:block;transition:transform .9s var(--ease-standard) calc(var(--i)*50ms)}
+.mx-wheel .d i{display:block;font-style:normal;height:1.1em}
+@media(max-width:480px){.mx-wheel{font-size:42px}}
+</style>
+<button class="mx-wheel" data-values="₹84,290|₹1,26,540|₹97,815" aria-label="₹84,290"></button>
+<script>
+function numberRoll(root, signal) {
+  const values = root.dataset.values.split('|'), size = Math.max(...values.map(v => v.length));
+  const ten = Array.from({ length: 10 }, (_, i) => `<i>${i}</i>`).join('');
+  let n = -1;
+  const show = () => {
+    const text = values[n = (n + 1) % values.length];
+    root.setAttribute('aria-label', text);
+    if (root.childElementCount !== text.length) root.innerHTML = [...text].map((c, i) => /\d/.test(c) ? `<span class="d" style="--i:${i}"><span>${ten}</span></span>` : `<span>${c}</span>`).join('');
+    root.offsetWidth;                                    // lets the new wheels start from zero
+    [...text].forEach((c, i) => { const d = root.children[i].firstElementChild; if (d) d.style.transform = `translateY(-${c * 10}%)`; });
+  };
+  root.addEventListener('click', show, { signal });
+  show();
+}
+</script>

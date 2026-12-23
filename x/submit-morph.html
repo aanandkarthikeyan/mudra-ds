@@ -1,0 +1,44 @@
+<!--
+title: Submit, loading, done
+group: Animated buttons
+motion: Morph
+try: Click
+about: One button tells the whole story. It shrinks to a spinner while it works, then opens again with a tick.
+moves: Width, then the content cross-fades
+timing: 350ms each way. The spinner stays for as long as the work takes.
+controls: size, color
+auto: .mx-submit
+-->
+<style>
+/* @use btn */
+.mx-submit{border-radius:999px;overflow:hidden;transition:width .35s var(--ease-standard),background .3s}
+.mx-submit>*{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;scale:.8;transition:opacity .2s,scale .35s var(--ease-spring)}
+.mx-submit .a{position:relative;inset:auto}
+.mx-submit[data-state=idle] .a,.mx-submit[data-state=busy] .b,.mx-submit[data-state=done] .c{opacity:1;scale:1}
+.mx-submit[data-state=busy]{pointer-events:none}
+.mx-submit[data-state=done]{background:#15803d}
+.mx-submit .b::before{content:"";width:calc(var(--h)*.42);aspect-ratio:1;border-radius:50%;border:2.5px solid rgb(255 255 255/.35);border-top-color:#fff;animation:mx-turn .7s linear infinite}
+.mx-submit .c path{stroke-dasharray:24;stroke-dashoffset:24}
+.mx-submit[data-state=done] .c path{stroke-dashoffset:0;transition:stroke-dashoffset .35s .15s}
+@keyframes mx-turn{to{rotate:1turn}}
+</style>
+<button class="mx-btn mx-submit" data-state="idle"><span class="a">Place order</span><span class="b" aria-hidden="true"></span><span class="c" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Placed</span></button>
+<script>
+function submitMorph(root, signal) {
+  const work = () => new Promise(done => setTimeout(done, 1500));  // swap in your request
+  root.addEventListener('click', async () => {
+    if (root.dataset.state !== 'idle') return;
+    const wide = root.offsetWidth;
+    root.style.width = wide + 'px';
+    root.offsetWidth;
+    root.dataset.state = 'busy';
+    root.setAttribute('aria-busy', 'true');
+    root.style.width = root.offsetHeight + 'px';
+    await work();
+    root.dataset.state = 'done';
+    root.removeAttribute('aria-busy');
+    root.style.width = wide + 'px';
+    setTimeout(() => { if (!signal.aborted) { root.dataset.state = 'idle'; root.style.width = ''; } }, 2200);
+  }, { signal });
+}
+</script>

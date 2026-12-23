@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "decode-text",
+ "type": "registry:component",
+ "title": "Decoding text",
+ "description": "Letters shuffle through symbols and lock into place. Good for security, codes and launches.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-decode-text",
+ "files": [
+  {
+   "path": "mudra/decode-text.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/decode-text.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './decode-text.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\n/* True when the person asked their device for less motion */\nconst calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;\n\nfunction decodeText(root, signal) {\n  const text = root.getAttribute('aria-label'), pool = '#%*+=?/\\\\{}[]01';\n  let id;\n  const run = () => {\n    if (calm()) return;\n    clearInterval(id);\n    let step = 0;\n    id = setInterval(() => {\n      const fixed = step++ / 2;\n      root.innerHTML = [...text].map((c, i) => i < fixed || c === ' ' ? c : `<i>${pool[Math.floor(Math.random() * pool.length)]}</i>`).join('');\n      if (fixed >= text.length) { clearInterval(id); root.textContent = text; }\n    }, 45);\n  };\n  root.addEventListener('pointerenter', run, { signal });\n  root.addEventListener('focus', run, { signal });\n  signal.addEventListener('abort', () => clearInterval(id));\n  run();\n}\n\nexport default function DecodeText({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    decodeText(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <p className={`mx-decode ${className}`} aria-label=\"End-to-end encrypted\" tabIndex={0} ref={ref} {...props}>\n      End-to-end encrypted\n    </p>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/decode-text.css",
+   "type": "registry:file",
+   "target": "components/mudra/decode-text.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-decode{--font-mono:\"JetBrains Mono\", ui-monospace, Menlo, monospace;--text-primary:#13161c;--primary-text:#1d4fd8}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-decode{--text-primary:#f6f7f9;--primary-text:#609afa}\n@supports(corner-shape:squircle){.mx-decode,.mx-decode *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-decode,.mx-decode *,.mx-decode ::before,.mx-decode ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-decode,.mx-decode *{box-sizing:border-box}\n\n.mx-decode{display:inline-block;margin:0;font:500 24px/1.4 var(--font-mono);letter-spacing:.01em;color:var(--text-primary);cursor:default;white-space:nowrap}\n.mx-decode i{font-style:normal;color:var(--primary-text)}\n@media(max-width:480px){.mx-decode{font-size:19px}}\n"
+  }
+ ]
+}

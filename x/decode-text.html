@@ -1,0 +1,36 @@
+<!--
+title: Decoding text
+group: Moving text
+motion: Reveal
+try: Hover the words
+about: Letters shuffle through symbols and lock into place. Good for security, codes and launches.
+moves: Characters change in place, nothing shifts
+timing: 45ms a step, locks left to right
+auto: -
+-->
+<style>
+.mx-decode{display:inline-block;margin:0;font:500 24px/1.4 var(--font-mono);letter-spacing:.01em;color:var(--text-primary);cursor:default;white-space:nowrap}
+.mx-decode i{font-style:normal;color:var(--primary-text)}
+@media(max-width:480px){.mx-decode{font-size:19px}}
+</style>
+<p class="mx-decode" aria-label="End-to-end encrypted" tabindex="0">End-to-end encrypted</p>
+<script>
+function decodeText(root, signal) {
+  const text = root.getAttribute('aria-label'), pool = '#%*+=?/\\{}[]01';
+  let id;
+  const run = () => {
+    if (calm()) return;
+    clearInterval(id);
+    let step = 0;
+    id = setInterval(() => {
+      const fixed = step++ / 2;
+      root.innerHTML = [...text].map((c, i) => i < fixed || c === ' ' ? c : `<i>${pool[Math.floor(Math.random() * pool.length)]}</i>`).join('');
+      if (fixed >= text.length) { clearInterval(id); root.textContent = text; }
+    }, 45);
+  };
+  root.addEventListener('pointerenter', run, { signal });
+  root.addEventListener('focus', run, { signal });
+  signal.addEventListener('abort', () => clearInterval(id));
+  run();
+}
+</script>

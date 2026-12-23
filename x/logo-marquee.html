@@ -1,0 +1,33 @@
+<!--
+title: Endless ticker
+group: Moving text
+motion: Loop
+try: Hover to slow it down
+about: A band that never ends and never shows a seam. It eases to a crawl when someone tries to read it.
+moves: Two copies travel left by exactly one width
+timing: 60px a second, 12px on hover
+controls: range --speed Speed 20 200 10 60
+auto: -
+-->
+<style>
+.mx-ticker{--speed:60;display:flex;width:100%;max-width:560px;overflow:hidden;font:600 18px/1 var(--font-body);color:var(--text-secondary);-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.mx-ticker ul{flex:none;display:flex;align-items:center;margin:0;padding:16px 0;list-style:none;will-change:transform}
+.mx-ticker li{display:flex;align-items:center;gap:10px;margin-right:44px;white-space:nowrap}
+.mx-ticker svg{color:var(--primary-default)}
+</style>
+<div class="mx-ticker"><ul><li>{{Flash 22 f}}Instant payouts</li><li>{{Shield01 22 f}}Bank-grade safety</li><li>{{Globe02 22 f}}140 countries</li><li>{{Award01 22 f}}Zero hidden fees</li></ul></div>
+<script>
+function logoMarquee(root, signal) {
+  const first = root.firstElementChild;
+  for (let i = 0; i < 2; i++) { const c = first.cloneNode(true); c.setAttribute('aria-hidden', 'true'); root.append(c); }
+  let x = 0, last = 0, pace = 1, goal = 1;
+  root.addEventListener('pointerenter', () => { goal = .2; }, { signal });
+  root.addEventListener('pointerleave', () => { goal = 1; }, { signal });
+  loop(root, t => {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    pace += (goal - pace) * Math.min(1, dt * 5);
+    x = (x + dt * pace * parseFloat(getComputedStyle(root).getPropertyValue('--speed'))) % first.offsetWidth;
+    for (const c of root.children) c.style.transform = `translateX(${-x}px)`;
+  }, signal);
+}
+</script>

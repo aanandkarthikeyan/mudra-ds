@@ -1,6 +1,6 @@
 # Mudra
 
-> A design system built for people and for AI: 180 pages of components, patterns and foundations, with light and dark themes, for web and mobile.
+> A design system built for people and for AI: 268 pages of components, patterns and foundations, with light and dark themes, for web and mobile.
 
 - Styles: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css, behaviours: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js
 - Tokens: https://aanandkarthikeyan.github.io/mudra-ds/dist/tokens.json, component facts: https://aanandkarthikeyan.github.io/mudra-ds/dist/components.json
@@ -30,6 +30,411 @@ Make Mudra yours. Change the accent, corners and heading font, and the whole sit
 ## Use with AI
 
 Mudra is written for people and for the tools they build with. Point an assistant at these files and it will use the right component, token and words.
+
+
+## Style packs
+
+Styles change every few years. Mudra keeps the look in one place, so the same components can be flat today, Liquid Glass tomorrow and something new after that.
+
+
+## All interactive components
+
+79 animated components you can copy into any project. No library to install, no licence key, and every one works in light, dark and with reduced motion.
+
+
+## Add to cart button
+
+The item drops into the cart, the cart drives off, and the button tells you it worked.
+
+
+## Arrow swap button
+
+The arrow leaves through one corner and a new one arrives from the other, so the button points where you are going.
+
+
+## Confetti button
+
+A small party for a real win: a reward claimed, a goal reached, a first order.
+
+
+## Copy button
+
+The icon turns into a tick and the word changes, so people know it is on their clipboard.
+
+
+## Download button
+
+The button becomes its own progress bar, counts up, and lands on Open.
+
+
+## Hold to confirm
+
+A safer button for actions you cannot undo. Let go early and it pours back out.
+
+
+## Ink fill button
+
+Colour floods in from the exact point your pointer crossed the edge, and drains out where you leave.
+
+
+## Key press button
+
+A button with real depth. It travels down under your finger and pops back up.
+
+
+## Travelling light button
+
+A small light runs around the border. Keep it for the one action that matters most on the page.
+
+
+## Magnetic button
+
+The button leans towards the pointer before you reach it, then springs back when you leave.
+
+
+## Ripple button
+
+A wave starts under your finger, so the press feels like it landed. Ripples can overlap.
+
+
+## Share button that opens
+
+One button splits into the choices it was hiding. No menu, no jump to another place.
+
+
+## Slide to pay
+
+Nobody pays by accident. The handle follows your thumb, springs back if you stop early, and locks when it lands.
+
+
+## Submit, loading, done
+
+One button tells the whole story. It shrinks to a spinner while it works, then opens again with a tick.
+
+
+## Rolling label button
+
+Each letter rolls up and a copy rolls in behind it, one after the other.
+
+
+## Balloon slider
+
+The value floats in a balloon that leans back as you drag and swings upright when you stop.
+
+
+## Field that checks itself
+
+The label steps aside as you type, and a tick draws itself the moment the answer is valid.
+
+
+## Stretchy segmented control
+
+The pill stretches towards the option you picked, then its tail catches up.
+
+
+## Jelly toggle
+
+The knob stretches as it moves and settles like jelly. You can catch it halfway.
+
+
+## Like with a burst
+
+The heart dips, pops back with a spring, and throws out a ring of dots. The count rolls up.
+
+
+## Menu to close
+
+Three icon pairs that turn into each other: menu and close, play and pause, plus and minus.
+
+
+## Quantity stepper
+
+Numbers roll up when you add and down when you remove, so the direction says what happened.
+
+
+## Reaction picker
+
+Reactions rise one by one and swell under your finger. Your pick flies back into the button.
+
+
+## Search that opens
+
+An icon opens into a full field, and the glass handle turns into a close button.
+
+
+## Star rating
+
+Stars fill one after another up to your pick, each with a small spin, and the word under them changes.
+
+
+## Sun and moon switch
+
+Day turns into night inside the switch. The sun slides, a shadow bites into it to make the moon, and stars come out.
+
+
+## Checklist with a strike
+
+The box fills, the tick draws, and a line crosses the text from left to right. When all are done, the bar celebrates.
+
+
+## Hidden balance
+
+For checking money in public. Digits scramble into place when shown, and blur into dots when hidden.
+
+
+## Tilting bank card
+
+The card tilts under your pointer with light sliding across the foil. Click and it turns over to show the CVV.
+
+
+## Notification bell
+
+A new alert swings the bell, pops a badge and slides a preview out. Open the bell and the alerts drop in, newest first.
+
+
+## Fund card that opens
+
+A small card grows into the full story: chart, facts and an invest button. The name and value never leave the screen.
+
+
+## Skeleton to fund card
+
+The skeleton has the exact shape of the card, so nothing jumps. Each part then resolves in reading order: name, value, chart.
+
+
+## Stacked fund cards
+
+Your funds sit in a neat pile. Tap once and they spread into a list with their returns, tap again and they stack back up.
+
+
+## Mutual fund story
+
+The whole journey in one screen: skeletons load, funds arrive, they stack, one opens into an info card, and the bell brings news.
+
+
+## Savings goal
+
+Each top-up flies into the ring, which fills with a wave. At 100% it turns green and celebrates.
+
+
+## Live prices
+
+Only what changed moves. The digit rolls in the direction of the price and the row flashes once.
+
+
+## Payment sent
+
+The moment people wait for. A ring closes, the tick lands, and the receipt prints itself line by line.
+
+
+## SIP growth slider
+
+Drag your monthly amount and watch ten years of growth reshape under your finger. The number and the chart move as one.
+
+
+## Accordion gallery
+
+Four strips share one row. The one you point at opens and the rest politely make room.
+
+
+## Grid to list
+
+Tiles travel to their new places instead of blinking there, so people can follow each one.
+
+
+## Cover flow
+
+A carousel with depth. Cards turn to face you as they reach the centre, and a throw carries on.
+
+
+## Folder that opens
+
+The flap tips forward and three papers peek out. A friendly way to show documents or statements.
+
+
+## Tile that becomes the page
+
+The picture you tapped grows into the detail view and shrinks home when you close it, so nobody loses their place.
+
+
+## Spotlight cards
+
+One light travels under the whole group. It warms the surface and lights only the borders near your pointer.
+
+
+## Swipe deck
+
+Decide by feel. The card turns as you drag, a stamp fades in, and the next one steps up.
+
+
+## Parallax tilt card
+
+The card leans and its layers separate, so a flat picture gets real depth.
+
+
+## Blur into focus
+
+Letters sharpen from a soft blur, like a lens finding focus. Calm enough for a sentence.
+
+
+## Decoding text
+
+Letters shuffle through symbols and lock into place. Good for security, codes and launches.
+
+
+## Endless ticker
+
+A band that never ends and never shows a seam. It eases to a crawl when someone tries to read it.
+
+
+## Marker highlight
+
+A marker stroke sweeps behind the words that matter, with a slightly rough edge so it feels drawn by hand.
+
+
+## Rolling number
+
+Every digit is a wheel. When the number changes, only the wheels that need to turn do.
+
+
+## Text on a ring
+
+A round badge that keeps turning. Put a play button or an arrow in the middle.
+
+
+## Headline that rises
+
+Words climb out from behind a hidden edge, one after another. Made for the first line on a page.
+
+
+## Weight wave
+
+Letters grow bolder near your pointer and thin out behind it. It uses one variable font, so nothing extra loads.
+
+
+## Rotating word
+
+One slot, many promises. The highlight stretches to fit each new word so the sentence never jumps.
+
+
+## Magnifying dock
+
+Icons swell under your pointer and their neighbours follow in a smooth curve, like a wave under a sheet.
+
+
+## Status island
+
+One dark pill at the top of the screen changes shape for whatever is happening: a call, a timer, a payment.
+
+
+## Liquid tab bar
+
+The bar bends to hold the active icon. The curve travels with it like a drop moving through water.
+
+
+## Navigation menu
+
+One panel serves the whole menu. It glides and resizes from link to link instead of closing and opening again.
+
+
+## Radial menu
+
+Actions fan out in an arc within thumb reach and fold back into the button that made them.
+
+
+## Aurora
+
+Slow curtains of light behind a headline. Pure CSS, so it costs almost nothing.
+
+
+## Constellation
+
+Points drift and connect when they meet. Your pointer joins in as one of them.
+
+
+## Magnetic dot field
+
+A quiet grid that notices you. Dots lean away from the pointer and a click sends a wave through them.
+
+
+## Glowing grid
+
+Cells light up where you have been and cool down behind you, leaving a trail.
+
+
+## Light rays
+
+Soft beams fan out from the top like sun through a window. Works in light and dark themes.
+
+
+## Wave lines
+
+Thin lines breathe like the surface of water, and swell gently where your pointer is.
+
+
+## Click spark
+
+Eight short lines shoot out from every click. Wrap it around a page to make each tap feel alive.
+
+
+## Cursor that talks
+
+The cursor grows into a small label that says what a click will do: View, Drag, Play.
+
+
+## Picture trail
+
+Your pointer deals out small pictures as it travels. They land, rest a moment and sink away.
+
+
+## Header that shrinks
+
+The large balance moves up and settles into the top bar. Scroll back and it returns.
+
+
+## Stacking cards on scroll
+
+Each card sticks and the next slides over it, while the one below steps back.
+
+
+## Words that light up as you read
+
+A paragraph starts faint and each word turns solid as it reaches the reading line.
+
+
+## Glass buttons
+
+Clear, tinted and round. Light on the rim follows your pointer and the glass swells a little when pressed.
+
+
+## Control centre
+
+A full panel of glass controls. Tiles light up when on, and the tall sliders stretch if you pull past the end.
+
+
+## Glass lens
+
+Real bending at the rim, like a drop of water. It stretches as you pull it and settles when you let go.
+
+
+## Glass notification stack
+
+Alerts rest in a pile on the lock screen. Tap to fan them out, swipe to clear.
+
+
+## Glass player
+
+A small bar melts open into a full player and flows back. Controls float on glass, the artwork stays in front.
+
+
+## Glass switch and slider
+
+Knobs are solid at rest and turn to clear glass the moment you touch them, so you can see the value underneath.
+
+
+## Glass tab bar
+
+The bar floats over content and lets it show through. A brighter drop of glass slides to the tab you choose and swells while you hold it.
 
 
 ## Colors
@@ -311,6 +716,11 @@ Do:
 Don’t:
 - Move both screens the full width.
 - Block taps until a transition ends.
+
+## Components in motion
+
+Every interactive component, sorted by how it moves. Pick the kind of motion first, then the component that already does it.
+
 
 ## All components
 
@@ -780,6 +1190,22 @@ Accessibility:
 - Typing a name is always available and has the same legal text.
 - The Clear button has a 44px target.
 
+## Questionnaire
+
+Asks one question at a time. It feels lighter than a long form and works well for sign-up and advice.
+
+Do:
+- Show how many questions are left.
+- Keep answers when people go back.
+
+Don’t:
+- Ask more than seven questions in one go.
+- Move on by itself after a tap, before people can check.
+
+Accessibility:
+- Single answers are radio buttons, many answers are checkboxes.
+- After Next, focus moves to the new question.
+
 ## Badge
 
 Small labels for status and counts. Badges are read-only; for removable or clickable labels use Tag or Chip.
@@ -1124,6 +1550,53 @@ Don’t:
 Accessibility:
 - Each comment is an article labelled with its author.
 - Like buttons report their pressed state and count.
+
+## Aspect ratio
+
+Keeps a picture, video or map in one shape at every width, and saves its space before it loads so the page never jumps.
+
+Do:
+- Set the ratio before the picture loads.
+- Crop to the centre, or move the focus with object-position.
+
+Don’t:
+- Stretch a picture to fill the shape.
+- Mix many ratios in one row of cards.
+
+Accessibility:
+- The frame adds nothing for screen readers. Describe the picture itself with alt text.
+
+## Scroll area
+
+A box that scrolls on its own. The edges fade to show there is more, and the scrollbar stays thin and quiet.
+
+Do:
+- Cut the last row in half, so it is clear there is more.
+- Give the box a name for screen readers.
+
+Don’t:
+- Put one scroll area inside another in the same direction.
+- Use it to hide text people must read, such as terms.
+
+Accessibility:
+- The box can be reached with Tab and moved with the arrow keys.
+- It is the browser’s own scrolling, so touch and trackpads feel normal.
+
+## Code block
+
+Shows code people can read and copy. Add line numbers, a highlight or a before and after.
+
+Do:
+- Name the file or say where to paste it.
+- Copy only the code, never the line numbers.
+
+Don’t:
+- Show code as a picture.
+- Use colour alone for added and removed lines when the change matters.
+
+Accessibility:
+- Long lines scroll inside the block, and the block can be reached with Tab.
+- Syntax colours pass 4.5:1 in light and dark.
 
 ## Data table · sticky column
 
@@ -1667,6 +2140,39 @@ Don’t:
 
 Accessibility:
 - The handle is a separator with a value; arrow keys move it by 2%.
+
+## Menubar
+
+The row of menus at the top of a desktop-style app. Open one, then move across to look through the rest.
+
+Do:
+- Use it in tools where people spend hours, such as editors.
+- Show the keyboard shortcut beside each action.
+
+Don’t:
+- Use it on a website. A navigation menu fits better.
+- Hide the only way to do something in here.
+
+Accessibility:
+- Uses the menubar, menu and menuitem roles.
+- Checked items say so with aria-checked, not only a tick.
+
+## Navigation menu
+
+The links at the top of a website, with room for a panel of richer links under each one.
+
+Do:
+- Give each link a short line that says what is behind it.
+- Keep one level. Open on click so touch works too.
+
+Don’t:
+- Put more than eight links in one panel.
+- Open on hover without a click option.
+
+Accessibility:
+- The button says if its panel is open with aria-expanded.
+- Links are real links, so people can open them in a new tab.
+- Esc closes the panel and returns to the button.
 
 ## Pull to refresh
 

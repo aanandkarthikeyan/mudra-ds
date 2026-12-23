@@ -1,0 +1,33 @@
+<!--
+title: Spotlight cards
+group: Moving cards
+motion: Follow
+try: Move across the grid
+about: One light travels under the whole group. It warms the surface and lights only the borders near your pointer.
+moves: A radial gradient follows the pointer through every card
+timing: Follows 1:1, fades in 300ms
+controls: color
+-->
+<style>
+.mx-spot{--mx-color:var(--primary-default);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:440px;max-width:100%;font:500 13px/1.45 var(--font-body);color:var(--text-secondary)}
+.mx-spot article{position:relative;padding:18px;border-radius:var(--radius-xl);background:var(--border-default);isolation:isolate;overflow:hidden}
+.mx-spot article::before,.mx-spot article::after{content:"";position:absolute;z-index:-1;transition:opacity .3s}
+.mx-spot article::before{inset:0;opacity:0;background:radial-gradient(180px at var(--x) var(--y),var(--mx-color),transparent)}
+.mx-spot article::after{inset:1px;border-radius:calc(var(--radius-xl) - 1px);background:radial-gradient(260px at var(--x,50%) var(--y,-200px),color-mix(in srgb,var(--mx-color) 14%,var(--bg-surface)),var(--bg-surface))}
+.mx-spot:hover article::before{opacity:1}
+.mx-spot svg{color:var(--mx-color)}
+.mx-spot b{display:block;margin:10px 0 2px;color:var(--text-primary);font-size:15px;font-weight:600}
+@media(max-width:420px){.mx-spot article{padding:14px}}
+</style>
+<div class="mx-spot"><article>{{Flash 22}}<b>Instant</b>Money moves in seconds</article><article>{{Shield01 22}}<b>Protected</b>Insured up to ₹5 lakh</article><article>{{ChartIncrease 22}}<b>Growing</b>Earn while you save</article><article>{{Globe02 22}}<b>Anywhere</b>Spend in 140 countries</article></div>
+<script>
+function spotlightCards(root, signal) {
+  root.addEventListener('pointermove', e => {
+    for (const card of root.children) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--x', e.clientX - r.left + 'px');
+      card.style.setProperty('--y', e.clientY - r.top + 'px');
+    }
+  }, { signal });
+}
+</script>

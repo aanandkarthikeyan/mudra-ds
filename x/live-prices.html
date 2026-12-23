@@ -1,0 +1,56 @@
+<!--
+title: Live prices
+group: Fintech in motion
+motion: Loop
+try: Watch it update
+about: Only what changed moves. The digit rolls in the direction of the price and the row flashes once.
+moves: Changed digits roll, a soft tint fades, the line extends
+timing: 350ms per change
+frame: phone
+-->
+<style>
+.mx-live{width:300px;max-width:100%;padding:6px 14px;border:1px solid var(--border-default);border-radius:var(--radius-2xl);background:var(--bg-surface);font:500 14px/1.4 var(--font-body);color:var(--text-primary)}
+.mx-live .mx-row{display:grid;grid-template-columns:1fr 64px 92px;align-items:center;gap:12px;height:60px;border-bottom:1px solid var(--border-subtle)}
+.mx-live .mx-row:last-child{border:0}
+.mx-live b{display:block;font-weight:600}.mx-live small{font-size:12px;color:var(--text-tertiary)}
+.mx-live svg{width:64px;height:28px;overflow:visible}
+.mx-live polyline{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:stroke .3s}
+.mx-live .p{justify-self:end;display:inline-flex;padding:3px 7px;border-radius:7px;font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden}
+.mx-live .p span{display:inline-block;white-space:pre}
+</style>
+<div class="mx-live" role="table" aria-label="Live prices"></div>
+<script>
+function livePrices(root, signal) {
+  const rows = [['NIFTY 50', 'Index', 24812.4], ['Gold', '10 g', 78240.5], ['USD / INR', 'Currency', 84.62]].map(([name, note, price]) => {
+    const el = document.createElement('div');
+    el.className = 'mx-row'; el.setAttribute('role', 'row');
+    el.innerHTML = `<div role="cell"><b>${name}</b><small>${note}</small></div><svg viewBox="0 0 64 28" aria-hidden="true"><polyline/></svg><span class="p" role="cell"></span>`;
+    let v = price;
+    const past = Array.from({ length: 24 }, () => (v *= 1 + (Math.random() - .5) * .003)).reverse();
+    return { el, price, past, text: '' };
+  });
+  root.replaceChildren(...rows.map(r => r.el));
+  const show = (r, up) => {
+    const box = r.el.querySelector('.p'), text = r.price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const color = up ? '#16a34a' : '#dc2626', old = r.text.padStart(text.length);
+    box.innerHTML = [...text].map(c => `<span>${c}</span>`).join('');
+    if (r.text) {
+      [...box.children].forEach((s, i) => { if (text[i] !== old[i]) move(s, [{ transform: `translateY(${up ? 100 : -100}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350 }); });
+      move(box, [{ background: color + '33' }, { background: color + '00' }], { duration: 900 });
+    }
+    r.text = text;
+    const lo = Math.min(...r.past), span = Math.max(...r.past) - lo || 1;
+    r.el.querySelector('polyline').setAttribute('points', r.past.map((v, i) => `${i * 64 / 23},${26 - (v - lo) / span * 24}`).join(' '));
+    r.el.style.setProperty('--c', color);
+  };
+  rows.forEach(r => show(r, r.past.at(-1) >= r.past[0]));
+  const id = setInterval(() => {                         // replace with your price feed
+    if (document.hidden || !root.isConnected) return;
+    const r = rows[Math.floor(Math.random() * rows.length)], d = (Math.random() - .48) * .003;
+    r.price *= 1 + d;
+    r.past = [...r.past.slice(1), r.price];
+    show(r, d > 0);
+  }, 1100);
+  signal.addEventListener('abort', () => clearInterval(id));
+}
+</script>

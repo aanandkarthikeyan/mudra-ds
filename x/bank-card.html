@@ -1,0 +1,40 @@
+<!--
+title: Tilting bank card
+group: Fintech in motion
+motion: Follow
+try: Move over it, click to flip
+about: The card tilts under your pointer with light sliding across the foil. Click and it turns over to show the CVV.
+moves: Rotation up to 14 degrees, a glare that follows, and a 180 degree flip
+timing: Spring, stiffness 150, damping 16
+controls: color
+-->
+<style>
+.mx-card{--mx-color:#1d4ed8;width:300px;max-width:100%;aspect-ratio:1.586;padding:0;border:0;background:none;perspective:900px;cursor:pointer;color:#fff;font:500 14px/1.4 var(--font-body);-webkit-tap-highlight-color:transparent}
+.mx-card:focus-visible{outline:3px solid var(--border-focus);outline-offset:6px;border-radius:18px}
+.mx-card .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
+.mx-card .f{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border-radius:18px;text-align:left;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:radial-gradient(120% 140% at 90% -20%,color-mix(in srgb,var(--mx-color) 55%,#fff) 0,transparent 45%),linear-gradient(135deg,var(--mx-color),color-mix(in srgb,var(--mx-color) 45%,#020617));box-shadow:0 20px 40px -18px rgb(2 6 23/.6)}
+.mx-card .f::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,30%) var(--gy,0%),rgb(255 255 255/.45),transparent 45%);mix-blend-mode:soft-light}
+.mx-card .k{transform:rotateY(180deg);padding:20px 0}
+.mx-card .mx-row{display:flex;justify-content:space-between;align-items:center}
+.mx-card .mx-chip{width:40px;height:30px;border-radius:7px;background:repeating-linear-gradient(90deg,transparent 0 11px,rgb(120 80 0/.45) 11px 12px),linear-gradient(#fde68a,#d9a441)}
+.mx-card .num{font-size:19px;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+.mx-card .strip{height:42px;background:#020617}
+.mx-card .cvv{margin:0 20px;padding:8px 12px;border-radius:6px;background:#fff;color:#0f172a;text-align:right;font-weight:600}
+.mx-card small{padding:0 20px;font-size:12px;opacity:.85}
+</style>
+<button class="mx-card" aria-label="Flip the card"><span class="in"><span class="f"><span class="mx-row"><b>Mudra</b>{{Wifi01 22}}</span><span class="mx-chip"></span><span class="num">•••• •••• •••• 4821</span><span class="mx-row"><span>Asha Rao</span><span>09/29</span></span></span><span class="f k"><span class="strip"></span><span class="cvv">CVV 128</span><small>Never share this number with anyone.</small></span></span></button>
+<script>
+function bankCard(root, signal) {
+  const card = root.firstElementChild;
+  let turn = 0;
+  const go = spring({ x: 0, y: 0, f: 0 }, p => { card.style.transform = `rotateX(${p.x}deg) rotateY(${p.y + p.f}deg)`; }, { stiffness: 150, damping: 16, signal });
+  root.addEventListener('pointermove', e => {
+    const r = root.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    go({ x: (.5 - y) * 22, y: (x - .5) * 28 });
+    root.style.setProperty('--gx', x * 100 + '%');
+    root.style.setProperty('--gy', y * 100 + '%');
+  }, { signal });
+  root.addEventListener('pointerleave', () => go({ x: 0, y: 0 }), { signal });
+  root.addEventListener('click', () => go({ f: turn += 180 }), { signal });
+}
+</script>

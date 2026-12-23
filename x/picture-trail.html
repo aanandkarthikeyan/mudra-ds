@@ -1,0 +1,38 @@
+<!--
+title: Picture trail
+group: Pointer and scroll
+motion: Follow
+try: Sweep across the area
+about: Your pointer deals out small pictures as it travels. They land, rest a moment and sink away.
+moves: Each tile pops in with a tilt, drifts and shrinks
+timing: A new one every 60px, 900ms each
+-->
+<style>
+.mx-trail{position:relative;display:grid;place-items:center;width:460px;max-width:100%;height:280px;border-radius:24px;background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-default);overflow:hidden}
+.mx-trail p{margin:0;font:400 26px/1.3 var(--font-heading);color:var(--text-primary);text-align:center;pointer-events:none}
+.mx-trail i{position:absolute;left:-38px;top:-48px;width:76px;height:96px;border-radius:14px;background:linear-gradient(150deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;pointer-events:none;box-shadow:0 12px 20px -10px rgb(2 6 23/.5)}
+</style>
+<div class="mx-trail"><p>Move around in here</p></div>
+<script>
+function pictureTrail(root, signal) {
+  const looks = [['#fb923c', '#9a3412', '{{Mountain 30}}'], ['#22d3ee', '#155e75', '{{Beach 30}}'], ['#4ade80', '#166534', '{{Tree01 30}}'], ['#fbbf24', '#92400e', '{{Sun01 30}}'], ['#f472b6', '#9d174d', '{{Flower 30}}']];
+  let last = null, n = 0;
+  root.addEventListener('pointermove', e => {
+    if (calm()) return;
+    const r = root.getBoundingClientRect(), k = r.width / root.offsetWidth, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+    if (last && Math.hypot(x - last.x, y - last.y) < 60) return;
+    const dx = last ? x - last.x : 0, el = document.createElement('i'), [a, b, icon] = looks[n++ % looks.length], turn = Math.max(-16, Math.min(16, dx / 5));
+    last = { x, y };
+    el.style.cssText = `--a:${a};--b:${b};z-index:${n}`;
+    el.innerHTML = icon;
+    root.append(el);
+    move(el, [
+      { transform: `translate(${x}px,${y}px) scale(.3)`, opacity: 0 },
+      { transform: `translate(${x}px,${y}px) rotate(${turn}deg)`, opacity: 1, offset: .3 },
+      { transform: `translate(${x}px,${y}px) rotate(${turn}deg)`, opacity: 1, offset: .65 },
+      { transform: `translate(${x}px,${y + 50}px) rotate(${turn * 1.6}deg) scale(.5)`, opacity: 0 },
+    ], { duration: 900 }).finished.then(() => el.remove(), () => { });
+  }, { signal });
+  root.addEventListener('pointerleave', () => { last = null; }, { signal });
+}
+</script>

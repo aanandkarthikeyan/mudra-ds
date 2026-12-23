@@ -1,0 +1,35 @@
+<!--
+title: Magnetic button
+group: Animated buttons
+motion: Follow
+try: Move your pointer near it
+about: The button leans towards the pointer before you reach it, then springs back when you leave.
+moves: Position, up to 35% of the distance. The label travels a little further than the button.
+timing: Spring, stiffness 200, damping 14
+controls: size, color, range --pull Pull 0.1 0.7 0.05 0.35
+-->
+<style>
+/* @use btn */
+.mx-magnetic{will-change:transform}
+.mx-magnetic span{display:inline-flex;align-items:center;gap:8px;pointer-events:none}
+</style>
+<button class="mx-btn mx-magnetic"><span>Start investing {{ArrowRight01 18}}</span></button>
+<script>
+function magnetic(root, signal) {
+  const label = root.firstElementChild, reach = 80;
+  const pull = parseFloat(getComputedStyle(root).getPropertyValue('--pull')) || .35;
+  let at = { x: 0, y: 0 };
+  const go = spring({ x: 0, y: 0 }, p => {
+    at = p;
+    root.style.transform = `translate(${p.x}px,${p.y}px)`;
+    label.style.transform = `translate(${p.x * .4}px,${p.y * .4}px)`;
+  }, { stiffness: 200, damping: 14, signal });
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const r = root.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2 - at.x), dy = e.clientY - (r.top + r.height / 2 - at.y);
+    const near = Math.abs(dx) < r.width / 2 + reach && Math.abs(dy) < r.height / 2 + reach;
+    go(near ? { x: dx * pull, y: dy * pull } : { x: 0, y: 0 });
+  }, { signal });
+}
+</script>

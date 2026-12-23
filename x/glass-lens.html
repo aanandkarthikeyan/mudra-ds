@@ -1,0 +1,46 @@
+<!--
+title: Glass lens
+group: Liquid Glass
+motion: Drag
+try: Drag the lens over the picture
+about: Real bending at the rim, like a drop of water. It stretches as you pull it and settles when you let go.
+moves: The lens follows the pointer and squashes with its speed
+timing: Spring, stiffness 260, damping 22
+note: Chrome and Edge bend the picture behind the glass. Safari and Firefox show a clear, lit glass without the bend.
+auto: -
+-->
+<style>
+.mx-lens{position:relative;width:480px;max-width:100%;height:320px;border-radius:28px;overflow:hidden;touch-action:none;color:#fff}
+.mx-lens .mx-scene{position:absolute;inset:0;width:100%;height:100%}
+.mx-lens p{position:absolute;inset:auto 0 28px;margin:0;text-align:center;font:400 32px/1.2 var(--font-heading)}
+.mx-lens button{position:absolute;left:0;top:0;width:128px;height:128px;border:0;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 20%,rgb(255 255 255/.28),transparent 42%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.35),inset 0 2px 5px rgb(255 255 255/.65),inset 0 -8px 18px rgb(255 255 255/.14),0 16px 34px -10px rgb(2 6 23/.55);-webkit-backdrop-filter:blur(1px) saturate(1.5);backdrop-filter:blur(1px) saturate(1.5);cursor:grab;touch-action:none}
+.mx-lens button:active{cursor:grabbing}
+.mx-lens button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<div class="mx-lens">{{scene}}<p>Look closer</p><button aria-label="Lens. Drag it, or use the arrow keys."></button></div>
+<script>
+function glassLens(root, signal) {
+  const lens = root.querySelector('button'), half = 64;
+  let at = { x: 0, y: 0 }, old = { x: 0, y: 0 }, goal = { x: root.clientWidth * .5 - half, y: 70 }, from = null;
+  glass(lens, { rim: 40, bend: 78, blur: 0, signal });
+  const go = spring({ ...goal }, p => {
+    const vx = p.x - old.x, vy = p.y - old.y, v = Math.min(.22, Math.hypot(vx, vy) * .014), a = Math.atan2(vy, vx);
+    old = { ...p }; at = { ...p };
+    lens.style.transform = `translate(${p.x}px,${p.y}px) rotate(${a}rad) scale(${1 + v},${1 - v}) rotate(${-a}rad)`;
+  }, { stiffness: 260, damping: 22, signal });
+  const inside = (v, size) => Math.max(-20, Math.min(size - half * 2 + 20, v));
+  const to = (x, y, jump) => {
+    goal = { x: inside(x, root.clientWidth), y: inside(y, root.clientHeight) };
+    if (jump) old = goal;
+    go(goal, jump);
+  };
+  to(goal.x, goal.y, true);
+  lens.addEventListener('pointerdown', e => { from = { x: e.clientX - at.x, y: e.clientY - at.y }; lens.setPointerCapture(e.pointerId); }, { signal });
+  lens.addEventListener('pointermove', e => { if (from) to(e.clientX - from.x, e.clientY - from.y); }, { signal });
+  for (const t of ['pointerup', 'pointercancel']) lens.addEventListener(t, () => { from = null; }, { signal });
+  lens.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+    if (d) { e.preventDefault(); to(goal.x + d[0], goal.y + d[1]); }
+  }, { signal });
+}
+</script>

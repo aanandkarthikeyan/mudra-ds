@@ -1,0 +1,40 @@
+<!--
+title: Fund card that opens
+group: Fintech in motion
+motion: Morph
+try: Tap the card
+about: A small card grows into the full story: chart, facts and an invest button. The name and value never leave the screen.
+moves: Height opens, rows rise one by one, the chart draws
+timing: 450ms, rows 50ms apart
+auto: .sum
+frame: phone
+-->
+<style>
+.mx-finfo{width:300px;max-width:100%;border:1px solid var(--border-default);border-radius:var(--radius-2xl);background:var(--bg-surface);font:500 14px/1.4 var(--font-body);color:var(--text-primary);overflow:hidden;transition:box-shadow .3s}
+.mx-finfo.open{box-shadow:var(--shadow-4)}
+.mx-finfo .sum{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mx-finfo .sum:focus-visible{outline:2px solid var(--border-focus);outline-offset:-3px;border-radius:var(--radius-2xl)}
+.mx-finfo .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-lg);background:color-mix(in srgb,#0d9488 18%,transparent);color:color-mix(in srgb,#0d9488 72%,var(--text-primary))}
+.mx-finfo .n{flex:1}.mx-finfo .n b{display:block;font-size:15px;font-weight:600}.mx-finfo small{font-size:12px;color:var(--text-tertiary)}
+.mx-finfo .r{text-align:right;font-weight:600}.mx-finfo .r small{display:block;color:var(--success-text,#15803d);font-weight:600}
+.mx-finfo .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease-standard)}
+.mx-finfo.open .more{grid-template-rows:1fr}
+.mx-finfo .in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .3s}
+.mx-finfo.open .in{visibility:visible}
+.mx-finfo .in>*{opacity:0;translate:0 14px;transition:opacity .2s,translate .3s}
+.mx-finfo.open .in>*{opacity:1;translate:0;transition:opacity .35s calc(.1s + var(--i)*50ms),translate .5s var(--ease-standard) calc(.1s + var(--i)*50ms)}
+.mx-finfo .bars{display:flex;align-items:flex-end;gap:6px;height:84px;margin:4px 14px 12px}
+.mx-finfo .bars i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:color-mix(in srgb,#0d9488 35%,var(--bg-surface));transform-origin:bottom;scale:1 0;transition:scale .3s}
+.mx-finfo .bars i:last-child{background:#0d9488}
+.mx-finfo.open .bars i{scale:1;transition:scale .5s var(--ease-spring) calc(.15s + var(--n)*40ms)}
+.mx-finfo dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0 14px 14px;text-align:center}
+.mx-finfo dt{font-size:12px;color:var(--text-tertiary)}.mx-finfo dd{margin:2px 0 0;font-weight:600}
+.mx-finfo .go{display:block;width:calc(100% - 28px);height:44px;margin:0 14px 14px;border:0;border-radius:var(--radius-lg);background:var(--primary-default);color:#fff;font:600 15px/1 var(--font-body);cursor:pointer}
+</style>
+<article class="mx-finfo"><button class="sum" aria-expanded="false"><span class="ic">{{Leaf01 22}}</span><span class="n"><b>Green Energy</b><small>Thematic</small></span><span class="r">₹48,250<small>+21.6%</small></span></button><div class="more"><div class="in"><div class="bars" style="--i:0" role="img" aria-label="Seven year growth, rising each year"><i style="--h:34%;--n:0"></i><i style="--h:42%;--n:1"></i><i style="--h:38%;--n:2"></i><i style="--h:56%;--n:3"></i><i style="--h:64%;--n:4"></i><i style="--h:80%;--n:5"></i><i style="--h:100%;--n:6"></i></div><dl style="--i:1"><div><dt>Risk</dt><dd>High</dd></div><div><dt>Fee</dt><dd>0.42%</dd></div><div><dt>Min</dt><dd>₹500</dd></div></dl><button class="go" style="--i:2">Invest more</button></div></div></article>
+<script>
+function fundInfo(root, signal) {
+  const sum = root.querySelector('.sum');
+  sum.addEventListener('click', () => sum.setAttribute('aria-expanded', root.classList.toggle('open')), { signal });
+}
+</script>

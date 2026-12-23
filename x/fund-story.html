@@ -1,0 +1,74 @@
+<!--
+title: Mutual fund story
+group: Fintech in motion
+motion: Story
+try: Watch it play, or pick a step
+about: The whole journey in one screen: skeletons load, funds arrive, they stack, one opens into an info card, and the bell brings news.
+moves: The same three cards change place and size in every step, so the eye never loses them
+timing: 600ms spring per step, 60ms apart, 2.2s between steps
+controls: color
+auto: -
+frame: phone
+-->
+<style>
+.mx-story{--mx-color:var(--primary-default);position:relative;width:320px;max-width:100%;height:508px;padding:18px;border-radius:32px;background:var(--bg-surface-sunken);box-shadow:inset 0 0 0 1px var(--border-default);overflow:hidden;font:500 14px/1.4 var(--font-body);color:var(--text-primary)}
+.mx-story header{display:flex;align-items:center;justify-content:space-between}
+.mx-story header small,.mx-story .f small{display:block;font-size:12px;color:var(--text-tertiary);font-weight:500}
+.mx-story header b{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mx-story .bell{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg-surface);box-shadow:0 0 0 1px var(--border-default)}
+.mx-story .bell svg{transform-origin:50% 15%}
+.mx-story .bell i{position:absolute;right:-1px;top:-2px;min-width:18px;border-radius:99px;background:#dc2626;color:#fff;font:600 11px/18px var(--font-body);text-align:center;scale:0;transition:scale .4s var(--ease-spring) .5s}
+.mx-story .mx-list{position:relative;height:330px;margin-top:18px}
+.mx-story .f{position:absolute;left:0;right:0;top:0;height:68px;padding:0 14px;border-radius:18px;background:var(--bg-surface);box-shadow:0 0 0 1px var(--border-default),0 6px 14px -10px rgb(2 6 23/.3);overflow:hidden;z-index:calc(5 - var(--i));transform:translateY(calc(var(--i)*78px));transition:transform .6s var(--ease-spring) calc(var(--i)*60ms),height .5s var(--ease-standard),opacity .3s}
+.mx-story .t{display:flex;align-items:center;gap:12px;height:68px}
+.mx-story .t>span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--bg-surface));color:color-mix(in srgb,var(--c) 72%,var(--text-primary))}
+.mx-story .t div{flex:1}.mx-story .t div+div{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.mx-story .t b{font-weight:600}
+.mx-story .t .up{color:var(--success-text,#15803d)}
+.mx-story .t>*{position:relative}
+.mx-story .t>*::after{content:"";position:absolute;inset:2px 0;border-radius:10px;background:linear-gradient(100deg,var(--bg-hover) 35%,var(--bg-surface-sunken) 50%,var(--bg-hover) 65%) 0 0/300% 100%;box-shadow:0 0 0 2px var(--bg-surface);opacity:0;transition:opacity .35s calc(var(--i)*110ms)}
+.mx-story .t>span::after{inset:0}
+.mx-story[data-step="0"] .t>*::after{opacity:1;animation:mx-glint 1.2s linear infinite}
+.mx-story[data-step="1"] .f{animation:mx-land .6s var(--ease-spring) calc(var(--i)*110ms)}
+.mx-story[data-step="2"] .f{transform:translateY(calc(var(--i)*11px)) scale(calc(1 - var(--i)*.05))}
+.mx-story[data-step="2"] .f:not(:first-child) .t{opacity:0}
+.mx-story .t{transition:opacity .25s}
+.mx-story:is([data-step="3"],[data-step="4"]) .f{transform:translateY(calc(var(--i)*70px + 150px));opacity:.55}
+.mx-story:is([data-step="3"],[data-step="4"]) .f:first-child{height:210px;transform:none;opacity:1}
+.mx-story .bars{display:flex;align-items:flex-end;gap:6px;height:72px}
+.mx-story .bars i{flex:1;height:calc(var(--h)*1%);border-radius:5px;background:color-mix(in srgb,var(--mx-color) 30%,var(--bg-surface));transform-origin:bottom;scale:1 0}
+.mx-story .bars i:last-child{background:var(--mx-color)}
+.mx-story:is([data-step="3"],[data-step="4"]) .bars i{scale:1;transition:scale .5s var(--ease-spring) calc(var(--n)*40ms + .15s)}
+.mx-story .facts{display:flex;justify-content:space-between;margin-top:14px;text-align:center}
+.mx-story .facts b{font-weight:600}
+.mx-story .news{position:absolute;z-index:9;left:14px;right:14px;top:72px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--bg-inverse);color:var(--text-inverse);box-shadow:0 18px 30px -14px rgb(2 6 23/.6);transform-origin:92% -10px;transform:scale(.2);opacity:0;transition:transform .5s var(--ease-spring),opacity .2s}
+.mx-story .news b{display:block;font-weight:600}.mx-story .news svg{flex:none}
+.mx-story[data-step="4"] .news{transform:none;opacity:1;transition-delay:.55s}
+.mx-story[data-step="4"] .bell i{scale:1}
+.mx-story[data-step="4"] .bell svg{animation:mx-swing 1s ease-in-out}
+.mx-story nav{position:absolute;inset:auto 0 14px;display:flex;justify-content:center;gap:2px}
+.mx-story nav button{display:grid;place-items:center;height:32px;min-width:26px;padding:0;border:0;background:none;color:inherit;font:600 12px/1 var(--font-body);cursor:pointer}
+.mx-story nav button::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--border-strong)}
+.mx-story nav [aria-current]::before{content:attr(aria-label);width:auto;height:auto;padding:8px 12px;background:var(--mx-color);color:#fff}
+.mx-story nav button:focus-visible{outline:2px solid var(--border-focus);border-radius:99px}
+@keyframes mx-glint{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes mx-land{from{transform:translateY(calc(var(--i)*78px + 60px)) scale(.94)}}
+@keyframes mx-swing{20%{rotate:18deg}40%{rotate:-15deg}60%{rotate:10deg}80%{rotate:-6deg}}
+</style>
+<div class="mx-story" data-step="0"><header><div><small>Your funds</small><b>₹2,05,150</b></div><span class="bell">{{Notification01 22}}<i>1</i></span></header><div class="news" role="status">{{ChartIncrease 24}}<span><b>Bluechip Growth is up 3.1%</b>Best day this month</span></div><div class="mx-list"><article class="f" style="--i:0;--c:#2563eb"><div class="t"><span>{{ChartIncrease 22}}</span><div><b>Bluechip Growth</b><small>Large cap</small></div><div><b>₹1,24,800</b><small class="up">+14.2%</small></div></div><div class="bars"><i style="--h:34;--n:0"></i><i style="--h:42;--n:1"></i><i style="--h:38;--n:2"></i><i style="--h:55;--n:3"></i><i style="--h:62;--n:4"></i><i style="--h:80;--n:5"></i><i style="--h:100;--n:6"></i></div><div class="facts"><span><small>Risk</small><b>Medium</b></span><span><small>Fee</small><b>0.38%</b></span><span><small>Minimum</small><b>₹500</b></span></div></article><article class="f" style="--i:1;--c:#0d9488"><div class="t"><span>{{Leaf01 22}}</span><div><b>Green Energy</b><small>Thematic</small></div><div><b>₹48,250</b><small class="up">+21.6%</small></div></div></article><article class="f" style="--i:2;--c:#d97706"><div class="t"><span>{{Coins01 22}}</span><div><b>Gold Savings</b><small>Commodity</small></div><div><b>₹32,100</b><small class="up">+9.8%</small></div></div></article></div><nav aria-label="Steps"><button aria-label="Loading" aria-current="step"></button><button aria-label="Arriving"></button><button aria-label="Stacked"></button><button aria-label="Details"></button><button aria-label="New alert"></button></nav></div>
+<script>
+function fundStory(root, signal) {
+  const steps = [...root.querySelectorAll('nav button')];
+  let on = 0, id;
+  const show = i => {
+    on = i;
+    root.dataset.step = i;
+    steps.forEach((b, n) => n === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  };
+  const play = () => { clearInterval(id); id = setInterval(() => { if (!document.hidden) show((on + 1) % steps.length); }, 2200); };
+  steps.forEach((b, i) => b.addEventListener('click', () => { clearInterval(id); show(i); }, { signal }));
+  signal.addEventListener('abort', () => clearInterval(id));
+  show(0);
+  calm() ? show(3) : play();
+}
+</script>

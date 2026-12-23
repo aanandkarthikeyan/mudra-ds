@@ -1,0 +1,39 @@
+<!--
+title: Stacked fund cards
+group: Fintech in motion
+motion: Spring
+try: Tap the stack
+about: Your funds sit in a neat pile. Tap once and they spread into a list with their returns, tap again and they stack back up.
+moves: Cards slide apart from the pile and return figures fade in
+timing: 500ms spring, 45ms apart
+auto: .top
+frame: phone
+-->
+<style>
+.mx-funds{width:300px;max-width:100%;font:500 14px/1.4 var(--font-body);color:var(--text-primary)}
+.mx-funds .top{display:flex;align-items:center;justify-content:space-between;width:100%;padding:4px 2px 12px;border:0;background:none;color:inherit;font:600 16px/1.4 var(--font-body);cursor:pointer}
+.mx-funds .top small{display:inline-flex;align-items:center;gap:4px;font-weight:500;font-size:13px;color:var(--primary-text)}
+.mx-funds .top svg{transition:rotate .4s var(--ease-spring)}
+.mx-funds.open .top svg{rotate:180deg}
+.mx-funds button:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;border-radius:8px}
+.mx-funds ul{position:relative;list-style:none;margin:0;padding:0;height:104px;transition:height .5s var(--ease-standard)}
+.mx-funds.open ul{height:304px}
+.mx-funds li{position:absolute;inset:0 0 auto;z-index:calc(9 - var(--i));display:flex;align-items:center;gap:12px;height:70px;padding:0 14px;border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--bg-surface);box-shadow:0 6px 14px -8px rgb(16 24 40/.25);transform:translateY(calc(min(var(--i),2)*13px)) scale(calc(1 - min(var(--i),2)*.055));opacity:calc(3 - var(--i));transition:transform .55s var(--ease-spring) calc(var(--i)*45ms),opacity .3s}
+.mx-funds.open li{transform:translateY(calc(var(--i)*78px));opacity:1}
+.mx-funds .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-lg);background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 72%,var(--text-primary))}
+.mx-funds .n{flex:1;min-width:0}.mx-funds .n b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-funds .n span{font-size:12px;color:var(--text-tertiary)}
+.mx-funds .r{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mx-funds .r span{display:block;font-size:12px;color:var(--success-text,#15803d)}
+</style>
+<section class="mx-funds"><button class="top" aria-expanded="false">Your funds<small><span>Show all 4</span>{{ArrowDown01 16}}</small></button><ul><li style="--i:0;--c:#2563eb"><span class="ic">{{ChartIncrease 20}}</span><span class="n"><b>Bluechip Growth</b><span>Large cap</span></span><span class="r">₹1,24,800<span>+14.2%</span></span></li><li style="--i:1;--c:#0d9488"><span class="ic">{{Leaf01 20}}</span><span class="n"><b>Green Energy</b><span>Thematic</span></span><span class="r">₹48,250<span>+21.6%</span></span></li><li style="--i:2;--c:#d97706"><span class="ic">{{Coins01 20}}</span><span class="n"><b>Gold Savings</b><span>Commodity</span></span><span class="r">₹32,100<span>+9.8%</span></span></li><li style="--i:3;--c:#db2777"><span class="ic">{{Shield01 20}}</span><span class="n"><b>Short Term Debt</b><span>Low risk</span></span><span class="r">₹75,400<span>+6.9%</span></span></li></ul></section>
+<script>
+function fundStack(root, signal) {
+  const top = root.querySelector('.top'), word = top.querySelector('span');
+  root.addEventListener('click', () => {
+    const open = root.classList.toggle('open');
+    top.setAttribute('aria-expanded', open);
+    word.textContent = open ? 'Stack up' : 'Show all 4';
+  }, { signal });
+}
+</script>

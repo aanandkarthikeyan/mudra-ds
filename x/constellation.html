@@ -1,0 +1,46 @@
+<!--
+title: Constellation
+group: Backgrounds
+motion: Loop
+try: Move near the points
+about: Points drift and connect when they meet. Your pointer joins in as one of them.
+moves: Points travel in straight lines and bounce, links fade with distance
+timing: About 14px a second
+controls: color
+bg: 1
+auto: -
+-->
+<style>
+.mx-stars-net{--mx-color:var(--primary-default);position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:300px;overflow:hidden;background:var(--bg-surface)}
+.mx-stars-net canvas{position:absolute;inset:0;width:100%;height:100%}
+.mx-stars-net h3{position:relative;margin:0;padding:4px 20px;font:400 34px/1.2 var(--font-heading);color:var(--text-primary);text-align:center;pointer-events:none;background:radial-gradient(closest-side,var(--bg-surface) 40%,transparent)}
+</style>
+<section class="mx-stars-net"><canvas aria-hidden="true"></canvas><h3>Everyone, connected</h3></section>
+<script>
+function constellation(root, signal) {
+  const canvas = root.querySelector('canvas'), box = fit(canvas, signal);
+  const dots = Array.from({ length: 54 }, () => ({ x: Math.random(), y: Math.random(), a: Math.random() * 7, r: 1.4 + Math.random() * 1.8 }));
+  let mouse = null, last = 0;
+  root.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse = { x: (e.clientX - r.left) * box.w / r.width, y: (e.clientY - r.top) * box.h / r.height }; }, { signal });
+  root.addEventListener('pointerleave', () => { mouse = null; }, { signal });
+  loop(root, t => {
+    const { c, w, h } = box, dt = Math.min(.05, (t - last) / 1000), reach = 104;
+    last = t;
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = c.strokeStyle = getComputedStyle(root).getPropertyValue('--mx-color');
+    const pts = dots.map(d => {
+      d.x += Math.cos(d.a) * 14 * dt / w; d.y += Math.sin(d.a) * 14 * dt / h;
+      if (d.x < 0 || d.x > 1) { d.a = Math.PI - d.a; d.x = Math.min(1, Math.max(0, d.x)); }
+      if (d.y < 0 || d.y > 1) { d.a = -d.a; d.y = Math.min(1, Math.max(0, d.y)); }
+      c.globalAlpha = .75; c.beginPath(); c.arc(d.x * w, d.y * h, d.r, 0, 7); c.fill();
+      return { x: d.x * w, y: d.y * h };
+    });
+    if (mouse) pts.push(mouse);
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const far = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y), max = pts[j] === mouse ? reach * 1.5 : reach;
+      if (far > max) continue;
+      c.globalAlpha = (1 - far / max) * .5; c.beginPath(); c.moveTo(pts[i].x, pts[i].y); c.lineTo(pts[j].x, pts[j].y); c.stroke();
+    }
+  }, signal);
+}
+</script>

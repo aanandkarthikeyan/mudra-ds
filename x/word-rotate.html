@@ -1,0 +1,48 @@
+<!--
+title: Rotating word
+group: Moving text
+motion: Loop
+try: Watch
+about: One slot, many promises. The highlight stretches to fit each new word so the sentence never jumps.
+moves: Old word up, new word in, box width follows
+timing: 500ms change every 2.2s
+controls: color
+auto: -
+-->
+<style>
+.mx-turns{--mx-color:var(--primary-default);margin:0;font:400 34px/1.35 var(--font-heading);letter-spacing:-.02em;color:var(--text-primary);text-align:center}
+.mx-turns .mx-slot{position:relative;display:inline-block;height:1.35em;vertical-align:bottom;padding:0 .3em;border-radius:12px;background:color-mix(in srgb,var(--mx-color) 13%,transparent);color:color-mix(in srgb,var(--mx-color) 72%,var(--text-primary));overflow:hidden;white-space:nowrap}
+.mx-turns .mx-slot span{position:absolute;left:.3em;top:0}
+.mx-turns .mx-slot span.ghost{position:static;visibility:hidden}
+@media(max-width:480px){.mx-turns{font-size:27px}}
+</style>
+<h2 class="mx-turns">Built for <span class="mx-slot" data-words="founders,students,families,freelancers">founders</span></h2>
+<script>
+function wordRotate(root, signal) {
+  const slot = root.querySelector('.mx-slot'), words = slot.dataset.words.split(',');
+  let n = 0;
+  slot.innerHTML = `<span>${words[0]}</span>`;
+  slot.setAttribute('aria-label', words.join(', '));
+  const fit = w => {
+    const g = document.createElement('span');
+    g.className = 'ghost'; g.textContent = w; slot.append(g);
+    const width = g.getBoundingClientRect().width / (slot.getBoundingClientRect().width / slot.offsetWidth || 1);
+    g.remove();
+    return width + parseFloat(getComputedStyle(slot).paddingLeft) * 2;
+  };
+  slot.style.width = fit(words[0]) + 'px';
+  const next = () => {
+    if (document.hidden || calm()) return;
+    n = (n + 1) % words.length;
+    const old = slot.lastElementChild, now = document.createElement('span');
+    now.textContent = words[n];
+    slot.append(now);
+    move(slot, [{ width: slot.offsetWidth + 'px' }, { width: fit(words[n]) + 'px' }], { duration: 500 });
+    move(old, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0 }], { duration: 400 }).finished.then(() => old.remove(), () => { });
+    move(now, [{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500 });
+  };
+  const id = setInterval(next, 2200);
+  signal.addEventListener('abort', () => clearInterval(id));
+  document.fonts?.ready.then(() => { if (!signal.aborted) slot.style.width = fit(words[n]) + 'px'; });
+}
+</script>

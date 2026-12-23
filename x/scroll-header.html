@@ -1,0 +1,29 @@
+<!--
+title: Header that shrinks
+group: Pointer and scroll
+motion: Scroll
+try: Scroll inside the frame
+about: The large balance moves up and settles into the top bar. Scroll back and it returns.
+moves: Scale and position of the title, blur behind the bar
+timing: Follows the scroll over the first 110px
+frame: phone
+-->
+<style>
+.mx-shrink{position:relative;width:310px;max-width:100%;height:420px;overflow:auto;overscroll-behavior:contain;border-radius:30px;background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-default);font:500 14px/1.4 var(--font-body);color:var(--text-primary);scrollbar-width:none;--p:0}
+.mx-shrink header{position:sticky;top:0;z-index:2;height:60px;background:color-mix(in srgb,var(--bg-surface) calc(var(--p)*82%),transparent);-webkit-backdrop-filter:blur(calc(var(--p)*14px));backdrop-filter:blur(calc(var(--p)*14px));border-bottom:1px solid color-mix(in srgb,var(--border-default) calc(var(--p)*100%),transparent)}
+.mx-shrink h4{position:absolute;left:20px;top:62px;margin:0;font:600 36px/1.2 var(--font-body);letter-spacing:-.03em;transform-origin:0 0;transform:translateY(calc(var(--p)*-44px)) scale(calc(1 - var(--p)*.48));white-space:nowrap}
+.mx-shrink header small{position:absolute;left:20px;top:44px;color:var(--text-tertiary);opacity:calc(1 - var(--p)*2.5)}
+.mx-shrink ul{list-style:none;margin:0;padding:76px 20px 20px}
+.mx-shrink li{display:flex;align-items:center;gap:12px;height:62px;border-bottom:1px solid var(--border-subtle)}
+.mx-shrink li span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--bg-hover);color:var(--text-secondary)}
+.mx-shrink li b{flex:1;font-weight:500}
+.mx-shrink:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+</style>
+<div class="mx-shrink" tabindex="0" role="region" aria-label="Account"><header><small>Balance</small><h4>₹84,290.50</h4></header><ul><li><span>{{Coffee01 20}}</span><b>Third Wave</b>−₹320</li><li><span>{{Train01 20}}</span><b>Metro card</b>−₹500</li><li><span>{{MoneyReceive01 20}}</span><b>Salary</b>+₹96,000</li><li><span>{{ShoppingBag01 20}}</span><b>Groceries</b>−₹1,840</li><li><span>{{Film01 20}}</span><b>Cinema</b>−₹760</li><li><span>{{Fuel 20}}</span><b>Fuel</b>−₹2,000</li><li><span>{{Gift 20}}</span><b>Cashback</b>+₹45</li><li><span>{{Invoice01 20}}</span><b>Electricity</b>−₹1,310</li></ul></div>
+<script>
+function scrollHeader(root, signal) {
+  const draw = () => root.style.setProperty('--p', Math.min(1, root.scrollTop / 110).toFixed(3));
+  root.addEventListener('scroll', draw, { signal, passive: true });
+  draw();
+}
+</script>

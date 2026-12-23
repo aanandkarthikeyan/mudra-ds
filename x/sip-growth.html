@@ -1,0 +1,46 @@
+<!--
+title: SIP growth slider
+group: Fintech in motion
+motion: Follow
+try: Drag the slider
+about: Drag your monthly amount and watch ten years of growth reshape under your finger. The number and the chart move as one.
+moves: Bars and total follow the slider on springs
+timing: Spring, stiffness 210, damping 24
+controls: color
+frame: phone
+-->
+<style>
+.mx-sip{--mx-color:var(--primary-default);width:300px;max-width:100%;padding:18px;border:1px solid var(--border-default);border-radius:var(--radius-2xl);background:var(--bg-surface);font:500 13px/1.4 var(--font-body);color:var(--text-tertiary)}
+.mx-sip .big{display:block;margin:2px 0 14px;font:600 30px/1.2 var(--font-body);letter-spacing:-.02em;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.mx-sip .bars{display:flex;align-items:flex-end;gap:6px;height:110px}
+.mx-sip .bars i{flex:1;height:100%;border-radius:6px;background:linear-gradient(var(--mx-color) 0 0) bottom/100% var(--a,20%) no-repeat,linear-gradient(color-mix(in srgb,var(--mx-color) 35%,transparent) 0 0) bottom/100% var(--b,30%) no-repeat}
+.mx-sip .key{display:flex;gap:14px;margin:10px 0 14px;font-size:12px}
+.mx-sip .key span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:3px;background:var(--mx-color)}
+.mx-sip .key span+span::before{opacity:.35}
+.mx-sip label{display:flex;justify-content:space-between;color:var(--text-primary);font-weight:600}
+.mx-sip input{width:100%;height:28px;margin:6px 0 0;accent-color:var(--mx-color);cursor:grab}
+.mx-sip input{appearance:none;background:none}
+.mx-sip input::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--mx-color) var(--at,20%),var(--border-default) 0)}
+.mx-sip input::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--mx-color) var(--at,20%),var(--border-default) 0)}
+.mx-sip input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-8px;border:2px solid var(--mx-color);border-radius:50%;background:#fff;box-shadow:var(--shadow-1)}
+.mx-sip input::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--mx-color);border-radius:50%;background:#fff}
+</style>
+<div class="mx-sip">In 10 years you could have<output class="big">₹11.6 L</output><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="key"><span>You put in</span><span>Growth at 12%</span></div><label><span>Monthly SIP</span><span class="amt">₹5,000</span></label><input type="range" min="500" max="25000" step="500" value="5000" aria-label="Monthly SIP amount"></div>
+<script>
+function sipGrowth(root, signal) {
+  const $ = s => root.querySelector(s), bars = [...root.querySelectorAll('i')], input = $('input'), rate = .12 / 12, most = 25000;
+  const worth = (m, y) => m * ((1 + rate) ** (y * 12) - 1) / rate * (1 + rate);
+  const roof = worth(most, 10);
+  const go = spring({ m: 5000 }, ({ m }) => {
+    bars.forEach((b, i) => {
+      const scale = v => Math.max(2, Math.sqrt(v / roof) * 100) + '%';  // square root keeps small amounts readable
+      b.style.setProperty('--a', scale(m * 12 * (i + 1)));
+      b.style.setProperty('--b', scale(worth(m, i + 1)));
+    });
+    $('.big').textContent = '₹' + (worth(m, 10) / 1e5).toFixed(1) + ' L';
+  }, { stiffness: 210, damping: 24, signal });
+  const read = jump => { input.style.setProperty('--at', (input.value - input.min) / (input.max - input.min) * 100 + '%'); $('.amt').textContent = '₹' + (+input.value).toLocaleString('en-IN'); go({ m: +input.value }, jump); };
+  input.addEventListener('input', () => read(), { signal });
+  read(true);
+}
+</script>

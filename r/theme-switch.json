@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "theme-switch",
+ "type": "registry:component",
+ "title": "Sun and moon switch",
+ "description": "Day turns into night inside the switch. The sun slides, a shadow bites into it to make the moon, and stars come out.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-theme-switch",
+ "files": [
+  {
+   "path": "mudra/theme-switch.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/theme-switch.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './theme-switch.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\nfunction themeSwitch(root, signal) {\n  root.addEventListener('click', () => root.setAttribute('aria-checked', root.getAttribute('aria-checked') !== 'true'), { signal });\n}\n\nexport default function ThemeSwitch({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    themeSwitch(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <button className={`mx-sky ${className}`} role=\"switch\" aria-checked=\"false\" aria-label=\"Dark theme\" ref={ref} {...props}>\n      <span className=\"cloud\">\n      </span>\n      <span className=\"star\">\n      </span>\n      <span className=\"knob\">\n      </span>\n    </button>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/theme-switch.css",
+   "type": "registry:file",
+   "target": "components/mudra/theme-switch.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-sky{--border-focus:#2563eb;--ease-spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--ease-standard:cubic-bezier(.2,0,0,1)}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-sky{--border-focus:#609afa}\n@supports(corner-shape:squircle){.mx-sky,.mx-sky *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-sky,.mx-sky *,.mx-sky ::before,.mx-sky ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-sky,.mx-sky *{box-sizing:border-box}\n\n.mx-sky{position:relative;width:104px;height:48px;padding:0;border:0;border-radius:999px;corner-shape:round;background:linear-gradient(#38a3f1,#9bd7ff);overflow:hidden;cursor:pointer;box-shadow:inset 0 2px 6px rgb(0 0 0/.25);-webkit-tap-highlight-color:transparent}\n.mx-sky:focus-visible{outline:3px solid var(--border-focus);outline-offset:3px}\n.mx-sky::before{content:\"\";position:absolute;inset:0;background:linear-gradient(#0b1533,#1e3a6e);opacity:0;transition:opacity .5s}\n.mx-sky .knob{position:absolute;left:5px;top:5px;width:38px;height:38px;border-radius:50%;corner-shape:round;background:#fbbf24;box-shadow:0 0 0 9px rgb(255 255 255/.2),0 0 0 19px rgb(255 255 255/.12);overflow:hidden;transition:translate .6s var(--ease-spring),background .4s}\n.mx-sky .knob::after{content:\"\";position:absolute;inset:0;border-radius:50%;corner-shape:round;background:#1a3260;translate:110% -40%;transition:translate .5s var(--ease-standard)}\n.mx-sky .cloud{position:absolute;right:10px;bottom:-4px;width:20px;height:20px;border-radius:50%;corner-shape:round;background:#fff;box-shadow:-16px 6px 0 2px #fff,12px 4px 0 3px #fff,-30px 12px 0 2px #fff;transition:translate .5s var(--ease-standard)}\n.mx-sky .star{position:absolute;left:18px;top:12px;width:3px;height:3px;border-radius:50%;corner-shape:round;background:#fff;box-shadow:16px 12px 0 -.5px #fff,26px -3px 0 0 #fff,6px 20px 0 -.5px #fff,34px 18px 0 -.3px #fff;translate:0 -46px;transition:translate .6s var(--ease-spring)}\n.mx-sky[aria-checked=true]::before{opacity:1}\n.mx-sky[aria-checked=true] .knob{translate:56px 0;background:#e6ecf5}\n.mx-sky[aria-checked=true] .knob::after{translate:34% -14%}\n.mx-sky[aria-checked=true] .cloud{translate:0 40px}\n.mx-sky[aria-checked=true] .star{translate:0}\n"
+  }
+ ]
+}

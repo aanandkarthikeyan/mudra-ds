@@ -1,0 +1,42 @@
+<!--
+title: Cursor that talks
+group: Pointer and scroll
+motion: Follow
+try: Move over each area
+about: The cursor grows into a small label that says what a click will do: View, Drag, Play.
+moves: A dot follows with a lag, then widens to fit its word
+timing: Spring, stiffness 320, damping 28
+controls: color
+-->
+<style>
+.mx-cursor{--mx-color:var(--primary-default);position:relative;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:10px;width:440px;max-width:100%;height:270px}
+.mx-cursor>div{border-radius:20px;background:linear-gradient(150deg,var(--a),var(--b));display:flex;align-items:flex-end;padding:16px;color:#fff;font:600 15px/1.3 var(--font-body)}
+.mx-cursor>div:first-child{grid-row:span 2}
+.mx-cursor .mx-tip{position:absolute;left:0;top:0;z-index:2;display:grid;place-items:center;min-width:14px;height:14px;padding:0;margin:0;border-radius:99px;background:var(--mx-color);color:#fff;font:600 13px/1 var(--font-body);pointer-events:none;opacity:0;white-space:nowrap;transition:opacity .2s}
+.mx-cursor .mx-tip b{font-weight:600;display:block;overflow:hidden;width:var(--w,0px);opacity:0;transition:width .3s var(--ease-standard),opacity .2s;text-align:center}
+.mx-cursor .mx-tip.say{height:34px}
+.mx-cursor .mx-tip.say b{opacity:1}
+@media(hover:hover){.mx-cursor:hover{cursor:none}}
+</style>
+<div class="mx-cursor"><div data-say="View trip" style="--a:#fb923c;--b:#7c2d12">Ladakh</div><div data-say="Play film" style="--a:#22d3ee;--b:#155e75">Film</div><div data-say="Drag" style="--a:#4ade80;--b:#14532d">Map</div><span class="mx-tip" aria-hidden="true"><b></b></span></div>
+<script>
+function cursorLabel(root, signal) {
+  const tip = root.querySelector('.mx-tip'), word = tip.firstElementChild;
+  const go = spring({ x: 0, y: 0 }, p => { tip.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`; }, { stiffness: 320, damping: 28, signal });
+  let inside = false;
+  root.addEventListener('pointermove', e => {
+    const r = root.getBoundingClientRect(), k = r.width / root.offsetWidth;
+    go({ x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }, !inside);
+    inside = true;
+    tip.style.opacity = 1;
+    const say = e.target.closest('[data-say]')?.dataset.say || '';
+    if (say !== word.dataset.now) {
+      word.dataset.now = say;
+      if (say) word.textContent = say;
+      tip.style.setProperty('--w', say ? say.length * 7.6 + 24 + 'px' : '0px');
+      tip.classList.toggle('say', !!say);
+    }
+  }, { signal });
+  root.addEventListener('pointerleave', () => { inside = false; tip.style.opacity = 0; }, { signal });
+}
+</script>

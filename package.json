@@ -1,6 +1,6 @@
 {
   "name": "mudra-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Mudra: a design system built for people and for AI. CSS components, design tokens and 800+ icons.",
   "homepage": "https://aanandkarthikeyan.github.io/mudra-ds/",
   "repository": { "type": "git", "url": "git+https://github.com/aanandkarthikeyan/mudra-ds.git" },

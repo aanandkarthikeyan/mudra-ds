@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "folder-open",
+ "type": "registry:component",
+ "title": "Folder that opens",
+ "description": "The flap tips forward and three papers peek out. A friendly way to show documents or statements.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-folder-open",
+ "files": [
+  {
+   "path": "mudra/folder-open.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/folder-open.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './folder-open.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { color?: string; };\n\nfunction folderOpen(root, signal) {\n  root.addEventListener('click', () => root.classList.toggle('open'), { signal });\n}\n\nexport default function FolderOpen({ color, className = '', style, ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    folderOpen(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <button className={`mx-folder ${className}`} aria-label=\"Statements, 3 files\" ref={ref} style={{ '--mx-color': color, ...style }} {...props}>\n      <span className=\"back\">\n      </span>\n      <span className=\"doc\" style={{ '--i': '0' }}>\n      </span>\n      <span className=\"doc\" style={{ '--i': '2' }}>\n      </span>\n      <span className=\"doc\" style={{ '--i': '1' }}>\n      </span>\n      <span className=\"flap\">\n        Statements\n      </span>\n    </button>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/folder-open.css",
+   "type": "registry:file",
+   "target": "components/mudra/folder-open.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-folder{--font-body:Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;--border-focus:#2563eb;--ease-spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-folder{--border-focus:#609afa}\n@supports(corner-shape:squircle){.mx-folder,.mx-folder *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-folder,.mx-folder *,.mx-folder ::before,.mx-folder ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-folder,.mx-folder *{box-sizing:border-box}\n\n.mx-folder{--mx-color:#f59e0b;position:relative;width:190px;height:150px;margin-top:40px;padding:0;border:0;background:none;perspective:700px;cursor:pointer;font:600 14px/1 var(--font-body);-webkit-tap-highlight-color:transparent}\n.mx-folder:focus-visible{outline:3px solid var(--border-focus);outline-offset:8px;border-radius:16px}\n.mx-folder .back{position:absolute;inset:0;border-radius:6px 18px 18px;background:color-mix(in srgb,var(--mx-color) 80%,#000)}\n.mx-folder .back::before{content:\"\";position:absolute;left:0;bottom:calc(100% - 1px);width:76px;height:18px;border-radius:12px 12px 0 0;background:inherit}\n.mx-folder .flap{position:absolute;inset:18px 0 0;border-radius:14px 14px 18px 18px;background:linear-gradient(color-mix(in srgb,var(--mx-color) 82%,#fff),var(--mx-color));box-shadow:inset 0 1px rgb(255 255 255/.5);transform-origin:50% 100%;transition:transform .5s var(--ease-spring);display:flex;align-items:flex-end;padding:16px;color:#451a03}\n.mx-folder .doc{position:absolute;left:18px;right:18px;top:14px;height:110px;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgb(2 6 23/.18);transition:transform .5s var(--ease-spring) calc(var(--i)*50ms)}\n.mx-folder .doc::before{content:\"\";position:absolute;inset:14px 34px auto 14px;height:5px;border-radius:9px;corner-shape:round;background:#cbd5e1;box-shadow:0 12px #e2e8f0,0 24px #e2e8f0}\n.mx-folder:is(:hover,:focus-visible,.open) .flap{transform:rotateX(-38deg)}\n.mx-folder:is(:hover,:focus-visible,.open) .doc{transform:translate(calc((var(--i) - 1)*30px),calc(-46px - (1 - abs(var(--i) - 1))*12px)) rotate(calc((var(--i) - 1)*9deg))}\n"
+  }
+ ]
+}

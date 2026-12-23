@@ -1,0 +1,32 @@
+<!--
+title: Radial menu
+group: Moving navigation
+motion: Stagger
+try: Tap plus
+about: Actions fan out in an arc within thumb reach and fold back into the button that made them.
+moves: Items travel along their own angle. The plus turns 45 degrees.
+timing: 500ms spring, 40ms apart
+controls: color
+auto: .main
+frame: phone
+-->
+<style>
+.mx-radial{--mx-color:var(--primary-default);position:relative;width:240px;height:160px}
+.mx-radial button{position:absolute;left:50%;bottom:8px;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mx-radial .main{z-index:1;width:60px;height:60px;margin-left:-30px;background:var(--mx-color);color:#fff;box-shadow:0 10px 20px -8px var(--mx-color);transition:scale .2s}
+.mx-radial .main:active{scale:.92}
+.mx-radial .main svg{transition:rotate .45s var(--ease-spring)}
+.mx-radial.open .main svg{rotate:45deg}
+.mx-radial .item{width:48px;height:48px;margin:0 0 6px -24px;background:var(--bg-surface);color:color-mix(in srgb,var(--mx-color) 72%,var(--text-primary));box-shadow:var(--shadow-3),0 0 0 1px var(--border-default);opacity:0;visibility:hidden;scale:.3;transition:transform .3s var(--ease-standard),scale .3s,opacity .2s,visibility .3s}
+.mx-radial.open .item{opacity:1;visibility:visible;scale:1;transform:rotate(calc(-72deg + var(--i)*48deg)) translateY(-92px) rotate(calc(72deg - var(--i)*48deg));transition:transform .5s var(--ease-spring) calc(var(--i)*40ms),scale .5s var(--ease-spring) calc(var(--i)*40ms),opacity .2s calc(var(--i)*40ms)}
+.mx-radial button:focus-visible{outline:3px solid var(--border-focus);outline-offset:3px}
+</style>
+<div class="mx-radial"><button class="item" style="--i:0" aria-label="Scan">{{QrCodeScan 22}}</button><button class="item" style="--i:1" aria-label="Send">{{MoneySend01 22}}</button><button class="item" style="--i:2" aria-label="Receive">{{MoneyReceive01 22}}</button><button class="item" style="--i:3" aria-label="Split">{{UserGroup 22}}</button><button class="main" aria-label="Quick actions" aria-expanded="false">{{PlusSign 26}}</button></div>
+<script>
+function radialMenu(root, signal) {
+  const main = root.querySelector('.main');
+  const set = open => { root.classList.toggle('open', open); main.setAttribute('aria-expanded', open); };
+  root.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b === main && !root.classList.contains('open')); }, { signal });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); main.focus(); } }, { signal });
+}
+</script>

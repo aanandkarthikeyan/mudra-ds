@@ -128,8 +128,26 @@ accordion: ['Accordion, open', 'Height opens first, then the text fades in', `<d
 fab: ['Speed dial, fan out', 'Actions open from the button that owns them', `<div class="ml-fab">${['Camera01', 'Image01', 'File01'].map(n => `<i>${I(n, 16)}</i>`).join('')}<b>${I('Add01', 20)}</b></div>`,
   s => { const f = $$(s, 'i'); S(f.reverse(), (e, i) => [{ transform: `translateY(${(i + 1) * 40}px) scale(.4)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { d: 360, each: 45, e: spring }); A($(s, 'b svg'), [{ transform: 'rotate(0)' }, { transform: 'rotate(45deg)' }], { d: 320, e: spring }); }],
 };
-const tile = k => { const [t, d, h, f] = R[k]; return `<div class="ml-tile" data-ml="${k}" ${f ? `role="button" tabindex="0" aria-label="Play ${t}"` : ''}><div class="ml-stage">${h}</div><div class="ml-meta"><b>${t}</b><small>${d}</small></div>${f ? `<span class="ml-re">${I('Refresh', 15)}</span><button class="ml-cp" data-mlcopy="${k}">Copy code</button>` : '<span class="ml-loop">Loops</span>'}</div>`; };
+const tile = k => { const [t, d, h, f] = R[k]; return `<div class="ml-tile" data-ml="${k}" ${f ? `role="button" tabindex="0" aria-label="Play ${t}"` : ''}><div class="ml-stage">${h}</div><div class="ml-meta"><b>${t}</b><small>${d}</small></div>${f ? `<span class="ml-re">${I('Refresh', 15)}</span><button class="ml-cp" data-mlcopy="${k}">Copy code</button>` : `<span class="ml-loop">Loops</span><button class="ml-cp" data-mlcopy="${k}">Copy code</button>`}</div>`; };
 const lib = keys => `<div class="ml-bar"><button class="btn outline sm" data-mlall>${I('PlayCircle', 16)}Play all</button><div class="seg sm" role="group" aria-label="Speed"><button class="on" data-mlspeed="1">1×</button><button data-mlspeed=".5">0.5×</button><button data-mlspeed=".25">0.25×</button></div><label class="toggle sm"><input type="checkbox" role="switch" data-mlred><span class="tr"></span>Reduced motion</label></div><div class="ml-gridw">${keys.map(tile).join('')}</div>`;
+/* A complete snippet: the markup, only the CSS it uses, its token values and the readable source written by the build */
+const wrap = (k, h) => `<div class="ml-tile" data-ml="${k}"><div class="ml-stage">${h}</div></div>`;
+const snippet = async k => {
+  const [src, sheet] = await (window.__ml ||= Promise.all([fetch('dist/motion.json').then(r => r.json()), fetch('dist/site.css').then(r => r.text())])), [t, d, h] = R[k];
+  const box = document.createElement('div'); box.innerHTML = wrap(k, h); box.hidden = true; document.body.append(box);
+  const all = [box.firstChild, ...box.querySelectorAll('*')];
+  /* Read the stylesheet as text: the browser's own copy drops shorthands that use variables */
+  const rules = [...sheet.matchAll(/(@keyframes [\w-]+)\{((?:[^{}]*\{[^{}]*\})*)\}|@[\w-]+[^{};]*\{((?:[^{}]*\{[^{}]*\})*)\}|([^{}@;]+)\{([^{}]*)\}/g)];
+  const hit = q => { try { return all.some(x => x.matches(q.replace(/::?(before|after|hover)/g, ''))); } catch { return false; } };
+  const css = rules.filter(r => r[4] && /[.[]/.test(r[4]) && hit(r[4])).map(r => `${r[4]}{${r[5]}}`);
+  const words = new Set((css.join(' ') + h).match(/[\w-]+/g));
+  css.push(...rules.filter(r => r[1] && words.has(r[1].slice(11))).map(r => `${r[1]}{${r[2]}}`));
+  box.remove();
+  const root = getComputedStyle(document.documentElement), text = '--font-body' + css.join('\n') + h + (src[k] || '');
+  const vars = [...new Set(text.match(/--[\w-]+/g) || [])].map(n => [n, root.getPropertyValue(n).trim()]).filter(x => x[1]).map(x => x.join(':')).join(';');
+  return `<!-- Mudra: ${t}. ${d} -->\n<style>\n:root{${vars}}\n.ml-tile{width:300px;max-width:100%;font-family:var(--font-body,system-ui)}\n${css.join('\n')}\n</style>\n\n${wrap(k, h)}\n${src[k] ? `\n<script>\n{\n${src[k]}\n\nplay(document.currentScript.previousElementSibling.firstElementChild);\n}\n</script>` : ''}`;
+};
+window.MLR = R; window.mlSnippet = snippet;
 const play = t => { const f = R[t.dataset.ml][3]; if (f) f(t.querySelector('.ml-stage')); };
 const after = m => {
   ctl.speed = 1; ctl.reduced = false;
@@ -138,7 +156,7 @@ const after = m => {
 };
 document.addEventListener('click', e => {
   let el;
-  if ((el = e.target.closest('[data-mlcopy]'))) { e.stopPropagation(); const f = R[el.dataset.mlcopy]; navigator.clipboard?.writeText(`/* ${f[0]}: ${f[1]} */\nconst play = ${f[3].toString()};`).catch(() => { }); el.textContent = 'Copied'; setTimeout(() => el.textContent = 'Copy code', 1200); return; }
+  if ((el = e.target.closest('[data-mlcopy]'))) { e.stopPropagation(); snippet(el.dataset.mlcopy).then(t => navigator.clipboard?.writeText(t)).then(() => { el.textContent = 'Copied'; setTimeout(() => el.textContent = 'Copy code', 1200); }).catch(() => { }); return; }
   if ((el = e.target.closest('.ml-tile'))) { play(el); return; }
   if ((el = e.target.closest('[data-mlall]'))) { el.closest('.sec').querySelectorAll('.ml-tile').forEach(play); return; }
   if ((el = e.target.closest('[data-mlspeed]'))) { ctl.speed = +el.dataset.mlspeed; main.style.setProperty('--ml-sp', 1 / ctl.speed); el.closest('.sec').querySelectorAll('.ml-tile').forEach(play); }

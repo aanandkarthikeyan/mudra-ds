@@ -1,0 +1,45 @@
+<!--
+title: Hidden balance
+group: Fintech in motion
+motion: Reveal
+try: Tap the eye
+about: For checking money in public. Digits scramble into place when shown, and blur into dots when hidden.
+moves: Each digit cycles and locks, left to right
+timing: 60ms per digit
+auto: button
+-->
+<style>
+.mx-bal{display:inline-flex;align-items:center;gap:14px;padding:18px 20px;border-radius:var(--radius-2xl);border:1px solid var(--border-default);background:var(--bg-surface);font:500 13px/1.4 var(--font-body);color:var(--text-tertiary)}
+.mx-bal b{display:block;min-width:7.6em;font:600 28px/1.25 var(--font-body);letter-spacing:-.02em;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.mx-bal button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--bg-hover);color:var(--text-secondary);cursor:pointer}
+.mx-bal button:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.mx-bal svg{grid-area:1/1;transition:scale .3s var(--ease-spring),opacity .2s}
+.mx-bal svg:last-child,.mx-bal.show svg:first-child{scale:.4;opacity:0}
+.mx-bal.show svg:last-child{scale:1;opacity:1}
+</style>
+<div class="mx-bal" data-value="₹2,80,550.40"><div>Total balance<b aria-live="polite">₹••••••</b></div><button aria-label="Show balance" aria-pressed="false">{{View 20}}{{ViewOff 20}}</button></div>
+<script>
+function balanceReveal(root, signal) {
+  const out = root.querySelector('b'), button = root.querySelector('button'), value = root.dataset.value;
+  let id;
+  button.addEventListener('click', () => {
+    const show = root.classList.toggle('show');
+    button.setAttribute('aria-pressed', show);
+    button.setAttribute('aria-label', show ? 'Hide balance' : 'Show balance');
+    clearInterval(id);
+    if (!show) {
+      out.textContent = '₹••••••';
+      move(out, [{ filter: 'blur(8px)', opacity: .3 }, { filter: 'none', opacity: 1 }], { duration: 250 });
+      return;
+    }
+    let step = calm() ? 99 : 0;
+    const draw = () => {
+      const fixed = Math.floor(step++ / 2);
+      out.textContent = [...value].map((c, i) => i < fixed || !/\d/.test(c) ? c : Math.floor(Math.random() * 10)).join('');
+      if (fixed >= value.length) clearInterval(id);
+    };
+    id = setInterval(draw, 30); draw();
+  }, { signal });
+  signal.addEventListener('abort', () => clearInterval(id));
+}
+</script>

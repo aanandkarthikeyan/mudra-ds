@@ -1,0 +1,24 @@
+<!--
+title: Marker highlight
+group: Moving text
+motion: Reveal
+try: Press replay
+about: A marker stroke sweeps behind the words that matter, with a slightly rough edge so it feels drawn by hand.
+moves: A background stripe grows from left to right
+timing: 800ms, starts as the text scrolls into view
+auto: -
+-->
+<style>
+.mx-marker{max-width:400px;margin:0;font:400 26px/1.55 var(--font-heading);color:var(--text-primary);text-align:center}
+.mx-marker mark{--c:#fde047;padding:0 .12em;border-radius:.5em .2em .6em .25em;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 60%,transparent),var(--c) 5% 92%,color-mix(in srgb,var(--c) 50%,transparent)) 0 60%/0 78% no-repeat;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size .8s var(--ease-standard) calc(var(--i,0)*.5s)}
+.mx-marker.on mark{background-size:100% 78%;color:#1c1917}
+@media(max-width:480px){.mx-marker{font-size:22px}}
+</style>
+<p class="mx-marker">People save more when the goal has <mark>a name</mark> and they can <mark style="--i:1;--c:#86efac">see it grow</mark>.</p>
+<script>
+function markerText(root, signal) {
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { root.classList.add('on'); io.disconnect(); } }, { threshold: .8 });
+  io.observe(root);
+  signal.addEventListener('abort', () => io.disconnect());
+}
+</script>

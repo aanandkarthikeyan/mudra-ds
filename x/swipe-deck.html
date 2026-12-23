@@ -1,0 +1,63 @@
+<!--
+title: Swipe deck
+group: Moving cards
+motion: Drag
+try: Throw a card left or right
+about: Decide by feel. The card turns as you drag, a stamp fades in, and the next one steps up.
+moves: The top card follows your finger, then flies the way you threw it
+timing: Spring back 260 / 24, throw 350ms
+frame: phone
+-->
+<style>
+.mx-deck{position:relative;width:250px;max-width:100%;height:350px;font:500 14px/1.4 var(--font-body);color:#fff}
+.mx-deck article{position:absolute;inset:0 0 78px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border-radius:22px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 74%,#020617));box-shadow:0 14px 28px -16px rgb(2 6 23/.6);transform:translateY(calc(var(--i)*12px)) scale(calc(1 - var(--i)*.06));transform-origin:50% 100%;transition:transform .45s var(--ease-spring);touch-action:none;user-select:none}
+.mx-deck article.top{cursor:grab;transition:none}
+.mx-deck article.top:active{cursor:grabbing}
+.mx-deck b{display:block;font:400 26px/1.15 var(--font-heading)}
+.mx-deck em{position:absolute;top:20px;right:18px;padding:4px 10px;border:2.5px solid;border-radius:8px;font:700 15px/1.2 var(--font-body);opacity:0;rotate:10deg}
+.mx-deck em+em{rotate:-10deg}
+.mx-deck nav{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:14px}
+.mx-deck nav button{width:46px;height:46px;border:1px solid var(--border-default);border-radius:50%;display:grid;place-items:center;background:var(--bg-surface);color:var(--c);cursor:pointer;transition:scale .2s}
+.mx-deck nav button:active{scale:.9}
+.mx-deck nav button:focus-visible{outline:3px solid var(--border-focus)}
+</style>
+<div class="mx-deck" aria-label="Fund ideas"><nav><button data-go="-1" style="--c:#dc2626" aria-label="Skip">{{Cancel01 20}}</button><button data-go="1" style="--c:#16a34a" aria-label="Save">{{Favourite 20 f}}</button></nav></div>
+<script>
+function swipeDeck(root, signal) {
+  const ideas = [['#1d4ed8', '{{ChartIncrease 34}}', 'Bluechip Growth', '14.2% a year, medium risk'], ['#0f766e', '{{Leaf01 34}}', 'Green Energy', '21.6% a year, high risk'], ['#b45309', '{{Coins01 34}}', 'Gold Savings', '9.8% a year, low risk'], ['#be185d', '{{Globe02 34}}', 'World Tech', '18.1% a year, high risk']];
+  let next = 0, from = null, go, busy = false;
+  const cards = () => [...root.querySelectorAll('article')];
+  const add = () => {
+    const [c, icon, name, note] = ideas[next++ % ideas.length], el = document.createElement('article');
+    el.style.cssText = `--c:${c}`;
+    el.innerHTML = `${icon}<em>Save</em><em>Skip</em><div><b>${name}</b>${note}</div>`;
+    root.prepend(el);
+  };
+  const order = () => {
+    const all = cards().reverse();
+    all.forEach((el, i) => { el.style.setProperty('--i', i); el.style.zIndex = 9 - i; el.classList.toggle('top', !i); });
+    const top = all[0], [save, skip] = top.querySelectorAll('em');
+    go = spring({ x: 0, y: 0 }, p => {
+      top.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.x / 14}deg)`;
+      top.at = p;
+      save.style.opacity = p.x / 80; skip.style.opacity = -p.x / 80;
+    }, { stiffness: 260, damping: 24, signal });
+    root.top = top;
+  };
+  const fling = side => {
+    if (busy) return;
+    busy = true;
+    const top = root.top, at = top.at || { x: 0, y: 0 };
+    move(top, [{ transform: `translate(${at.x}px,${at.y}px) rotate(${at.x / 14}deg)`, opacity: 1 }, { transform: `translate(${side * 420}px,${at.y + 30}px) rotate(${side * 28}deg)`, opacity: 0 }], { duration: 350, easing: 'cubic-bezier(.3,0,.8,.6)' })
+      .finished.then(() => { top.remove(); add(); order(); busy = false; }, () => { });
+    cards().reverse().slice(1).forEach((el, i) => el.style.setProperty('--i', i));
+  };
+  add(); add(); add(); order();
+  root.addEventListener('pointerdown', e => { if (!busy && e.target.closest('article') === root.top) { from = { x: e.clientX, y: e.clientY }; root.top.setPointerCapture(e.pointerId); } }, { signal });
+  root.addEventListener('pointermove', e => { if (from) go({ x: e.clientX - from.x, y: (e.clientY - from.y) * .4 }, true); }, { signal });
+  const drop = e => { if (!from) return; const x = e.clientX - from.x; from = null; Math.abs(x) > 80 ? fling(Math.sign(x)) : go({ x: 0, y: 0 }); };
+  root.addEventListener('pointerup', drop, { signal });
+  root.addEventListener('pointercancel', () => { from = null; go({ x: 0, y: 0 }); }, { signal });
+  root.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) fling(+b.dataset.go); }, { signal });
+}
+</script>

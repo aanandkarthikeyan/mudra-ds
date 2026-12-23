@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "marker-text",
+ "type": "registry:component",
+ "title": "Marker highlight",
+ "description": "A marker stroke sweeps behind the words that matter, with a slightly rough edge so it feels drawn by hand.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-marker-text",
+ "files": [
+  {
+   "path": "mudra/marker-text.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/marker-text.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './marker-text.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\nfunction markerText(root, signal) {\n  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { root.classList.add('on'); io.disconnect(); } }, { threshold: .8 });\n  io.observe(root);\n  signal.addEventListener('abort', () => io.disconnect());\n}\n\nexport default function MarkerText({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    markerText(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <p className={`mx-marker ${className}`} ref={ref} {...props}>\n      {\"People save more when the goal has \"}\n      <mark>\n        a name\n      </mark>\n      {\" and they can \"}\n      <mark style={{ '--i': '1', '--c': '#86efac' }}>\n        see it grow\n      </mark>\n      .\n    </p>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/marker-text.css",
+   "type": "registry:file",
+   "target": "components/mudra/marker-text.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-marker{--font-heading:\"Literata\", Georgia, \"Times New Roman\", serif;--text-primary:#13161c;--ease-standard:cubic-bezier(.2,0,0,1)}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-marker{--text-primary:#f6f7f9}\n@supports(corner-shape:squircle){.mx-marker,.mx-marker *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-marker,.mx-marker *,.mx-marker ::before,.mx-marker ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-marker,.mx-marker *{box-sizing:border-box}\n\n.mx-marker{max-width:400px;margin:0;font:400 26px/1.55 var(--font-heading);color:var(--text-primary);text-align:center}\n.mx-marker mark{--c:#fde047;padding:0 .12em;border-radius:.5em .2em .6em .25em;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 60%,transparent),var(--c) 5% 92%,color-mix(in srgb,var(--c) 50%,transparent)) 0 60%/0 78% no-repeat;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size .8s var(--ease-standard) calc(var(--i,0)*.5s)}\n.mx-marker.on mark{background-size:100% 78%;color:#1c1917}\n@media(max-width:480px){.mx-marker{font-size:22px}}\n"
+  }
+ ]
+}

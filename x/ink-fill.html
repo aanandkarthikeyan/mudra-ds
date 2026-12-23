@@ -1,0 +1,29 @@
+<!--
+title: Ink fill button
+group: Animated buttons
+motion: Follow
+try: Enter from any side
+about: Colour floods in from the exact point your pointer crossed the edge, and drains out where you leave.
+moves: A circle scales from 0 to cover the button. The label changes colour as the ink passes.
+timing: 500ms, standard easing
+controls: size, color
+-->
+<style>
+/* @use btn */
+.mx-ink{background:transparent;color:var(--text-primary);box-shadow:inset 0 0 0 1.5px var(--border-strong);overflow:hidden;isolation:isolate;transition:color .3s,box-shadow .3s}
+.mx-ink::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:240%;aspect-ratio:1;border-radius:50%;background:var(--mx-color);translate:-50% -50%;scale:0;transition:scale .5s var(--ease-standard)}
+.mx-ink:hover,.mx-ink:focus-visible{color:#fff;box-shadow:inset 0 0 0 1.5px var(--mx-color)}
+.mx-ink:hover::before,.mx-ink:focus-visible::before{scale:1}
+</style>
+<button class="mx-btn mx-ink">See all funds</button>
+<script>
+function inkFill(root, signal) {
+  const mark = e => {
+    const r = root.getBoundingClientRect();
+    root.style.setProperty('--x', e.clientX - r.left + 'px');
+    root.style.setProperty('--y', e.clientY - r.top + 'px');
+  };
+  root.addEventListener('pointerenter', mark, { signal });
+  root.addEventListener('pointerleave', mark, { signal });
+}
+</script>

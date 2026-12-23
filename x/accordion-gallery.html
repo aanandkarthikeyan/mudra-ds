@@ -1,0 +1,32 @@
+<!--
+title: Accordion gallery
+group: Moving cards
+motion: Morph
+try: Hover or tap a strip
+about: Four strips share one row. The one you point at opens and the rest politely make room.
+moves: Flex grow, with the caption arriving after the space does
+timing: 550ms, standard easing
+-->
+<style>
+.mx-strips{display:flex;gap:8px;width:460px;max-width:100%;height:260px;font:500 13px/1.4 var(--font-body)}
+.mx-strips button{position:relative;flex:1;min-width:0;padding:0;border:0;border-radius:20px;overflow:hidden;background:linear-gradient(170deg,var(--a),var(--b));color:#fff;text-align:left;cursor:pointer;transition:flex-grow .55s var(--ease-standard)}
+.mx-strips button.on{flex-grow:5}
+.mx-strips button:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+.mx-strips svg{position:absolute;left:50%;bottom:16px;translate:-50% 0;transition:left .55s var(--ease-standard)}
+.mx-strips .on svg{left:32px}
+.mx-strips span{position:absolute;left:56px;bottom:13px;width:180px;opacity:0;translate:0 10px;transition:opacity .15s,translate .15s}
+.mx-strips .on span{opacity:1;translate:0;transition:opacity .3s .25s,translate .4s var(--ease-standard) .25s}
+.mx-strips b{display:block;font-size:15px;font-weight:600}
+@media(max-width:420px){.mx-strips span{width:110px}}
+.mx-strips>*{font:inherit}
+</style>
+<div class="mx-strips"><button class="on" style="--a:#fb923c;--b:#7c2d12">{{Mountain 22}}<span><b>Hills</b>12 stays</span></button><button style="--a:#22d3ee;--b:#164e63">{{Beach 22}}<span><b>Beaches</b>28 stays</span></button><button style="--a:#4ade80;--b:#14532d">{{Tree01 22}}<span><b>Forests</b>9 stays</span></button><button style="--a:#fbbf24;--b:#854d0e">{{Sun01 22}}<span><b>Deserts</b>6 stays</span></button></div>
+<script>
+function accordionGallery(root, signal) {
+  const pick = e => {
+    const b = e.target.closest('button');
+    if (b) for (const c of root.children) c.classList.toggle('on', c === b);
+  };
+  for (const type of ['pointerover', 'click', 'focusin']) root.addEventListener(type, pick, { signal });
+}
+</script>

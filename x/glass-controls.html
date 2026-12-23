@@ -1,0 +1,48 @@
+<!--
+title: Control centre
+group: Liquid Glass
+motion: Stagger
+try: Tap tiles and drag the sliders
+about: A full panel of glass controls. Tiles light up when on, and the tall sliders stretch if you pull past the end.
+moves: Tiles press in, icons fill, sliders rubber-band
+timing: 300ms spring, 30ms apart on entry
+auto: -
+frame: phone
+-->
+<style>
+.mx-cc{position:relative;width:320px;max-width:100%;height:394px;border-radius:36px;overflow:hidden;color:#fff;font:600 13px/1.3 var(--font-body)}
+.mx-cc>.mx-scene{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.8)}
+.mx-cc .grid{position:absolute;inset:18px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:62px;gap:12px}
+.mx-cc .t{position:relative;border:0;padding:0;color:inherit;font:inherit;border-radius:31px;background:rgb(15 23 42/.36);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18),inset 0 1.5px 2px rgb(255 255 255/.45),0 8px 18px -10px rgb(2 6 23/.6);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.mx-cc button.t{cursor:pointer;transition:scale .3s var(--ease-spring),background .25s,color .25s}
+.mx-cc button.t:active{scale:.92}
+.mx-cc button.t[aria-pressed=true]{background:rgb(255 255 255/.92);color:var(--c)}
+.mx-cc .w2{grid-column:span 2;justify-content:flex-start;padding:0 16px;text-align:left}
+.mx-cc .tall{grid-row:span 3;touch-action:none;cursor:ns-resize;transform-origin:50% 100%}
+.mx-cc .tall i{position:absolute;inset:auto 0 0;height:100%;background:rgb(255 255 255/.9);transform-origin:bottom;scale:1 var(--v)}
+.mx-cc .tall svg{position:absolute;bottom:16px;color:#334155;z-index:1}
+.mx-cc .tall input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.mx-cc :focus-visible,.mx-cc .tall:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+</style>
+<div class="mx-cc">{{scene}}<div class="grid"><button class="t w2" aria-pressed="true" style="--c:#1d4ed8">{{Wifi01 24}}Wi-Fi</button><button class="t w2" aria-pressed="false" style="--c:#1d4ed8">{{Bluetooth 24}}Bluetooth</button><button class="t" aria-pressed="false" style="--c:#c2410c" aria-label="Torch">{{Flash 24}}</button><button class="t" aria-pressed="true" style="--c:#0f766e" aria-label="Quiet mode">{{Moon02 24}}</button><label class="t tall" style="--v:.7"><i></i>{{Sun03 24}}<input type="range" min="0" max="100" value="70" aria-label="Brightness"></label><label class="t tall" style="--v:.4"><i></i>{{VolumeHigh 24}}<input type="range" min="0" max="100" value="40" aria-label="Volume"></label><button class="t" aria-pressed="false" style="--c:#be185d" aria-label="Camera">{{Camera01 24}}</button><button class="t" aria-pressed="false" style="--c:#b45309" aria-label="Timer">{{Timer01 24}}</button><button class="t w2" aria-pressed="false" style="--c:#15803d">{{Leaf01 24}}Saver</button><button class="t w2" aria-pressed="false" style="--c:#0f766e">{{Share08 24}}Share</button><button class="t w2" aria-pressed="false" style="--c:#1d4ed8">{{Airplane01 24}}Airplane</button></div></div>
+<script>
+function glassControls(root, signal) {
+  root.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }, { signal });
+  root.querySelectorAll('.tall').forEach(el => {
+    const input = el.querySelector('input');
+    let from = null;
+    const go = spring({ over: 0 }, ({ over }) => { el.style.transform = `scale(${1 - Math.abs(over) * .06},${1 + Math.abs(over) * .1})`; el.style.transformOrigin = over < 0 ? '50% 0' : '50% 100%'; }, { stiffness: 300, damping: 18, signal });
+    const set = v => { input.value = v * 100; el.style.setProperty('--v', Math.max(0, Math.min(1, v))); };
+    el.addEventListener('pointerdown', e => { e.preventDefault(); from = { y: e.clientY, v: input.value / 100 }; el.setPointerCapture(e.pointerId); }, { signal });
+    el.addEventListener('pointermove', e => {
+      if (!from) return;
+      const v = from.v + (from.y - e.clientY) / el.getBoundingClientRect().height;
+      set(v);
+      go({ over: v > 1 ? Math.min(1, v - 1) : v < 0 ? Math.max(-1, v) : 0 }, true);
+    }, { signal });
+    for (const t of ['pointerup', 'pointercancel']) el.addEventListener(t, () => { from = null; go({ over: 0 }); }, { signal });
+    input.addEventListener('input', () => set(input.value / 100), { signal });
+  });
+  [...root.querySelectorAll('.t')].forEach((t, i) => move(t, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: i * 30, easing: 'cubic-bezier(.2,0,0,1.2)', fill: 'backwards' }));
+}
+</script>

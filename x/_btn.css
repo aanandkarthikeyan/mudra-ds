@@ -1,0 +1,4 @@
+.mx-btn{--mx-color:var(--primary-default);--h:44px;--px:20px;--fs:15px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);border:0;border-radius:var(--radius-md);background:var(--mx-color);color:#fff;font:600 var(--fs)/1 var(--font-body);white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.mx-btn.sm{--h:36px;--px:14px;--fs:13px}
+.mx-btn.lg{--h:56px;--px:28px;--fs:17px}
+.mx-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--mx-color) 45%,transparent);outline-offset:2px}

@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "ink-fill",
+ "type": "registry:component",
+ "title": "Ink fill button",
+ "description": "Colour floods in from the exact point your pointer crossed the edge, and drains out where you leave.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-ink-fill",
+ "files": [
+  {
+   "path": "mudra/ink-fill.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/ink-fill.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './ink-fill.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { size?: '' | 'sm' | 'lg'; color?: string; };\n\nfunction inkFill(root, signal) {\n  const mark = e => {\n    const r = root.getBoundingClientRect();\n    root.style.setProperty('--x', e.clientX - r.left + 'px');\n    root.style.setProperty('--y', e.clientY - r.top + 'px');\n  };\n  root.addEventListener('pointerenter', mark, { signal });\n  root.addEventListener('pointerleave', mark, { signal });\n}\n\nexport default function InkFill({ size = '', color, className = '', style, ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    inkFill(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <button className={`mx-btn mx-ink ${size} ${className}`} ref={ref} style={{ '--mx-color': color, ...style }} {...props}>\n      See all funds\n    </button>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/ink-fill.css",
+   "type": "registry:file",
+   "target": "components/mudra/ink-fill.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-ink{--primary-default:#2563eb;--radius-md:8px;--font-body:Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;--text-primary:#13161c;--border-strong:#cbd0d8;--ease-standard:cubic-bezier(.2,0,0,1)}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-ink{--text-primary:#f6f7f9;--border-strong:#3a404c}\n@supports(corner-shape:squircle){.mx-ink,.mx-ink *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-ink,.mx-ink *,.mx-ink ::before,.mx-ink ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-ink,.mx-ink *{box-sizing:border-box}\n\n.mx-btn{--mx-color:var(--primary-default);--h:44px;--px:20px;--fs:15px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);border:0;border-radius:var(--radius-md);background:var(--mx-color);color:#fff;font:600 var(--fs)/1 var(--font-body);white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}\n.mx-btn.sm{--h:36px;--px:14px;--fs:13px}\n.mx-btn.lg{--h:56px;--px:28px;--fs:17px}\n.mx-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--mx-color) 45%,transparent);outline-offset:2px}\n.mx-btn.mx-ink{background:transparent;color:var(--text-primary);box-shadow:inset 0 0 0 1.5px var(--border-strong);overflow:hidden;isolation:isolate;transition:color .3s,box-shadow .3s}\n.mx-btn.mx-ink::before{content:\"\";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:240%;aspect-ratio:1;border-radius:50%;corner-shape:round;background:var(--mx-color);translate:-50% -50%;scale:0;transition:scale .5s var(--ease-standard)}\n.mx-btn.mx-ink:hover,.mx-btn.mx-ink:focus-visible{color:#fff;box-shadow:inset 0 0 0 1.5px var(--mx-color)}\n.mx-btn.mx-ink:hover::before,.mx-btn.mx-ink:focus-visible::before{scale:1}\n"
+  }
+ ]
+}

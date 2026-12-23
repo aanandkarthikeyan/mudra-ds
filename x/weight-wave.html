@@ -1,0 +1,29 @@
+<!--
+title: Weight wave
+group: Moving text
+motion: Follow
+try: Move over the letters
+about: Letters grow bolder near your pointer and thin out behind it. It uses one variable font, so nothing extra loads.
+moves: Font weight from 300 to 900 by distance
+timing: Follows with a 150ms ease
+controls: color
+-->
+<style>
+.mx-weight{--mx-color:var(--text-primary);display:flex;margin:0;padding:20px 0;font:300 56px/1 var(--font-body);letter-spacing:-.03em;color:var(--mx-color);cursor:default}
+.mx-weight i{font-style:normal;white-space:pre;transition:font-variation-settings .15s linear,transform .15s linear}
+@media(max-width:480px){.mx-weight{font-size:44px}}
+</style>
+<h2 class="mx-weight" aria-label="Expressive">Expressive</h2>
+<script>
+function weightWave(root, signal) {
+  root.innerHTML = [...root.getAttribute('aria-label')].map(c => `<i aria-hidden="true">${c}</i>`).join('');
+  const letters = [...root.children];
+  const set = x => letters.forEach(l => {
+    const r = l.getBoundingClientRect(), k = x === null ? 0 : Math.max(0, 1 - Math.abs(x - r.left - r.width / 2) / 110);
+    l.style.fontVariationSettings = `"wght" ${Math.round(300 + 600 * k)}`;
+    l.style.transform = `translateY(${-6 * k}px)`;
+  });
+  root.addEventListener('pointermove', e => set(e.clientX), { signal });
+  root.addEventListener('pointerleave', () => set(null), { signal });
+}
+</script>

@@ -1,0 +1,58 @@
+<!--
+title: Tile that becomes the page
+group: Moving cards
+motion: Morph
+try: Tap a tile
+about: The picture you tapped grows into the detail view and shrinks home when you close it, so nobody loses their place.
+moves: Position, size and corner radius of one shared element
+timing: 480ms, standard easing
+auto: button:nth-of-type(2)
+frame: phone
+-->
+<style>
+.mx-grow{position:relative;width:300px;max-width:100%;height:340px;overflow:hidden;border-radius:24px;background:var(--bg-surface);box-shadow:0 0 0 1px var(--border-default);font:500 14px/1.45 var(--font-body);color:var(--text-secondary)}
+.mx-grow .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;height:100%}
+.mx-grow .grid button{position:relative;border:0;border-radius:16px;background:linear-gradient(150deg,var(--a),var(--b));color:#fff;font:600 14px/1.3 var(--font-body);cursor:pointer;display:flex;align-items:flex-end;padding:12px;text-align:left}
+.mx-grow .grid button:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+.mx-grow .page{position:absolute;inset:0;background:var(--bg-surface);visibility:hidden}
+.mx-grow .pic{position:absolute;inset:0 0 auto;height:180px;background:linear-gradient(150deg,var(--a),var(--b));transform-origin:0 0}
+.mx-grow .txt{position:absolute;inset:196px 18px 0}
+.mx-grow .txt b{display:block;margin-bottom:4px;font:400 24px/1.2 var(--font-heading);color:var(--text-primary)}
+.mx-grow .mx-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:rgb(2 6 23/.45);color:#fff;cursor:pointer}
+</style>
+<div class="mx-grow"><div class="grid"><button style="--a:#f97316;--b:#7c2d12">Hampi</button><button style="--a:#22d3ee;--b:#155e75">Andaman</button><button style="--a:#4ade80;--b:#14532d">Munnar</button><button style="--a:#fbbf24;--b:#92400e">Jaisalmer</button></div><div class="page"><div class="pic"></div><button class="mx-x" aria-label="Close">{{Cancel01 18}}</button><div class="txt"><b></b>Three nights, breakfast and a local guide. Free to cancel until two days before.</div></div></div>
+<script>
+function sharedExpand(root, signal) {
+  const $ = s => root.querySelector(s), page = $('.page'), pic = $('.pic'), txt = $('.txt'), x = $('.mx-x');
+  let tile, open = false;
+  const frames = () => {
+    const a = tile.getBoundingClientRect(), b = root.getBoundingClientRect(), k = b.width / root.offsetWidth;
+    return [
+      { left: (a.left - b.left) / k + 'px', top: (a.top - b.top) / k + 'px', width: a.width / k + 'px', height: a.height / k + 'px', borderRadius: '16px' },
+      { left: '0px', top: '0px', width: root.clientWidth + 'px', height: '180px', borderRadius: '0px' },
+    ];
+  };
+  const o = { duration: 480 };
+  root.addEventListener('click', e => {
+    const t = e.target.closest('.grid button');
+    if (t && !open) {
+      open = true; tile = t;
+      pic.style.cssText = t.style.cssText;
+      txt.querySelector('b').textContent = t.textContent;
+      page.style.visibility = 'visible';
+      t.style.opacity = 0;
+      move(page, [{ backgroundColor: 'transparent' }, {}], o);
+      move(pic, frames(), o);
+      move(txt, [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 160 });
+      move(x, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 250, delay: 260 });
+      if (e.detail) x.focus({ preventScroll: true });
+    } else if (open && e.target.closest('.mx-x')) {
+      open = false;
+      move(txt, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 });
+      move(x, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 });
+      move(page, [{}, { backgroundColor: 'transparent' }], { duration: 300 });
+      move(pic, frames().reverse(), { duration: 400 }).finished.then(() => { page.style.visibility = ''; tile.style.opacity = ''; }, () => { });
+    }
+  }, { signal });
+}
+</script>

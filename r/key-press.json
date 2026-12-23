@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "key-press",
+ "type": "registry:component",
+ "title": "Key press button",
+ "description": "A button with real depth. It travels down under your finger and pops back up.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-key-press",
+ "files": [
+  {
+   "path": "mudra/key-press.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/key-press.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport './key-press.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { size?: '' | 'sm' | 'lg'; color?: string; };\n\nexport default function KeyPress({ size = '', color, className = '', style, ...props }: Props) {\n  return (\n    <button className={`mx-btn mx-key ${size} ${className}`} style={{ '--mx-color': color, ...style }} {...props}>\n      <span>\n        <svg width={18} height={18} viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n          <path d=\"M18.9 12.85c-.36 1.34-2.03 2.29-5.37 4.19-3.23 1.83-4.85 2.75-6.15 2.38a3 3 0 0 1-1.42-.84C5 17.6 5 15.74 5 12s0-5.61.96-6.58q.6-.6 1.42-.84c1.3-.37 2.92.55 6.15 2.38 3.34 1.9 5 2.85 5.36 4.2q.22.84 0 1.69Z\" fill=\"currentColor\" stroke=\"currentColor\" strokeWidth={1.5} strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n        </svg>\n        Continue lesson\n      </span>\n    </button>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/key-press.css",
+   "type": "registry:file",
+   "target": "components/mudra/key-press.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-key{--primary-default:#2563eb;--radius-md:8px;--font-body:Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;--radius-lg:12px;--ease-spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}\n@supports(corner-shape:squircle){.mx-key,.mx-key *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-key,.mx-key *,.mx-key ::before,.mx-key ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-key,.mx-key *{box-sizing:border-box}\n\n.mx-btn{--mx-color:var(--primary-default);--h:44px;--px:20px;--fs:15px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);border:0;border-radius:var(--radius-md);background:var(--mx-color);color:#fff;font:600 var(--fs)/1 var(--font-body);white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}\n.mx-btn.sm{--h:36px;--px:14px;--fs:13px}\n.mx-btn.lg{--h:56px;--px:28px;--fs:17px}\n.mx-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--mx-color) 45%,transparent);outline-offset:2px}\n.mx-btn.mx-key{background:none;padding:0;height:calc(var(--h) + 5px);align-items:flex-start}\n.mx-btn.mx-key::before{content:\"\";position:absolute;inset:5px 0 0;border-radius:var(--radius-lg);background:color-mix(in srgb,var(--mx-color) 65%,#000)}\n.mx-btn.mx-key span{position:relative;display:flex;align-items:center;gap:8px;height:var(--h);padding:0 var(--px);border-radius:var(--radius-lg);background:var(--mx-color);box-shadow:inset 0 1.5px rgb(255 255 255/.3);transition:translate .25s var(--ease-spring)}\n.mx-btn.mx-key:hover span{translate:0 -1px}\n.mx-btn.mx-key:active span{translate:0 5px;transition-duration:80ms}\n"
+  }
+ ]
+}

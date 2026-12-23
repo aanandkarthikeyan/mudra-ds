@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "float-field",
+ "type": "registry:component",
+ "title": "Field that checks itself",
+ "description": "The label steps aside as you type, and a tick draws itself the moment the answer is valid.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-float-field",
+ "files": [
+  {
+   "path": "mudra/float-field.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/float-field.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport './float-field.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\nexport default function FloatField({ className = '', ...props }: Props) {\n  return (\n    <label className={`mx-field ${className}`} {...props}>\n      <input type=\"email\" required placeholder=\" \" pattern=\"[^@\\s]+@[^@\\s]+\\.[a-z]{2,}\" autoComplete=\"off\" />\n      <span>\n        Email address\n      </span>\n      <svg width={22} height={22} viewBox=\"0 0 22 22\" aria-hidden=\"true\">\n        <circle cx={11} cy={11} r={10} />\n        <path d=\"M6.5 11.5l3 3 6-6.5\" fill=\"none\" stroke=\"#fff\" strokeWidth={2} strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      </svg>\n    </label>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/float-field.css",
+   "type": "registry:file",
+   "target": "components/mudra/float-field.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-field{--font-body:Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;--text-primary:#13161c;--border-input:#e2e5ea;--radius-md:8px;--bg-surface:#ffffff;--border-focus:#2563eb;--primary-subtle:#eff5ff;--text-tertiary:#6b7385;--ease-standard:cubic-bezier(.2,0,0,1);--primary-text:#1d4fd8;--ease-spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-field{--text-primary:#f6f7f9;--border-input:#3a404c;--bg-surface:#13161c;--border-focus:#609afa;--primary-subtle:rgba(59,130,246,.16);--text-tertiary:#9aa2b1;--primary-text:#609afa}\n@supports(corner-shape:squircle){.mx-field,.mx-field *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-field,.mx-field *,.mx-field ::before,.mx-field ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-field,.mx-field *{box-sizing:border-box}\n\n.mx-field{position:relative;display:block;width:280px;max-width:100%;font:400 16px/1.4 var(--font-body);color:var(--text-primary)}\n.mx-field input{width:100%;height:56px;padding:18px 44px 0 14px;border:1px solid var(--border-input);border-radius:var(--radius-md);background:var(--bg-surface);color:inherit;font:inherit;outline:0;transition:border-color .2s,box-shadow .2s}\n.mx-field input:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px var(--primary-subtle)}\n.mx-field span{position:absolute;left:15px;top:17px;color:var(--text-tertiary);transform-origin:left top;transition:transform .2s var(--ease-standard),color .2s;pointer-events:none}\n.mx-field input:is(:focus,:not(:placeholder-shown))~span{transform:translateY(-10px) scale(.75)}\n.mx-field input:focus~span{color:var(--primary-text)}\n.mx-field svg{position:absolute;right:14px;top:17px;color:#16a34a}\n.mx-field circle{fill:currentColor;scale:0;transform-origin:center;transition:scale .35s var(--ease-spring)}\n.mx-field path{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .1s}\n.mx-field input:valid:not(:placeholder-shown)~svg circle{scale:1}\n.mx-field input:valid:not(:placeholder-shown)~svg path{stroke-dashoffset:0;transition:stroke-dashoffset .35s .15s}\n"
+  }
+ ]
+}

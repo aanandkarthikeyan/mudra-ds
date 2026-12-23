@@ -1,0 +1,47 @@
+<!--
+title: Savings goal
+group: Fintech in motion
+motion: Progress
+try: Add money
+about: Each top-up flies into the ring, which fills with a wave. At 100% it turns green and celebrates.
+moves: A coin travels in, the water level rises, the wave never stops
+timing: 500ms coin, 900ms level
+controls: color
+auto: button
+frame: phone
+-->
+<style>
+.mx-goal{--mx-color:var(--primary-default);--p:.45;position:relative;display:grid;justify-items:center;gap:16px;font:600 14px/1.4 var(--font-body);color:var(--text-primary)}
+.mx-goal .orb{position:relative;width:168px;height:168px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--mx-color) 10%,var(--bg-surface));box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--mx-color) 22%,var(--bg-surface));transition:background .4s}
+.mx-goal .orb i{position:absolute;left:50%;top:calc(100% - var(--p)*100%);width:360px;height:360px;margin-left:-180px;border-radius:42%;background:color-mix(in srgb,var(--mx-color) 45%,transparent);transition:top .9s var(--ease-standard),background .4s;animation:mx-wave 7s linear infinite}
+.mx-goal .orb i+i{border-radius:40%;background:var(--mx-color);margin-top:7px;animation-duration:10s;animation-direction:reverse}
+.mx-goal .say{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:34px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mx-goal .say small{font-size:13px;letter-spacing:0;font-weight:500}
+.mx-goal .up{color:#fff;clip-path:inset(calc(101% - var(--p)*100%) 0 0 0);transition:clip-path .9s var(--ease-standard)}
+.mx-goal.full{--mx-color:#15803d!important}
+.mx-goal button{height:40px;padding:0 18px;border:0;border-radius:99px;background:var(--mx-color);color:#fff;font:inherit;cursor:pointer;transition:scale .2s}
+.mx-goal button:active{scale:.95}
+.mx-goal button:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+.mx-goal .coin{position:absolute;bottom:6px;width:26px;height:26px;border-radius:50%;background:#fbbf24;color:#78350f;display:grid;place-items:center;pointer-events:none;box-shadow:inset 0 0 0 2px #f59e0b}
+@keyframes mx-wave{to{rotate:1turn}}
+</style>
+<div class="mx-goal"><div class="orb" role="progressbar" aria-label="Goa trip" aria-valuenow="45"><i></i><i></i><span class="say"><span class="n">45%</span><small>Goa trip</small></span><span class="say up" aria-hidden="true"><span class="n">45%</span><small>Goa trip</small></span></div><button>Add ₹5,000</button></div>
+<script>
+function goalRing(root, signal) {
+  const orb = root.querySelector('.orb'), button = root.querySelector('button');
+  let p = 45;
+  button.addEventListener('click', async () => {
+    p = p >= 100 ? 0 : Math.min(100, p + 11);
+    const coin = document.createElement('span');
+    coin.className = 'coin'; coin.textContent = '₹';
+    root.append(coin);
+    await move(coin, [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'translateY(-150px)', opacity: 1, offset: .5, easing: 'cubic-bezier(.5,0,1,.6)' }, { transform: 'translateY(-90px) scale(.7)', opacity: 0 }], { duration: 500 }).finished.catch(() => { });
+    coin.remove();
+    root.style.setProperty('--p', p / 100);
+    root.classList.toggle('full', p === 100);
+    root.querySelectorAll('.n').forEach(n => { n.textContent = p + '%'; });
+    orb.setAttribute('aria-valuenow', p);
+    button.textContent = p === 100 ? 'Start a new goal' : 'Add ₹5,000';
+  }, { signal });
+}
+</script>

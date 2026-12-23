@@ -1,0 +1,20 @@
+<!--
+title: Travelling light button
+group: Animated buttons
+motion: Loop
+try: Watch the edge
+about: A small light runs around the border. Keep it for the one action that matters most on the page.
+moves: A gradient rotates behind a mask
+timing: 3s a lap, linear
+controls: size, color, range --lap Seconds 1.5 8 0.5 3
+-->
+<style>
+/* @use btn */
+@property --mx-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.mx-light{--lap:3;background:#0b1220;box-shadow:0 6px 20px -8px var(--mx-color)}
+.mx-light::before,.mx-light::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--mx-angle),transparent 40%,var(--mx-color) 78%,#fff 95%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mx-lap calc(var(--lap)*1s) linear infinite}
+.mx-light::after{filter:blur(6px);opacity:.8}
+.mx-light:hover::before,.mx-light:hover::after{animation-duration:calc(var(--lap)*.5s)}
+@keyframes mx-lap{to{--mx-angle:360deg}}
+</style>
+<button class="mx-btn mx-light">{{Sparkles 18}}Go premium</button>

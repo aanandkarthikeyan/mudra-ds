@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "click-spark",
+ "type": "registry:component",
+ "title": "Click spark",
+ "description": "Eight short lines shoot out from every click. Wrap it around a page to make each tap feel alive.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-click-spark",
+ "files": [
+  {
+   "path": "mudra/click-spark.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/click-spark.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './click-spark.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { color?: string; };\n\n/* True when the person asked their device for less motion */\nconst calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n/* Plays keyframes. With reduced motion it jumps straight to the end. */\nfunction move(el, frames, options = {}) {\n  const o = { duration: 300, easing: 'cubic-bezier(.2,0,0,1)', fill: 'both', ...options };\n  return el.animate(frames, calm() ? { duration: 1, fill: o.fill } : o);\n}\n\nfunction clickSpark(root, signal) {\n  root.addEventListener('click', e => {\n    const r = root.getBoundingClientRect(), k = r.width / root.offsetWidth;\n    const x = e.clientX ? (e.clientX - r.left) / k : root.offsetWidth / 2, y = e.clientY ? (e.clientY - r.top) / k : root.offsetHeight / 2;\n    for (let n = 0; n < 8; n++) {\n      const ray = document.createElement('i'), at = d => `translate(${x}px,${y}px) rotate(${n * 45}deg) translateY(${-d}px)`;\n      ray.style.left = ray.style.top = 0;\n      root.append(ray);\n      move(ray, [{ transform: at(8) + ' scaleY(1)' }, { transform: at(38) + ' scaleY(0)' }], { duration: 450, easing: 'cubic-bezier(0,0,0,1)' }).finished.then(() => ray.remove(), () => { });\n    }\n  }, { signal });\n}\n\nexport default function ClickSpark({ color, className = '', style, ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    clickSpark(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <div className={`mx-spark ${className}`} ref={ref} style={{ '--mx-color': color, ...style }} {...props}>\n      Click me anywhere\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/click-spark.css",
+   "type": "registry:file",
+   "target": "components/mudra/click-spark.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-spark{--border-strong:#cbd0d8;--font-heading:\"Literata\", Georgia, \"Times New Roman\", serif;--text-primary:#13161c}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-spark{--border-strong:#3a404c;--text-primary:#f6f7f9}\n@supports(corner-shape:squircle){.mx-spark,.mx-spark *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-spark,.mx-spark *,.mx-spark ::before,.mx-spark ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-spark,.mx-spark *{box-sizing:border-box}\n\n.mx-spark{--mx-color:#ea580c;position:relative;display:grid;place-items:center;width:400px;max-width:100%;height:220px;border:1.5px dashed var(--border-strong);border-radius:24px;overflow:hidden;font:400 24px/1.3 var(--font-heading);color:var(--text-primary);cursor:pointer;user-select:none}\n.mx-spark i{position:absolute;width:3px;height:14px;margin:-7px 0 0 -1.5px;border-radius:9px;corner-shape:round;background:var(--mx-color);pointer-events:none}\n"
+  }
+ ]
+}

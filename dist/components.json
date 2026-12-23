@@ -92,6 +92,1473 @@
   "url": "https://aanandkarthikeyan.github.io/mudra-ds/#for-ai"
  },
  {
+  "id": "style-packs",
+  "name": "Style packs",
+  "section": "Get started",
+  "group": "Get started",
+  "keywords": [
+   "liquid",
+   "glass",
+   "skin",
+   "look",
+   "theme",
+   "neumorphism",
+   "brutalism",
+   "spatial",
+   "vision",
+   "future",
+   "restyle",
+   "switch"
+  ],
+  "description": "Styles change every few years. Mudra keeps the look in one place, so the same components can be flat today, Liquid Glass tomorrow and something new after that.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#style-packs"
+ },
+ {
+  "id": "interactive",
+  "name": "All interactive components",
+  "section": "Interactive",
+  "group": "Explore",
+  "keywords": [
+   "react",
+   "bits",
+   "animated",
+   "motion",
+   "copy",
+   "paste",
+   "gallery",
+   "button",
+   "micro",
+   "interaction",
+   "gsap"
+  ],
+  "description": "79 animated components you can copy into any project. No library to install, no licence key, and every one works in light, dark and with reduced motion.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#interactive"
+ },
+ {
+  "id": "x-add-to-cart",
+  "name": "Add to cart button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Story",
+   "animated",
+   "interactive",
+   "add",
+   "to",
+   "cart"
+  ],
+  "description": "The item drops into the cart, the cart drives off, and the button tells you it worked.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-add-to-cart"
+ },
+ {
+  "id": "x-arrow-swap",
+  "name": "Arrow swap button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Reveal",
+   "animated",
+   "interactive",
+   "arrow",
+   "swap"
+  ],
+  "description": "The arrow leaves through one corner and a new one arrives from the other, so the button points where you are going.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-arrow-swap"
+ },
+ {
+  "id": "x-confetti",
+  "name": "Confetti button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Burst",
+   "animated",
+   "interactive",
+   "confetti"
+  ],
+  "description": "A small party for a real win: a reward claimed, a goal reached, a first order.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-confetti"
+ },
+ {
+  "id": "x-copy-code",
+  "name": "Copy button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "copy",
+   "code"
+  ],
+  "description": "The icon turns into a tick and the word changes, so people know it is on their clipboard.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-copy-code"
+ },
+ {
+  "id": "x-download",
+  "name": "Download button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Progress",
+   "animated",
+   "interactive",
+   "download"
+  ],
+  "description": "The button becomes its own progress bar, counts up, and lands on Open.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-download"
+ },
+ {
+  "id": "x-hold-confirm",
+  "name": "Hold to confirm",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Progress",
+   "animated",
+   "interactive",
+   "hold",
+   "confirm"
+  ],
+  "description": "A safer button for actions you cannot undo. Let go early and it pours back out.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-hold-confirm"
+ },
+ {
+  "id": "x-ink-fill",
+  "name": "Ink fill button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "ink",
+   "fill"
+  ],
+  "description": "Colour floods in from the exact point your pointer crossed the edge, and drains out where you leave.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-ink-fill"
+ },
+ {
+  "id": "x-key-press",
+  "name": "Key press button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Feedback",
+   "animated",
+   "interactive",
+   "key",
+   "press"
+  ],
+  "description": "A button with real depth. It travels down under your finger and pops back up.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-key-press"
+ },
+ {
+  "id": "x-light-border",
+  "name": "Travelling light button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "light",
+   "border"
+  ],
+  "description": "A small light runs around the border. Keep it for the one action that matters most on the page.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-light-border"
+ },
+ {
+  "id": "x-magnetic",
+  "name": "Magnetic button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "magnetic"
+  ],
+  "description": "The button leans towards the pointer before you reach it, then springs back when you leave.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-magnetic"
+ },
+ {
+  "id": "x-ripple",
+  "name": "Ripple button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Feedback",
+   "animated",
+   "interactive",
+   "ripple"
+  ],
+  "description": "A wave starts under your finger, so the press feels like it landed. Ripples can overlap.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-ripple"
+ },
+ {
+  "id": "x-share-split",
+  "name": "Share button that opens",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "share",
+   "split"
+  ],
+  "description": "One button splits into the choices it was hiding. No menu, no jump to another place.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-share-split"
+ },
+ {
+  "id": "x-slide-to-pay",
+  "name": "Slide to pay",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Drag",
+   "animated",
+   "interactive",
+   "slide",
+   "to",
+   "pay"
+  ],
+  "description": "Nobody pays by accident. The handle follows your thumb, springs back if you stop early, and locks when it lands.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-slide-to-pay"
+ },
+ {
+  "id": "x-submit-morph",
+  "name": "Submit, loading, done",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "submit",
+   "morph"
+  ],
+  "description": "One button tells the whole story. It shrinks to a spinner while it works, then opens again with a tick.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-submit-morph"
+ },
+ {
+  "id": "x-text-roll",
+  "name": "Rolling label button",
+  "section": "Interactive",
+  "group": "Animated buttons",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "text",
+   "roll"
+  ],
+  "description": "Each letter rolls up and a copy rolls in behind it, one after the other.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-text-roll"
+ },
+ {
+  "id": "x-bubble-slider",
+  "name": "Balloon slider",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "bubble",
+   "slider"
+  ],
+  "description": "The value floats in a balloon that leans back as you drag and swings upright when you stop.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-bubble-slider"
+ },
+ {
+  "id": "x-float-field",
+  "name": "Field that checks itself",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "float",
+   "field"
+  ],
+  "description": "The label steps aside as you type, and a tick draws itself the moment the answer is valid.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-float-field"
+ },
+ {
+  "id": "x-jelly-tabs",
+  "name": "Stretchy segmented control",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "jelly",
+   "tabs"
+  ],
+  "description": "The pill stretches towards the option you picked, then its tail catches up.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-jelly-tabs"
+ },
+ {
+  "id": "x-jelly-toggle",
+  "name": "Jelly toggle",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "jelly",
+   "toggle"
+  ],
+  "description": "The knob stretches as it moves and settles like jelly. You can catch it halfway.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-jelly-toggle"
+ },
+ {
+  "id": "x-like-heart",
+  "name": "Like with a burst",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Burst",
+   "animated",
+   "interactive",
+   "like",
+   "heart"
+  ],
+  "description": "The heart dips, pops back with a spring, and throws out a ring of dots. The count rolls up.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-like-heart"
+ },
+ {
+  "id": "x-menu-cross",
+  "name": "Menu to close",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "menu",
+   "cross"
+  ],
+  "description": "Three icon pairs that turn into each other: menu and close, play and pause, plus and minus.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-menu-cross"
+ },
+ {
+  "id": "x-quantity-roll",
+  "name": "Quantity stepper",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "quantity",
+   "roll"
+  ],
+  "description": "Numbers roll up when you add and down when you remove, so the direction says what happened.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-quantity-roll"
+ },
+ {
+  "id": "x-reaction-bar",
+  "name": "Reaction picker",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "reaction",
+   "bar"
+  ],
+  "description": "Reactions rise one by one and swell under your finger. Your pick flies back into the button.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-reaction-bar"
+ },
+ {
+  "id": "x-search-expand",
+  "name": "Search that opens",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "search",
+   "expand"
+  ],
+  "description": "An icon opens into a full field, and the glass handle turns into a close button.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-search-expand"
+ },
+ {
+  "id": "x-star-rating",
+  "name": "Star rating",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "star",
+   "rating"
+  ],
+  "description": "Stars fill one after another up to your pick, each with a small spin, and the word under them changes.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-star-rating"
+ },
+ {
+  "id": "x-theme-switch",
+  "name": "Sun and moon switch",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "theme",
+   "switch"
+  ],
+  "description": "Day turns into night inside the switch. The sun slides, a shadow bites into it to make the moon, and stars come out.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-theme-switch"
+ },
+ {
+  "id": "x-todo-strike",
+  "name": "Checklist with a strike",
+  "section": "Interactive",
+  "group": "Micro-interactions",
+  "keywords": [
+   "Reveal",
+   "animated",
+   "interactive",
+   "todo",
+   "strike"
+  ],
+  "description": "The box fills, the tick draws, and a line crosses the text from left to right. When all are done, the bar celebrates.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-todo-strike"
+ },
+ {
+  "id": "x-balance-reveal",
+  "name": "Hidden balance",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Reveal",
+   "animated",
+   "interactive",
+   "balance",
+   "reveal"
+  ],
+  "description": "For checking money in public. Digits scramble into place when shown, and blur into dots when hidden.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-balance-reveal"
+ },
+ {
+  "id": "x-bank-card",
+  "name": "Tilting bank card",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "bank",
+   "card"
+  ],
+  "description": "The card tilts under your pointer with light sliding across the foil. Click and it turns over to show the CVV.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-bank-card"
+ },
+ {
+  "id": "x-bell-notify",
+  "name": "Notification bell",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Story",
+   "animated",
+   "interactive",
+   "bell",
+   "notify"
+  ],
+  "description": "A new alert swings the bell, pops a badge and slides a preview out. Open the bell and the alerts drop in, newest first.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-bell-notify"
+ },
+ {
+  "id": "x-fund-info",
+  "name": "Fund card that opens",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "fund",
+   "info"
+  ],
+  "description": "A small card grows into the full story: chart, facts and an invest button. The name and value never leave the screen.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-fund-info"
+ },
+ {
+  "id": "x-fund-loading",
+  "name": "Skeleton to fund card",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Reveal",
+   "animated",
+   "interactive",
+   "fund",
+   "loading"
+  ],
+  "description": "The skeleton has the exact shape of the card, so nothing jumps. Each part then resolves in reading order: name, value, chart.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-fund-loading"
+ },
+ {
+  "id": "x-fund-stack",
+  "name": "Stacked fund cards",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "fund",
+   "stack"
+  ],
+  "description": "Your funds sit in a neat pile. Tap once and they spread into a list with their returns, tap again and they stack back up.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-fund-stack"
+ },
+ {
+  "id": "x-fund-story",
+  "name": "Mutual fund story",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Story",
+   "animated",
+   "interactive",
+   "fund",
+   "story"
+  ],
+  "description": "The whole journey in one screen: skeletons load, funds arrive, they stack, one opens into an info card, and the bell brings news.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-fund-story"
+ },
+ {
+  "id": "x-goal-ring",
+  "name": "Savings goal",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Progress",
+   "animated",
+   "interactive",
+   "goal",
+   "ring"
+  ],
+  "description": "Each top-up flies into the ring, which fills with a wave. At 100% it turns green and celebrates.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-goal-ring"
+ },
+ {
+  "id": "x-live-prices",
+  "name": "Live prices",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "live",
+   "prices"
+  ],
+  "description": "Only what changed moves. The digit rolls in the direction of the price and the row flashes once.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-live-prices"
+ },
+ {
+  "id": "x-pay-success",
+  "name": "Payment sent",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Story",
+   "animated",
+   "interactive",
+   "pay",
+   "success"
+  ],
+  "description": "The moment people wait for. A ring closes, the tick lands, and the receipt prints itself line by line.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-pay-success"
+ },
+ {
+  "id": "x-sip-growth",
+  "name": "SIP growth slider",
+  "section": "Interactive",
+  "group": "Fintech in motion",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "sip",
+   "growth"
+  ],
+  "description": "Drag your monthly amount and watch ten years of growth reshape under your finger. The number and the chart move as one.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-sip-growth"
+ },
+ {
+  "id": "x-accordion-gallery",
+  "name": "Accordion gallery",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "accordion",
+   "gallery"
+  ],
+  "description": "Four strips share one row. The one you point at opens and the rest politely make room.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-accordion-gallery"
+ },
+ {
+  "id": "x-card-to-list",
+  "name": "Grid to list",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "card",
+   "to",
+   "list"
+  ],
+  "description": "Tiles travel to their new places instead of blinking there, so people can follow each one.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-card-to-list"
+ },
+ {
+  "id": "x-cover-flow",
+  "name": "Cover flow",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Drag",
+   "animated",
+   "interactive",
+   "cover",
+   "flow"
+  ],
+  "description": "A carousel with depth. Cards turn to face you as they reach the centre, and a throw carries on.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-cover-flow"
+ },
+ {
+  "id": "x-folder-open",
+  "name": "Folder that opens",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "folder",
+   "open"
+  ],
+  "description": "The flap tips forward and three papers peek out. A friendly way to show documents or statements.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-folder-open"
+ },
+ {
+  "id": "x-shared-expand",
+  "name": "Tile that becomes the page",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "shared",
+   "expand"
+  ],
+  "description": "The picture you tapped grows into the detail view and shrinks home when you close it, so nobody loses their place.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-shared-expand"
+ },
+ {
+  "id": "x-spotlight-cards",
+  "name": "Spotlight cards",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "spotlight",
+   "cards"
+  ],
+  "description": "One light travels under the whole group. It warms the surface and lights only the borders near your pointer.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-spotlight-cards"
+ },
+ {
+  "id": "x-swipe-deck",
+  "name": "Swipe deck",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Drag",
+   "animated",
+   "interactive",
+   "swipe",
+   "deck"
+  ],
+  "description": "Decide by feel. The card turns as you drag, a stamp fades in, and the next one steps up.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-swipe-deck"
+ },
+ {
+  "id": "x-tilt-card",
+  "name": "Parallax tilt card",
+  "section": "Interactive",
+  "group": "Moving cards",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "tilt",
+   "card"
+  ],
+  "description": "The card leans and its layers separate, so a flat picture gets real depth.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-tilt-card"
+ },
+ {
+  "id": "x-blur-in",
+  "name": "Blur into focus",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "blur",
+   "in"
+  ],
+  "description": "Letters sharpen from a soft blur, like a lens finding focus. Calm enough for a sentence.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-blur-in"
+ },
+ {
+  "id": "x-decode-text",
+  "name": "Decoding text",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Reveal",
+   "animated",
+   "interactive",
+   "decode",
+   "text"
+  ],
+  "description": "Letters shuffle through symbols and lock into place. Good for security, codes and launches.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-decode-text"
+ },
+ {
+  "id": "x-logo-marquee",
+  "name": "Endless ticker",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "logo",
+   "marquee"
+  ],
+  "description": "A band that never ends and never shows a seam. It eases to a crawl when someone tries to read it.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-logo-marquee"
+ },
+ {
+  "id": "x-marker-text",
+  "name": "Marker highlight",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Reveal",
+   "animated",
+   "interactive",
+   "marker",
+   "text"
+  ],
+  "description": "A marker stroke sweeps behind the words that matter, with a slightly rough edge so it feels drawn by hand.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-marker-text"
+ },
+ {
+  "id": "x-number-roll",
+  "name": "Rolling number",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "number",
+   "roll"
+  ],
+  "description": "Every digit is a wheel. When the number changes, only the wheels that need to turn do.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-number-roll"
+ },
+ {
+  "id": "x-ring-text",
+  "name": "Text on a ring",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "ring",
+   "text"
+  ],
+  "description": "A round badge that keeps turning. Put a play button or an arrow in the middle.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-ring-text"
+ },
+ {
+  "id": "x-rise-text",
+  "name": "Headline that rises",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "rise",
+   "text"
+  ],
+  "description": "Words climb out from behind a hidden edge, one after another. Made for the first line on a page.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-rise-text"
+ },
+ {
+  "id": "x-weight-wave",
+  "name": "Weight wave",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "weight",
+   "wave"
+  ],
+  "description": "Letters grow bolder near your pointer and thin out behind it. It uses one variable font, so nothing extra loads.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-weight-wave"
+ },
+ {
+  "id": "x-word-rotate",
+  "name": "Rotating word",
+  "section": "Interactive",
+  "group": "Moving text",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "word",
+   "rotate"
+  ],
+  "description": "One slot, many promises. The highlight stretches to fit each new word so the sentence never jumps.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-word-rotate"
+ },
+ {
+  "id": "x-dock",
+  "name": "Magnifying dock",
+  "section": "Interactive",
+  "group": "Moving navigation",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "dock"
+  ],
+  "description": "Icons swell under your pointer and their neighbours follow in a smooth curve, like a wave under a sheet.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-dock"
+ },
+ {
+  "id": "x-dynamic-island",
+  "name": "Status island",
+  "section": "Interactive",
+  "group": "Moving navigation",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "dynamic",
+   "island"
+  ],
+  "description": "One dark pill at the top of the screen changes shape for whatever is happening: a call, a timer, a payment.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-dynamic-island"
+ },
+ {
+  "id": "x-liquid-tabs",
+  "name": "Liquid tab bar",
+  "section": "Interactive",
+  "group": "Moving navigation",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "liquid",
+   "tabs"
+  ],
+  "description": "The bar bends to hold the active icon. The curve travels with it like a drop moving through water.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-liquid-tabs"
+ },
+ {
+  "id": "x-mega-menu",
+  "name": "Navigation menu",
+  "section": "Interactive",
+  "group": "Moving navigation",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "mega",
+   "menu"
+  ],
+  "description": "One panel serves the whole menu. It glides and resizes from link to link instead of closing and opening again.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-mega-menu"
+ },
+ {
+  "id": "x-radial-menu",
+  "name": "Radial menu",
+  "section": "Interactive",
+  "group": "Moving navigation",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "radial",
+   "menu"
+  ],
+  "description": "Actions fan out in an arc within thumb reach and fold back into the button that made them.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-radial-menu"
+ },
+ {
+  "id": "x-aurora",
+  "name": "Aurora",
+  "section": "Interactive",
+  "group": "Backgrounds",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "aurora"
+  ],
+  "description": "Slow curtains of light behind a headline. Pure CSS, so it costs almost nothing.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-aurora"
+ },
+ {
+  "id": "x-constellation",
+  "name": "Constellation",
+  "section": "Interactive",
+  "group": "Backgrounds",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "constellation"
+  ],
+  "description": "Points drift and connect when they meet. Your pointer joins in as one of them.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-constellation"
+ },
+ {
+  "id": "x-dot-field",
+  "name": "Magnetic dot field",
+  "section": "Interactive",
+  "group": "Backgrounds",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "dot",
+   "field"
+  ],
+  "description": "A quiet grid that notices you. Dots lean away from the pointer and a click sends a wave through them.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-dot-field"
+ },
+ {
+  "id": "x-grid-glow",
+  "name": "Glowing grid",
+  "section": "Interactive",
+  "group": "Backgrounds",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "grid",
+   "glow"
+  ],
+  "description": "Cells light up where you have been and cool down behind you, leaving a trail.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-grid-glow"
+ },
+ {
+  "id": "x-light-rays",
+  "name": "Light rays",
+  "section": "Interactive",
+  "group": "Backgrounds",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "light",
+   "rays"
+  ],
+  "description": "Soft beams fan out from the top like sun through a window. Works in light and dark themes.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-light-rays"
+ },
+ {
+  "id": "x-wave-lines",
+  "name": "Wave lines",
+  "section": "Interactive",
+  "group": "Backgrounds",
+  "keywords": [
+   "Loop",
+   "animated",
+   "interactive",
+   "wave",
+   "lines"
+  ],
+  "description": "Thin lines breathe like the surface of water, and swell gently where your pointer is.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-wave-lines"
+ },
+ {
+  "id": "x-click-spark",
+  "name": "Click spark",
+  "section": "Interactive",
+  "group": "Pointer and scroll",
+  "keywords": [
+   "Burst",
+   "animated",
+   "interactive",
+   "click",
+   "spark"
+  ],
+  "description": "Eight short lines shoot out from every click. Wrap it around a page to make each tap feel alive.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-click-spark"
+ },
+ {
+  "id": "x-cursor-label",
+  "name": "Cursor that talks",
+  "section": "Interactive",
+  "group": "Pointer and scroll",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "cursor",
+   "label"
+  ],
+  "description": "The cursor grows into a small label that says what a click will do: View, Drag, Play.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-cursor-label"
+ },
+ {
+  "id": "x-picture-trail",
+  "name": "Picture trail",
+  "section": "Interactive",
+  "group": "Pointer and scroll",
+  "keywords": [
+   "Follow",
+   "animated",
+   "interactive",
+   "picture",
+   "trail"
+  ],
+  "description": "Your pointer deals out small pictures as it travels. They land, rest a moment and sink away.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-picture-trail"
+ },
+ {
+  "id": "x-scroll-header",
+  "name": "Header that shrinks",
+  "section": "Interactive",
+  "group": "Pointer and scroll",
+  "keywords": [
+   "Scroll",
+   "animated",
+   "interactive",
+   "scroll",
+   "header"
+  ],
+  "description": "The large balance moves up and settles into the top bar. Scroll back and it returns.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-scroll-header"
+ },
+ {
+  "id": "x-scroll-stack",
+  "name": "Stacking cards on scroll",
+  "section": "Interactive",
+  "group": "Pointer and scroll",
+  "keywords": [
+   "Scroll",
+   "animated",
+   "interactive",
+   "scroll",
+   "stack"
+  ],
+  "description": "Each card sticks and the next slides over it, while the one below steps back.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-scroll-stack"
+ },
+ {
+  "id": "x-scroll-words",
+  "name": "Words that light up as you read",
+  "section": "Interactive",
+  "group": "Pointer and scroll",
+  "keywords": [
+   "Scroll",
+   "animated",
+   "interactive",
+   "scroll",
+   "words"
+  ],
+  "description": "A paragraph starts faint and each word turns solid as it reaches the reading line.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-scroll-words"
+ },
+ {
+  "id": "x-glass-button",
+  "name": "Glass buttons",
+  "section": "Interactive",
+  "group": "Liquid Glass",
+  "keywords": [
+   "Feedback",
+   "animated",
+   "interactive",
+   "glass",
+   "button"
+  ],
+  "description": "Clear, tinted and round. Light on the rim follows your pointer and the glass swells a little when pressed.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-glass-button"
+ },
+ {
+  "id": "x-glass-controls",
+  "name": "Control centre",
+  "section": "Interactive",
+  "group": "Liquid Glass",
+  "keywords": [
+   "Stagger",
+   "animated",
+   "interactive",
+   "glass",
+   "controls"
+  ],
+  "description": "A full panel of glass controls. Tiles light up when on, and the tall sliders stretch if you pull past the end.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-glass-controls"
+ },
+ {
+  "id": "x-glass-lens",
+  "name": "Glass lens",
+  "section": "Interactive",
+  "group": "Liquid Glass",
+  "keywords": [
+   "Drag",
+   "animated",
+   "interactive",
+   "glass",
+   "lens"
+  ],
+  "description": "Real bending at the rim, like a drop of water. It stretches as you pull it and settles when you let go.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-glass-lens"
+ },
+ {
+  "id": "x-glass-notifications",
+  "name": "Glass notification stack",
+  "section": "Interactive",
+  "group": "Liquid Glass",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "glass",
+   "notifications"
+  ],
+  "description": "Alerts rest in a pile on the lock screen. Tap to fan them out, swipe to clear.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-glass-notifications"
+ },
+ {
+  "id": "x-glass-player",
+  "name": "Glass player",
+  "section": "Interactive",
+  "group": "Liquid Glass",
+  "keywords": [
+   "Morph",
+   "animated",
+   "interactive",
+   "glass",
+   "player"
+  ],
+  "description": "A small bar melts open into a full player and flows back. Controls float on glass, the artwork stays in front.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-glass-player"
+ },
+ {
+  "id": "x-glass-switch",
+  "name": "Glass switch and slider",
+  "section": "Interactive",
+  "group": "Liquid Glass",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "glass",
+   "switch"
+  ],
+  "description": "Knobs are solid at rest and turn to clear glass the moment you touch them, so you can see the value underneath.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-glass-switch"
+ },
+ {
+  "id": "x-glass-tabs",
+  "name": "Glass tab bar",
+  "section": "Interactive",
+  "group": "Liquid Glass",
+  "keywords": [
+   "Spring",
+   "animated",
+   "interactive",
+   "glass",
+   "tabs"
+  ],
+  "description": "The bar floats over content and lets it show through. A brighter drop of glass slides to the tab you choose and swells while you hold it.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#x-glass-tabs"
+ },
+ {
   "id": "colors",
   "name": "Colors",
   "section": "Foundations",
@@ -665,6 +2132,31 @@
   ],
   "accessibility": [],
   "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion-screens"
+ },
+ {
+  "id": "motion-components",
+  "name": "Components in motion",
+  "section": "Foundations",
+  "group": "Motion",
+  "keywords": [
+   "interactive",
+   "follow",
+   "spring",
+   "stagger",
+   "morph",
+   "reveal",
+   "progress",
+   "drag",
+   "burst",
+   "loop",
+   "story",
+   "scroll"
+  ],
+  "description": "Every interactive component, sorted by how it moves. Pick the kind of motion first, then the component that already does it.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion-components"
  },
  {
   "id": "components",
@@ -1427,6 +2919,37 @@
   "url": "https://aanandkarthikeyan.github.io/mudra-ds/#signature"
  },
  {
+  "id": "questionnaire",
+  "name": "Questionnaire",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "survey",
+   "onboarding",
+   "quiz",
+   "wizard",
+   "steps",
+   "one",
+   "at",
+   "a",
+   "time"
+  ],
+  "description": "Asks one question at a time. It feels lighter than a long form and works well for sign-up and advice.",
+  "do": [
+   "Show how many questions are left.",
+   "Keep answers when people go back."
+  ],
+  "dont": [
+   "Ask more than seven questions in one go.",
+   "Move on by itself after a tap, before people can check."
+  ],
+  "accessibility": [
+   "Single answers are radio buttons, many answers are checkboxes.",
+   "After Next, focus moves to the new question."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#questionnaire"
+ },
+ {
   "id": "badge",
   "name": "Badge",
   "section": "Components",
@@ -2007,6 +3530,90 @@
    "Like buttons report their pressed state and count."
   ],
   "url": "https://aanandkarthikeyan.github.io/mudra-ds/#comments"
+ },
+ {
+  "id": "aspect-ratio",
+  "name": "Aspect ratio",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "image",
+   "video",
+   "embed",
+   "frame",
+   "16:9",
+   "shape"
+  ],
+  "description": "Keeps a picture, video or map in one shape at every width, and saves its space before it loads so the page never jumps.",
+  "do": [
+   "Set the ratio before the picture loads.",
+   "Crop to the centre, or move the focus with object-position."
+  ],
+  "dont": [
+   "Stretch a picture to fill the shape.",
+   "Mix many ratios in one row of cards."
+  ],
+  "accessibility": [
+   "The frame adds nothing for screen readers. Describe the picture itself with alt text."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#aspect-ratio"
+ },
+ {
+  "id": "scroll-area",
+  "name": "Scroll area",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "overflow",
+   "scrollbar",
+   "fade",
+   "list",
+   "box",
+   "horizontal"
+  ],
+  "description": "A box that scrolls on its own. The edges fade to show there is more, and the scrollbar stays thin and quiet.",
+  "do": [
+   "Cut the last row in half, so it is clear there is more.",
+   "Give the box a name for screen readers."
+  ],
+  "dont": [
+   "Put one scroll area inside another in the same direction.",
+   "Use it to hide text people must read, such as terms."
+  ],
+  "accessibility": [
+   "The box can be reached with Tab and moved with the arrow keys.",
+   "It is the browser’s own scrolling, so touch and trackpads feel normal."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#scroll-area"
+ },
+ {
+  "id": "code-block",
+  "name": "Code block",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "snippet",
+   "syntax",
+   "highlight",
+   "copy",
+   "diff",
+   "terminal",
+   "developer"
+  ],
+  "description": "Shows code people can read and copy. Add line numbers, a highlight or a before and after.",
+  "do": [
+   "Name the file or say where to paste it.",
+   "Copy only the code, never the line numbers."
+  ],
+  "dont": [
+   "Show code as a picture.",
+   "Use colour alone for added and removed lines when the change matters."
+  ],
+  "accessibility": [
+   "Long lines scroll inside the block, and the block can be reached with Tab.",
+   "Syntax colours pass 4.5:1 in light and dark."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#code-block"
  },
  {
   "id": "data-table",
@@ -2916,6 +4523,64 @@
    "The handle is a separator with a value; arrow keys move it by 2%."
   ],
   "url": "https://aanandkarthikeyan.github.io/mudra-ds/#splitter"
+ },
+ {
+  "id": "menubar",
+  "name": "Menubar",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "desktop",
+   "app",
+   "menu",
+   "file",
+   "edit",
+   "view",
+   "shortcuts"
+  ],
+  "description": "The row of menus at the top of a desktop-style app. Open one, then move across to look through the rest.",
+  "do": [
+   "Use it in tools where people spend hours, such as editors.",
+   "Show the keyboard shortcut beside each action."
+  ],
+  "dont": [
+   "Use it on a website. A navigation menu fits better.",
+   "Hide the only way to do something in here."
+  ],
+  "accessibility": [
+   "Uses the menubar, menu and menuitem roles.",
+   "Checked items say so with aria-checked, not only a tick."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#menubar"
+ },
+ {
+  "id": "navigation-menu",
+  "name": "Navigation menu",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "mega",
+   "menu",
+   "header",
+   "site",
+   "dropdown",
+   "links"
+  ],
+  "description": "The links at the top of a website, with room for a panel of richer links under each one.",
+  "do": [
+   "Give each link a short line that says what is behind it.",
+   "Keep one level. Open on click so touch works too."
+  ],
+  "dont": [
+   "Put more than eight links in one panel.",
+   "Open on hover without a click option."
+  ],
+  "accessibility": [
+   "The button says if its panel is open with aria-expanded.",
+   "Links are real links, so people can open them in a new tab.",
+   "Esc closes the panel and returns to the button."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#navigation-menu"
  },
  {
   "id": "pull-to-refresh",

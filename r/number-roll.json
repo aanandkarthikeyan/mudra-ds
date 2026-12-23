@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "number-roll",
+ "type": "registry:component",
+ "title": "Rolling number",
+ "description": "Every digit is a wheel. When the number changes, only the wheels that need to turn do.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-number-roll",
+ "files": [
+  {
+   "path": "mudra/number-roll.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/number-roll.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './number-roll.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\nfunction numberRoll(root, signal) {\n  const values = root.dataset.values.split('|'), size = Math.max(...values.map(v => v.length));\n  const ten = Array.from({ length: 10 }, (_, i) => `<i>${i}</i>`).join('');\n  let n = -1;\n  const show = () => {\n    const text = values[n = (n + 1) % values.length];\n    root.setAttribute('aria-label', text);\n    if (root.childElementCount !== text.length) root.innerHTML = [...text].map((c, i) => /\\d/.test(c) ? `<span class=\"d\" style=\"--i:${i}\"><span>${ten}</span></span>` : `<span>${c}</span>`).join('');\n    root.offsetWidth;                                    // lets the new wheels start from zero\n    [...text].forEach((c, i) => { const d = root.children[i].firstElementChild; if (d) d.style.transform = `translateY(-${c * 10}%)`; });\n  };\n  root.addEventListener('click', show, { signal });\n  show();\n}\n\nexport default function NumberRoll({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    numberRoll(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <button className={`mx-wheel ${className}`} data-values=\"₹84,290|₹1,26,540|₹97,815\" aria-label=\"₹84,290\" ref={ref} {...props}>\n    </button>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/number-roll.css",
+   "type": "registry:file",
+   "target": "components/mudra/number-roll.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-wheel{--font-body:Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;--text-primary:#13161c;--border-focus:#2563eb;--ease-standard:cubic-bezier(.2,0,0,1)}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-wheel{--text-primary:#f6f7f9;--border-focus:#609afa}\n@supports(corner-shape:squircle){.mx-wheel,.mx-wheel *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-wheel,.mx-wheel *,.mx-wheel ::before,.mx-wheel ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-wheel,.mx-wheel *{box-sizing:border-box}\n\n.mx-wheel{display:inline-flex;padding:4px 8px;border:0;border-radius:12px;background:none;font:600 52px/1.1 var(--font-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--text-primary);cursor:pointer}\n.mx-wheel:focus-visible{outline:3px solid var(--border-focus)}\n.mx-wheel .d{height:1.1em;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14% 86%,transparent);mask:linear-gradient(transparent,#000 14% 86%,transparent)}\n.mx-wheel .d span{display:block;transition:transform .9s var(--ease-standard) calc(var(--i)*50ms)}\n.mx-wheel .d i{display:block;font-style:normal;height:1.1em}\n@media(max-width:480px){.mx-wheel{font-size:42px}}\n"
+  }
+ ]
+}

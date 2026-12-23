@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "text-roll",
+ "type": "registry:component",
+ "title": "Rolling label button",
+ "description": "Each letter rolls up and a copy rolls in behind it, one after the other.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-text-roll",
+ "files": [
+  {
+   "path": "mudra/text-roll.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/text-roll.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './text-roll.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { size?: '' | 'sm' | 'lg'; color?: string; };\n\nfunction textRoll(root) {\n  const word = root.querySelector('.w');\n  word.innerHTML = [...root.getAttribute('aria-label')].map((c, i) => `<i data-c=\"${c}\" style=\"--i:${i}\">${c}</i>`).join('');\n}\n\nexport default function TextRoll({ size = '', color, className = '', style, ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    textRoll(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <button className={`mx-btn mx-roll ${size} ${className}`} aria-label=\"Open account\" ref={ref} style={{ '--mx-color': color, ...style }} {...props}>\n      <span className=\"w\" aria-hidden=\"true\">\n        Open account\n      </span>\n    </button>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/text-roll.css",
+   "type": "registry:file",
+   "target": "components/mudra/text-roll.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-roll{--primary-default:#2563eb;--radius-md:8px;--font-body:Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;--ease-standard:cubic-bezier(.2,0,0,1)}\n@supports(corner-shape:squircle){.mx-roll,.mx-roll *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-roll,.mx-roll *,.mx-roll ::before,.mx-roll ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-roll,.mx-roll *{box-sizing:border-box}\n\n.mx-btn{--mx-color:var(--primary-default);--h:44px;--px:20px;--fs:15px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);border:0;border-radius:var(--radius-md);background:var(--mx-color);color:#fff;font:600 var(--fs)/1 var(--font-body);white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}\n.mx-btn.sm{--h:36px;--px:14px;--fs:13px}\n.mx-btn.lg{--h:56px;--px:28px;--fs:17px}\n.mx-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--mx-color) 45%,transparent);outline-offset:2px}\n.mx-btn.mx-roll{background:var(--mx-color)}\n.mx-btn.mx-roll .w{display:inline-flex;overflow:hidden;line-height:1.4;height:1.4em}\n.mx-btn.mx-roll i{position:relative;font-style:normal;white-space:pre;transition:transform .35s var(--ease-standard) calc(var(--i)*18ms)}\n.mx-btn.mx-roll i::after{content:attr(data-c);position:absolute;left:0;top:100%}\n.mx-btn.mx-roll:hover i,.mx-btn.mx-roll:focus-visible i{transform:translateY(-100%)}\n"
+  }
+ ]
+}

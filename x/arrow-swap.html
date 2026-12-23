@@ -1,0 +1,21 @@
+<!--
+title: Arrow swap button
+group: Animated buttons
+motion: Reveal
+try: Hover
+about: The arrow leaves through one corner and a new one arrives from the other, so the button points where you are going.
+moves: Two arrows travel diagonally inside a clipped circle
+timing: 350ms, standard easing
+controls: size, color
+-->
+<style>
+/* @use btn */
+.mx-swap{border-radius:999px;padding-right:calc(var(--h)*.12);gap:14px}
+.mx-swap .dot{position:relative;width:calc(var(--h)*.76);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--mx-color);overflow:hidden;transition:scale .35s var(--ease-spring)}
+.mx-swap svg{position:absolute;inset:0;margin:auto;transition:translate .35s var(--ease-standard)}
+.mx-swap svg:first-child{translate:-150% 150%}
+.mx-swap:is(:hover,:focus-visible) svg:first-child{translate:0;transition-delay:60ms}
+.mx-swap:is(:hover,:focus-visible) svg:last-child{translate:150% -150%}
+.mx-swap:active .dot{scale:.88}
+</style>
+<button class="mx-btn mx-swap">Explore Mudra<span class="dot" aria-hidden="true">{{ArrowUpRight01 18}}{{ArrowUpRight01 18}}</span></button>

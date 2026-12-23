@@ -1,0 +1,40 @@
+<!--
+title: Search that opens
+group: Micro-interactions
+motion: Morph
+try: Tap the icon
+about: An icon opens into a full field, and the glass handle turns into a close button.
+moves: Width grows from the icon. Two lines re-draw as a cross.
+timing: 450ms spring
+auto: button
+-->
+<style>
+.mx-find{position:relative;display:inline-flex;width:48px;height:48px;border-radius:999px;background:var(--bg-surface);border:1px solid var(--border-default);overflow:hidden;transition:width .45s var(--ease-standard),border-color .2s}
+.mx-find.open{width:280px}
+.mx-find:focus-within{border-color:var(--border-focus)}
+.mx-find input{position:absolute;inset:0;width:100%;padding:0 52px 0 20px;border:0;background:none;color:var(--text-primary);font:400 16px/1 var(--font-body);outline:0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.mx-find.open input{opacity:1;visibility:visible;transition-delay:.15s}
+.mx-find button{position:absolute;right:0;top:0;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--text-primary);cursor:pointer}
+.mx-find button:focus-visible{outline:2px solid var(--border-focus);outline-offset:-4px}
+.mx-find :is(circle,line){transition:all .4s var(--ease-standard)}
+.mx-find circle{stroke-dasharray:40;stroke-dashoffset:0}
+.mx-find .b{stroke-dasharray:18;stroke-dashoffset:18}
+.mx-find.open circle{stroke-dashoffset:40}
+.mx-find.open .a{transform:translate(-2px,-2px) scale(2.727);transform-origin:20px 20px;transform-box:view-box;stroke-width:.7}
+.mx-find.open .b{stroke-dashoffset:0}
+</style>
+<div class="mx-find"><input type="text" placeholder="Search funds" aria-label="Search funds" tabindex="-1"><button aria-label="Open search" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><line class="a" x1="15.6" y1="15.6" x2="20" y2="20"/><line class="b" x1="18" y1="6" x2="6" y2="18"/></svg></button></div>
+<script>
+function searchExpand(root, signal) {
+  const [input, button] = root.children;
+  const set = open => {
+    root.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', open);
+    button.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+    input.tabIndex = open ? 0 : -1;
+    if (!open) input.value = '';
+  };
+  button.addEventListener('click', e => { const open = !root.classList.contains('open'); set(open); if (open && e.isTrusted) input.focus(); }, { signal });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); button.focus(); } }, { signal });
+}
+</script>

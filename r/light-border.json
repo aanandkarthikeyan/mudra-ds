@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "light-border",
+ "type": "registry:component",
+ "title": "Travelling light button",
+ "description": "A small light runs around the border. Keep it for the one action that matters most on the page.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-light-border",
+ "files": [
+  {
+   "path": "mudra/light-border.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/light-border.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport './light-border.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { size?: '' | 'sm' | 'lg'; color?: string; lap?: number; };\n\nexport default function LightBorder({ size = '', color, lap, className = '', style, ...props }: Props) {\n  return (\n    <button className={`mx-btn mx-light ${size} ${className}`} style={{ '--mx-color': color, '--lap': lap, ...style }} {...props}>\n      <svg width={18} height={18} viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n        <path d=\"M15 2l .54 2.4a5.4 5.4 0 0 0 4.07 4.06L22 9l-2.4.54a5.4 5.4 0 0 0-4.06 4.07L15 16l-.54-2.4a5.4 5.4 0 0 0-4.07-4.06L8 9l2.4-.54a5.4 5.4 0 0 0 4.06-4.07zM7 12l.38 1.7a3.9 3.9 0 0 0 2.91 2.92L12 17l-1.7.38a3.9 3.9 0 0 0-2.92 2.91L7 22l-.38-1.7a3.9 3.9 0 0 0-2.91-2.92L2 17l1.7-.38a3.9 3.9 0 0 0 2.92-2.91z\" stroke=\"currentColor\" strokeWidth={1.5} strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      </svg>\n      Go premium\n    </button>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/light-border.css",
+   "type": "registry:file",
+   "target": "components/mudra/light-border.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-light{--primary-default:#2563eb;--radius-md:8px;--font-body:Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif}\n@supports(corner-shape:squircle){.mx-light,.mx-light *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-light,.mx-light *,.mx-light ::before,.mx-light ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-light,.mx-light *{box-sizing:border-box}\n\n.mx-btn{--mx-color:var(--primary-default);--h:44px;--px:20px;--fs:15px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 var(--px);border:0;border-radius:var(--radius-md);background:var(--mx-color);color:#fff;font:600 var(--fs)/1 var(--font-body);white-space:nowrap;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}\n.mx-btn.sm{--h:36px;--px:14px;--fs:13px}\n.mx-btn.lg{--h:56px;--px:28px;--fs:17px}\n.mx-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--mx-color) 45%,transparent);outline-offset:2px}\n@property --mx-angle{syntax:\"<angle>\";inherits:false;initial-value:0deg}\n.mx-btn.mx-light{--lap:3;background:#0b1220;box-shadow:0 6px 20px -8px var(--mx-color)}\n.mx-btn.mx-light::before,.mx-btn.mx-light::after{content:\"\";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--mx-angle),transparent 40%,var(--mx-color) 78%,#fff 95%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mx-lap calc(var(--lap)*1s) linear infinite}\n.mx-btn.mx-light::after{filter:blur(6px);opacity:.8}\n.mx-btn.mx-light:hover::before,.mx-btn.mx-light:hover::after{animation-duration:calc(var(--lap)*.5s)}\n@keyframes mx-lap{to{--mx-angle:360deg}}\n"
+  }
+ ]
+}

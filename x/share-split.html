@@ -1,0 +1,34 @@
+<!--
+title: Share button that opens
+group: Animated buttons
+motion: Morph
+try: Click
+about: One button splits into the choices it was hiding. No menu, no jump to another place.
+moves: The label folds away and four icons fan out from the centre
+timing: Spring, 40ms apart
+controls: size, color
+auto: .main
+-->
+<style>
+/* @use btn */
+.mx-share{display:inline-grid;place-items:center;--gap:8px}
+.mx-share>*{grid-area:1/1}
+.mx-share .main{border-radius:999px;transition:opacity .2s,scale .35s var(--ease-spring)}
+.mx-share .set{display:flex;gap:var(--gap)}
+.mx-share .set button{--h:44px;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--mx-color,var(--primary-default));color:#fff;cursor:pointer;opacity:0;visibility:hidden;translate:calc(var(--d)*-52px) 0;scale:.5;transition:translate .5s var(--ease-spring) calc(var(--i)*40ms),scale .5s var(--ease-spring) calc(var(--i)*40ms),opacity .2s,visibility .2s}
+.mx-share.open .main{opacity:0;scale:.6;pointer-events:none}
+.mx-share.open .set button{opacity:1;visibility:visible;translate:0;scale:1}
+.mx-share .set button:hover{filter:brightness(1.12)}
+.mx-share .set button:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+</style>
+<div class="mx-share"><button class="mx-btn main" aria-expanded="false">{{Share08 18}}Share</button><div class="set"><button style="--d:-1.5;--i:1" aria-label="Copy link">{{Link01 18}}</button><button style="--d:-.5;--i:0" aria-label="Send by message">{{Message01 18}}</button><button style="--d:.5;--i:0" aria-label="Send by email">{{Mail01 18}}</button><button style="--d:1.5;--i:1" aria-label="Show QR code">{{QrCode 18}}</button></div></div>
+<script>
+function shareSplit(root, signal) {
+  const main = root.querySelector('.main');
+  const set = open => { root.classList.toggle('open', open); main.setAttribute('aria-expanded', open); };
+  main.addEventListener('click', () => set(true), { signal });
+  root.querySelector('.set').addEventListener('click', () => set(false), { signal });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); main.focus(); } }, { signal });
+  document.addEventListener('pointerdown', e => { if (!root.contains(e.target)) set(false); }, { signal });
+}
+</script>

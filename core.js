@@ -46,6 +46,7 @@ const codeBlock = (txt, lang = '') => `<div class="cblock"><div class="cbh"><spa
 /* Site sections (top bar) → groups (side nav) → pages. */
 const SECTIONS = [
   { id: 'start', name: 'Get started', groups: ['Get started'] },
+  { id: 'x', name: 'Interactive', groups: ['Explore', 'Animated buttons', 'Micro-interactions', 'Fintech in motion', 'Moving cards', 'Moving text', 'Moving navigation', 'Backgrounds', 'Pointer and scroll', 'Liquid Glass'] },
   { id: 'found', name: 'Foundations', groups: ['Foundations', 'Motion'] },
   { id: 'comp', name: 'Components', groups: ['Overview', 'Forms', 'Data display', 'Tables', 'Feedback', 'Overlays', 'Navigation', 'Mobile', 'Fintech'] },
   { id: 'pat', name: 'Patterns', groups: ['Data visualisation', 'Illustrations & banners'] },
@@ -85,7 +86,7 @@ function codeTab(p, designHtml) {
   const name = pascal(p.title.split('·')[0].replace('&', ''));
   const props = p.props || [];
   const jsxProps = props.filter(r => r[2] && !/false|^$/.test(r[2]) && !r[0].includes('/')).slice(0, 3).map(r => ` ${r[0]}=${/^\d+$/.test(r[2]) ? `{${r[2]}}` : `"${r[2]}"`}`).join('');
-  let h = sec('Install and import', 'Link the stylesheet, copy the markup below, and it works in any framework. React components are planned; the second block shows the intended API.', codeBlock(`<link rel="stylesheet" href="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css">\n<script src="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js" defer></script>`, 'HTML') + codeBlock(`import { ${name} } from 'mudra-ui/react';\n\nexport function Example() {\n  return <${name}${jsxProps}>${/button|link|tag|chip|badge/i.test(name) ? 'Label' : ''}</${name}>;\n}`, 'React · planned API'));
+  let h = sec('Install and import', 'Link the stylesheet, copy the markup below, and it works in any framework. For animated components with ready React code, open Interactive.', codeBlock(`<link rel="stylesheet" href="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css">\n<script src="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js" defer></script>`, 'HTML'));
   if (props.length) h += sec('Props', 'Figma variant properties map one to one to these props.', table(['Prop', 'Type', 'Default', 'Description'], props.map(r => [`<code>${r[0]}</code>`, `<code>${esc(r[1])}</code>`, r[2] ? `<code>${esc(r[2])}</code>` : '—', r[3]])));
   if (ex.length) h += sec('Examples', `Markup for every example on the Design tab (${ex.length}).`, ex.map(e => `<h3>${e.t}</h3>` + codeBlock(e.c, 'HTML')).join(''));
   const tks = (p.tokens || []).filter(t => DS.SEM.light[t]);
@@ -122,7 +123,7 @@ function redline(o) {
 
 function renderPage(p, tab) {
   const s = SPEC[p.id] || {}, sect = sectionOf(p), tabs = hasTabs(p);
-  let h = `<header class="p-head"><nav class="p-crumb" aria-label="Breadcrumb"><span>${sect.name}</span>${p.group !== sect.name ? `${I('ArrowRight01', 14)}<span>${p.group}</span>` : ''}</nav><div class="p-tl"><h1 class="p-title">${p.title}</h1>${tabs ? `<span class="badge solid primary p-status">${s.status || 'Stable'} · v1.0</span>` : ''}</div>${p.intro ? `<p class="p-intro">${p.intro}</p>` : ''}${p.meta ? `<div class="p-meta">${p.meta}</div>` : ''}</header>`;
+  let h = `<header class="p-head"><nav class="p-crumb" aria-label="Breadcrumb"><span>${sect.name}</span>${p.group !== sect.name ? `${I('ArrowRight01', 14)}<span>${p.group}</span>` : ''}</nav><div class="p-tl"><h1 class="p-title">${p.title}</h1>${tabs ? `<span class="badge solid primary p-status">${s.status || 'Stable'} · v1.1</span>` : ''}</div>${p.intro ? `<p class="p-intro">${p.intro}</p>` : ''}${p.meta ? `<div class="p-meta">${p.meta}</div>` : ''}</header>`;
   if (tabs) {
     h += `<div class="p-tabs" role="tablist">${[['design', 'Design', 'PaintBrush01'], ['code', 'Code', 'Command']].map(t => `<a role="tab" href="#${p.id}${t[0] === 'code' ? '-code' : ''}" class="${tab === t[0] ? 'on' : ''}" aria-selected="${tab === t[0]}">${I(t[2], 16)}${t[1]}</a>`).join('')}</div>`;
     const d = designTab(p);
@@ -154,7 +155,7 @@ const openGroups = new Set(JSON.parse(store('ak-open') || '[]'));
 function buildNav() {
   navEl.innerHTML = SECTIONS.map(sc => `<div class="s-sec"><div class="s-sechead">${sc.name}</div>${sc.groups.map(gn => {
     const ps = PAGES.filter(p => p.group === gn); if (!ps.length) return '';
-    const flat = sc.groups.length === 1 || gn === 'Overview';
+    const flat = sc.groups.length === 1 || ['Overview', 'Explore'].includes(gn);
     const open = flat || openGroups.has(gn) || ps.includes(curPage);
     const items = ps.map(p => { const on = p === curPage; return `<a href="#${p.id}" data-id="${p.id}" class="${on ? 'on' : ''}"${on ? ' aria-current="page"' : ''}>${p.title}</a>`; }).join('');
     return flat ? `<div class="s-group open flat">${items}</div>` : `<div class="s-group ${open ? 'open' : ''}" data-g="${esc(gn)}"><button class="s-gh" aria-expanded="${open}"><span>${gn}</span><span class="s-cnt">${ps.length}</span>${I('ArrowDown01', 14)}</button><div class="s-items">${items}</div></div>`;
@@ -179,6 +180,7 @@ function route() {
   const same = curPage === p;
   curPage = p; curTab = tab; demoN = 0;
   main.innerHTML = renderPage(p, tab); nameControls(main); { const nc = document.getElementById('pagecount'); if (nc) nc.textContent = PAGES.length; }
+  main.classList.toggle('wide', !!p.wide);
   document.title = (p.id === 'overview' ? 'Mudra' : p.title + ' · Mudra');
   buildNav(); buildToc(); watchToc();
   const on = navEl.querySelector('a.on'); if (on && !same) { const r = on.getBoundingClientRect(), nr = navEl.getBoundingClientRect(); if (r.top < nr.top || r.bottom > nr.bottom) on.scrollIntoView({ block: 'center' }); }

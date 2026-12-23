@@ -1,0 +1,30 @@
+<!--
+title: Ripple button
+group: Animated buttons
+motion: Feedback
+try: Click different spots
+about: A wave starts under your finger, so the press feels like it landed. Ripples can overlap.
+moves: A circle scales up and fades
+timing: 600ms, enter easing
+controls: size, color
+auto: .mx-ripple
+-->
+<style>
+/* @use btn */
+.mx-ripple{overflow:hidden;transition:scale .15s}
+.mx-ripple:active{scale:.97}
+.mx-ripple i{position:absolute;width:10px;height:10px;border-radius:50%;background:rgb(255 255 255/.5);translate:-50% -50%;pointer-events:none}
+</style>
+<button class="mx-btn mx-ripple">Add money</button>
+<script>
+function ripple(root, signal) {
+  root.addEventListener('click', e => {
+    const r = root.getBoundingClientRect(), dot = document.createElement('i');
+    dot.style.left = (e.clientX ? e.clientX - r.left : r.width / 2) + 'px';
+    dot.style.top = (e.clientY ? e.clientY - r.top : r.height / 2) + 'px';
+    root.append(dot);
+    move(dot, [{ scale: 0, opacity: 1 }, { scale: r.width / 4, opacity: 0 }], { duration: 600, easing: 'cubic-bezier(0,0,0,1)' })
+      .finished.then(() => dot.remove(), () => { });
+  }, { signal });
+}
+</script>

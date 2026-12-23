@@ -148,3 +148,6 @@ if (SPEC['empty-state']) { delete SPEC['empty-state'].mobile; }
   };
   Object.keys(C).forEach(k => { const id = PAGES.some(p => p.id === k) ? k : k.replace('-chart', ''); (SPEC[id] = SPEC[id] || {}).thumb = g(C[k]); });
 }
+
+/* Pages follow the order of the navigation, so Previous and Next do too */
+{ const order = SECTIONS.flatMap(s => s.groups); PAGES.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)); }

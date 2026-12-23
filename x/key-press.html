@@ -1,0 +1,19 @@
+<!--
+title: Key press button
+group: Animated buttons
+motion: Feedback
+try: Press it down
+about: A button with real depth. It travels down under your finger and pops back up.
+moves: The top face drops 5px onto its base
+timing: 80ms down, 250ms spring back
+controls: size, color
+-->
+<style>
+/* @use btn */
+.mx-key{background:none;padding:0;height:calc(var(--h) + 5px);align-items:flex-start}
+.mx-key::before{content:"";position:absolute;inset:5px 0 0;border-radius:var(--radius-lg);background:color-mix(in srgb,var(--mx-color) 65%,#000)}
+.mx-key span{position:relative;display:flex;align-items:center;gap:8px;height:var(--h);padding:0 var(--px);border-radius:var(--radius-lg);background:var(--mx-color);box-shadow:inset 0 1.5px rgb(255 255 255/.3);transition:translate .25s var(--ease-spring)}
+.mx-key:hover span{translate:0 -1px}
+.mx-key:active span{translate:0 5px;transition-duration:80ms}
+</style>
+<button class="mx-btn mx-key"><span>{{Play 18 f}}Continue lesson</span></button>

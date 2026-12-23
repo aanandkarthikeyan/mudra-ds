@@ -1,0 +1,51 @@
+<!--
+title: Glass tab bar
+group: Liquid Glass
+motion: Spring
+try: Tap a tab, or slide along the bar
+about: The bar floats over content and lets it show through. A brighter drop of glass slides to the tab you choose and swells while you hold it.
+moves: The drop slides, stretches and grows while pressed
+timing: Spring, stiffness 230, damping 21
+note: The bend behind the bar shows in Chrome and Edge. Other browsers get a clear blur.
+auto: button:nth-of-type(3)
+frame: phone
+-->
+<style>
+.mx-gtabs{position:relative;width:320px;max-width:100%;height:420px;border-radius:36px;overflow:hidden;font:600 11px/1.2 var(--font-body);color:#fff}
+.mx-gtabs .page{position:absolute;inset:0;overflow:auto;scrollbar-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;padding:14px 14px 110px;background:#0b1220}
+.mx-gtabs .page i{height:128px;border-radius:20px;background:linear-gradient(150deg,var(--a),var(--b))}
+.mx-gtabs .page .mx-scene{grid-column:span 2;width:100%;height:168px;border-radius:20px}
+.mx-gtabs nav{position:absolute;inset:auto 16px 16px;height:64px;border-radius:99px;background:rgb(15 23 42/.34);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 2px rgb(255 255 255/.5),inset 0 -2px 6px rgb(255 255 255/.12),0 14px 30px -10px rgb(2 6 23/.7);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);touch-action:none}
+.mx-gtabs .mx-drop{position:absolute;left:0;top:5px;bottom:5px;width:25%;padding:0 5px}
+.mx-gtabs .mx-drop::before{content:"";display:block;height:100%;border-radius:99px;background:rgb(255 255 255/.2);box-shadow:inset 0 0 0 1px rgb(255 255 255/.25),inset 0 1.5px 1px rgb(255 255 255/.6),0 4px 12px rgb(2 6 23/.25);transition:scale .3s var(--ease-spring),background .2s}
+.mx-gtabs nav.hold .mx-drop::before{scale:1.12 1.22;background:rgb(255 255 255/.12)}
+.mx-gtabs button{position:relative;float:left;width:25%;height:100%;border:0;background:none;color:#fff;font:inherit;display:grid;place-content:center;justify-items:center;gap:3px;cursor:pointer;text-shadow:0 1px 3px rgb(2 6 23/.6);-webkit-tap-highlight-color:transparent}
+.mx-gtabs button:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:99px}
+.mx-gtabs button svg:last-of-type{display:none}
+.mx-gtabs [aria-current=page] svg:first-of-type{display:none}.mx-gtabs [aria-current=page] svg:last-of-type{display:block}
+@media(prefers-reduced-transparency:reduce){.mx-gtabs nav{background:#1e293b;backdrop-filter:none!important}}
+</style>
+<div class="mx-gtabs"><div class="page">{{scene}}<i style="--a:#fb923c;--b:#9a3412"></i><i style="--a:#22d3ee;--b:#155e75"></i><i style="--a:#fbbf24;--b:#92400e"></i><i style="--a:#f472b6;--b:#9d174d"></i><i style="--a:#4ade80;--b:#14532d"></i><i style="--a:#60a5fa;--b:#1e3a8a"></i></div><nav aria-label="Main"><span class="mx-drop"></span><button aria-current="page">{{Home01 22}}{{Home01 22 f}}Home</button><button>{{Search01 22}}{{Search01 22 f}}Explore</button><button>{{Favourite 22}}{{Favourite 22 f}}Saved</button><button>{{User 22}}{{User 22 f}}You</button></nav></div>
+<script>
+function glassTabs(root, signal) {
+  const bar = root.querySelector('nav'), drop = root.querySelector('.mx-drop'), tabs = [...bar.querySelectorAll('button')];
+  glass(bar, { rim: 20, bend: 46, blur: 5, signal });
+  let last = 0, held = false, on = 0;
+  const go = spring({ x: 0 }, ({ x }) => {
+    const v = Math.min(.25, Math.abs(x - last) * .02);
+    last = x;
+    drop.style.transform = `translateX(${x}px) scale(${1 + v},${1 - v * .5})`;
+  }, { stiffness: 230, damping: 21, signal });
+  const pick = i => {
+    on = Math.max(0, Math.min(3, i));
+    go({ x: on * bar.clientWidth / 4 });
+    tabs.forEach((t, n) => n === on ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+  };
+  const spot = e => { const r = bar.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+  bar.addEventListener('pointerdown', e => { held = true; bar.classList.add('hold'); bar.setPointerCapture(e.pointerId); }, { signal });
+  bar.addEventListener('pointermove', e => { if (held) go({ x: Math.max(0, Math.min(.75, spot(e) - .125)) * bar.clientWidth }); }, { signal });
+  bar.addEventListener('pointerup', e => { if (!held) return; held = false; bar.classList.remove('hold'); pick(Math.floor(spot(e) * 4)); }, { signal });
+  bar.addEventListener('pointercancel', () => { held = false; bar.classList.remove('hold'); pick(on); }, { signal });
+  tabs.forEach((t, i) => t.addEventListener('click', e => { if (e.detail === 0 || !e.isTrusted) pick(i); }, { signal }));
+}
+</script>

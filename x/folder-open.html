@@ -1,0 +1,28 @@
+<!--
+title: Folder that opens
+group: Moving cards
+motion: Stagger
+try: Hover or tap
+about: The flap tips forward and three papers peek out. A friendly way to show documents or statements.
+moves: Flap rotates on its bottom edge, papers fan upward
+timing: 500ms spring, 50ms apart
+controls: color
+auto: .mx-folder
+-->
+<style>
+.mx-folder{--mx-color:#f59e0b;position:relative;width:190px;height:150px;margin-top:40px;padding:0;border:0;background:none;perspective:700px;cursor:pointer;font:600 14px/1 var(--font-body);-webkit-tap-highlight-color:transparent}
+.mx-folder:focus-visible{outline:3px solid var(--border-focus);outline-offset:8px;border-radius:16px}
+.mx-folder .back{position:absolute;inset:0;border-radius:6px 18px 18px;background:color-mix(in srgb,var(--mx-color) 80%,#000)}
+.mx-folder .back::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:76px;height:18px;border-radius:12px 12px 0 0;background:inherit}
+.mx-folder .flap{position:absolute;inset:18px 0 0;border-radius:14px 14px 18px 18px;background:linear-gradient(color-mix(in srgb,var(--mx-color) 82%,#fff),var(--mx-color));box-shadow:inset 0 1px rgb(255 255 255/.5);transform-origin:50% 100%;transition:transform .5s var(--ease-spring);display:flex;align-items:flex-end;padding:16px;color:#451a03}
+.mx-folder .doc{position:absolute;left:18px;right:18px;top:14px;height:110px;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgb(2 6 23/.18);transition:transform .5s var(--ease-spring) calc(var(--i)*50ms)}
+.mx-folder .doc::before{content:"";position:absolute;inset:14px 34px auto 14px;height:5px;border-radius:9px;background:#cbd5e1;box-shadow:0 12px #e2e8f0,0 24px #e2e8f0}
+.mx-folder:is(:hover,:focus-visible,.open) .flap{transform:rotateX(-38deg)}
+.mx-folder:is(:hover,:focus-visible,.open) .doc{transform:translate(calc((var(--i) - 1)*30px),calc(-46px - (1 - abs(var(--i) - 1))*12px)) rotate(calc((var(--i) - 1)*9deg))}
+</style>
+<button class="mx-folder" aria-label="Statements, 3 files"><span class="back"></span><span class="doc" style="--i:0"></span><span class="doc" style="--i:2"></span><span class="doc" style="--i:1"></span><span class="flap">Statements</span></button>
+<script>
+function folderOpen(root, signal) {
+  root.addEventListener('click', () => root.classList.toggle('open'), { signal });
+}
+</script>

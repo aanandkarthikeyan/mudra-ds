@@ -1,0 +1,71 @@
+<!--
+title: Notification bell
+group: Fintech in motion
+motion: Story
+try: Tap Send one, then the bell
+about: A new alert swings the bell, pops a badge and slides a preview out. Open the bell and the alerts drop in, newest first.
+moves: Bell swings from its top, badge scales, panel grows from the bell
+timing: 900ms swing, 450ms panel
+auto: .send
+frame: phone
+-->
+<style>
+.mx-bell{position:relative;width:300px;max-width:100%;height:290px;font:500 14px/1.4 var(--font-body);color:var(--text-primary)}
+.mx-bell .mx-bar{display:flex;align-items:center;gap:8px}
+.mx-bell .mx-bar b{flex:1;font-size:18px;font-weight:600}
+.mx-bell button{border:0;font:inherit;color:inherit;cursor:pointer}
+.mx-bell button:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.mx-bell .send{height:36px;padding:0 14px;border-radius:999px;background:var(--bg-hover);font-weight:600;font-size:13px}
+.mx-bell .bell{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-default)}
+.mx-bell .bell svg{transform-origin:50% 10%}
+.mx-bell .bell i{position:absolute;right:-2px;top:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font:600 12px/20px var(--font-body);text-align:center;scale:0;transition:scale .4s var(--ease-spring)}
+.mx-bell .bell.has i{scale:1}
+.mx-bell .mx-tip,.mx-bell .mx-panel{position:absolute;right:0;top:54px;width:100%;border-radius:var(--radius-xl);background:var(--bg-surface-raised);box-shadow:var(--shadow-4),0 0 0 1px var(--border-subtle);transform-origin:calc(100% - 22px) 0}
+.mx-bell .mx-tip,.mx-bell li{display:flex;align-items:center;gap:12px;padding:12px}
+.mx-bell .mx-tip{opacity:0;visibility:hidden}
+.mx-bell .mx-panel{scale:.4;opacity:0;visibility:hidden;transition:scale .3s var(--ease-standard),opacity .2s,visibility .2s;overflow:hidden}
+.mx-bell.open .mx-panel{scale:1;opacity:1;visibility:visible;transition:scale .45s var(--ease-spring),opacity .2s}
+.mx-bell ul{list-style:none;margin:0;padding:4px}
+.mx-bell li{padding:10px;opacity:0;translate:0 -12px;transition:opacity .3s calc(.08s + var(--i)*60ms),translate .4s var(--ease-standard) calc(.08s + var(--i)*60ms)}
+.mx-bell.open li{opacity:1;translate:0}
+.mx-bell .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:color-mix(in srgb,var(--c) 72%,var(--text-primary))}
+.mx-bell .tx b{display:block;font-weight:600}.mx-bell .tx small{font-size:12px;color:var(--text-tertiary)}
+</style>
+<div class="mx-bell"><div class="mx-bar"><b>Portfolio</b><button class="send">Send one</button><button class="bell" aria-label="Notifications" aria-expanded="false">{{Notification01 22}}<i></i></button></div><div class="mx-tip" role="status"></div><div class="mx-panel"><ul></ul></div></div>
+<script>
+function bellNotify(root, signal) {
+  const news = [
+    ['#15803d', '{{ChartIncrease 18}}', 'Green Energy is up 3.1%', 'Your best fund today'],
+    ['#2563eb', '{{Calendar03 18}}', 'SIP of ₹5,000 is due', 'Tomorrow, from HDFC ••42'],
+    ['#d97706', '{{Coins01 18}}', 'Dividend of ₹820 arrived', 'Added to your wallet'],
+    ['#db2777', '{{Target02 18}}', 'Goa trip goal is 80% there', 'Two months to go'],
+  ];
+  const $ = s => root.querySelector(s), bell = $('.bell'), tip = $('.mx-tip'), list = $('ul');
+  let sent = 0, unread = 0, hide;
+  const row = n => `<span class="ic" style="--c:${n[0]}">${n[1]}</span><span class="tx"><b>${n[2]}</b><small>${n[3]}</small></span>`;
+  const away = () => { if (tip.style.visibility === 'visible') move(tip, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.5)' }], { duration: 220 }).finished.then(() => { tip.style.visibility = ''; }, () => { }); };
+  const send = () => {
+    const n = news[sent++ % news.length];
+    list.insertAdjacentHTML('afterbegin', `<li>${row(n)}</li>`);
+    while (list.children.length > 4) list.lastChild.remove();
+    [...list.children].forEach((li, i) => li.style.setProperty('--i', i));
+    move(bell.querySelector('svg'), [0, 18, -15, 11, -8, 4, 0].map(d => ({ transform: `rotate(${d}deg)` })), { duration: 900, easing: 'ease-in-out' });
+    if (root.classList.contains('open')) return;
+    bell.querySelector('i').textContent = ++unread;
+    bell.classList.add('has');
+    tip.innerHTML = row(n);
+    tip.style.visibility = 'visible';
+    move(tip, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,0,0,1.2)' });
+    clearTimeout(hide);
+    hide = setTimeout(away, 2600);
+  };
+  bell.addEventListener('click', () => {
+    if (!list.children.length) send();
+    clearTimeout(hide); away();
+    bell.setAttribute('aria-expanded', root.classList.toggle('open'));
+    unread = 0; bell.classList.remove('has');
+  }, { signal });
+  $('.send').addEventListener('click', send, { signal });
+  signal.addEventListener('abort', () => clearTimeout(hide));
+}
+</script>

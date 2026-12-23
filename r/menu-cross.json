@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "menu-cross",
+ "type": "registry:component",
+ "title": "Menu to close",
+ "description": "Three icon pairs that turn into each other: menu and close, play and pause, plus and minus.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-menu-cross",
+ "files": [
+  {
+   "path": "mudra/menu-cross.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/menu-cross.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './menu-cross.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\nfunction menuCross(root, signal) {\n  root.addEventListener('click', e => {\n    const b = e.target.closest('button');\n    if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');\n  }, { signal });\n}\n\nexport default function MenuCross({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    menuCross(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <div className={`mx-morph ${className}`} ref={ref} {...props}>\n      <button aria-pressed=\"false\" aria-label=\"Menu\">\n        <svg width={24} height={24} viewBox=\"0 0 24 24\" stroke=\"currentColor\" strokeWidth={2} strokeLinecap=\"round\">\n          <path className=\"m1\" d=\"M5 12h14\" />\n          <path className=\"m2\" d=\"M5 12h14\" />\n          <path className=\"m3\" d=\"M5 12h14\" />\n        </svg>\n      </button>\n      <button aria-pressed=\"false\" aria-label=\"Play\">\n        <svg width={24} height={24} viewBox=\"0 0 24 24\" fill=\"currentColor\">\n          <path className=\"p1\" d=\"M7 5 L13 8.5 L13 15.5 L7 19 Z\" />\n          <path className=\"p2\" d=\"M12.9 8.45 L19 12 L19 12 L12.9 15.55 Z\" />\n        </svg>\n      </button>\n      <button aria-pressed=\"false\" aria-label=\"Expand\">\n        <svg width={24} height={24} viewBox=\"0 0 24 24\" stroke=\"currentColor\" strokeWidth={2} strokeLinecap=\"round\">\n          <path className=\"u1\" d=\"M12 5v14\" />\n          <path className=\"u2\" d=\"M5 12h14\" />\n        </svg>\n      </button>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/menu-cross.css",
+   "type": "registry:file",
+   "target": "components/mudra/menu-cross.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-morph{--border-default:#e2e5ea;--radius-xl:16px;--bg-surface:#ffffff;--text-primary:#13161c;--bg-hover:#eef0f3;--border-focus:#2563eb;--ease-standard:cubic-bezier(.2,0,0,1)}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-morph{--border-default:#262a33;--bg-surface:#13161c;--text-primary:#f6f7f9;--bg-hover:#262a33;--border-focus:#609afa}\n@supports(corner-shape:squircle){.mx-morph,.mx-morph *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-morph,.mx-morph *,.mx-morph ::before,.mx-morph ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-morph,.mx-morph *{box-sizing:border-box}\n\n.mx-morph{display:flex;gap:14px}\n.mx-morph button{width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--border-default);border-radius:var(--radius-xl);background:var(--bg-surface);color:var(--text-primary);cursor:pointer;transition:background .2s,scale .2s}\n.mx-morph button:hover{background:var(--bg-hover)}\n.mx-morph button:active{scale:.94}\n.mx-morph button:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}\n.mx-morph svg *{transform-origin:center;transition:all .35s var(--ease-standard)}\n.mx-morph .m1{transform:translateY(-6px)}.mx-morph .m3{transform:translateY(6px)}\n.mx-morph [aria-pressed=true] .m1{transform:rotate(45deg)}\n.mx-morph [aria-pressed=true] .m2{transform:scaleX(0);opacity:0}\n.mx-morph [aria-pressed=true] .m3{transform:rotate(-45deg)}\n.mx-morph .p1{d:path(\"M7 5 L13 8.5 L13 15.5 L7 19 Z\")}\n.mx-morph .p2{d:path(\"M12.9 8.45 L19 12 L19 12 L12.9 15.55 Z\")}\n.mx-morph [aria-pressed=true] .p1{d:path(\"M6 5 L10 5 L10 19 L6 19 Z\")}\n.mx-morph [aria-pressed=true] .p2{d:path(\"M14 5 L18 5 L18 19 L14 19 Z\")}\n.mx-morph [aria-pressed=true] .u1{transform:rotate(90deg)}\n.mx-morph [aria-pressed=true] .u2{transform:rotate(180deg)}\n"
+  }
+ ]
+}

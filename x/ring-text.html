@@ -1,0 +1,28 @@
+<!--
+title: Text on a ring
+group: Moving text
+motion: Loop
+try: Hover to spin faster
+about: A round badge that keeps turning. Put a play button or an arrow in the middle.
+moves: The ring turns, the centre stays still
+timing: 12s a turn, 4s on hover
+controls: color
+auto: -
+-->
+<style>
+.mx-ring{--mx-color:var(--primary-default);position:relative;display:grid;place-items:center;width:160px;height:160px;border:0;border-radius:50%;background:none;color:var(--text-primary);cursor:pointer}
+.mx-ring:focus-visible{outline:3px solid var(--border-focus)}
+.mx-ring svg.t{position:absolute;inset:0;overflow:visible;animation:mx-orbit 12s linear infinite}
+.mx-ring text{font:600 15.2px/1 var(--font-body);letter-spacing:.06em;fill:currentColor}
+.mx-ring .c{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--mx-color);color:#fff;transition:scale .4s var(--ease-spring)}
+.mx-ring:hover .c{scale:1.12}
+@keyframes mx-orbit{to{rotate:1turn}}
+</style>
+<button class="mx-ring" aria-label="Watch the film"><svg class="t" viewBox="0 0 160 160" aria-hidden="true"><path id="mx-ring-path" d="M80 14a66 66 0 1 1 0 132a66 66 0 1 1 0-132" fill="none"/><text><textPath href="#mx-ring-path" textLength="408">Watch the film · Watch the film · </textPath></text></svg><span class="c">{{Play 26 f}}</span></button>
+<script>
+function ringText(root, signal) {
+  const spin = root.querySelector('.t').getAnimations()[0];
+  root.addEventListener('pointerenter', () => spin?.updatePlaybackRate(3), { signal });
+  root.addEventListener('pointerleave', () => spin?.updatePlaybackRate(1), { signal });
+}
+</script>

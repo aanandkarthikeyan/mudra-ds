@@ -1,0 +1,22 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "name": "scroll-words",
+ "type": "registry:component",
+ "title": "Words that light up as you read",
+ "description": "A paragraph starts faint and each word turns solid as it reaches the reading line.",
+ "docs": "See it move: https://aanandkarthikeyan.github.io/mudra-ds/#x-scroll-words",
+ "files": [
+  {
+   "path": "mudra/scroll-words.tsx",
+   "type": "registry:component",
+   "target": "components/mudra/scroll-words.tsx",
+   "content": "// @ts-nocheck\n// The props are typed. The animation code is plain JavaScript.\n'use client';\nimport * as React from 'react';\nimport { useEffect, useRef } from 'react';\nimport './scroll-words.css';\n\ntype Props = React.HTMLAttributes<HTMLElement> & { };\n\nfunction scrollWords(root, signal) {\n  const p = root.firstElementChild;\n  p.innerHTML = p.textContent.split(' ').map(w => `<i>${w}</i>`).join(' ');\n  const words = [...p.children];\n  const draw = () => {\n    const line = (root.scrollTop + 40) / (root.scrollHeight - root.clientHeight) * words.length;\n    words.forEach((w, i) => { w.style.opacity = Math.max(.16, Math.min(1, line - i)); });\n  };\n  root.addEventListener('scroll', draw, { signal, passive: true });\n  draw();\n}\n\nexport default function ScrollWords({ className = '', ...props }: Props) {\n  const ref = useRef(null);\n  useEffect(() => {\n    const el = ref.current, before = el.innerHTML, stop = new AbortController();\n    scrollWords(el, stop.signal);\n    return () => { stop.abort(); el.innerHTML = before; };\n  }, []);\n  return (\n    <div className={`mx-read ${className}`} tabIndex={0} role=\"region\" aria-label=\"Our promise\" ref={ref} {...props}>\n      <p>\n        Most money apps shout. We made one that waits. It tells you what changed, why it matters, and what you can do about it, then gets out of your way.\n      </p>\n    </div>\n  );\n}\n"
+  },
+  {
+   "path": "mudra/scroll-words.css",
+   "type": "registry:file",
+   "target": "components/mudra/scroll-words.css",
+   "content": "/* Values from the Mudra tokens. Using mudra.css already? Delete this part. */\n.mx-read{--bg-surface:#ffffff;--border-default:#e2e5ea;--font-heading:\"Literata\", Georgia, \"Times New Roman\", serif;--text-primary:#13161c;--border-focus:#2563eb}\n:is(.dark,[data-mode=dark],[data-theme=dark]) .mx-read{--bg-surface:#13161c;--border-default:#262a33;--text-primary:#f6f7f9;--border-focus:#609afa}\n@supports(corner-shape:squircle){.mx-read,.mx-read *{corner-shape:superellipse(1.4)}}\n@media(prefers-reduced-motion:reduce){.mx-read,.mx-read *,.mx-read ::before,.mx-read ::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}\n.mx-read,.mx-read *{box-sizing:border-box}\n\n.mx-read{width:440px;max-width:100%;height:320px;overflow:auto;overscroll-behavior:contain;border-radius:24px;background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border-default);scrollbar-width:none}\n.mx-read p{margin:0;padding:150px 32px 190px;font:400 28px/1.42 var(--font-heading);letter-spacing:-.01em;color:var(--text-primary)}\n.mx-read i{font-style:normal;opacity:.16}\n.mx-read:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}\n@media(max-width:480px){.mx-read p{font-size:24px;padding-inline:22px}}\n"
+  }
+ ]
+}

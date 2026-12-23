@@ -265,6 +265,34 @@ SPECX('ai-assistant', { mobile: [{ t: 'Assistant on a phone', d: 'History moves 
 
 /* ───── Chatbot builder ───── */
 const CB = { mode: 'float', pos: 'br', launch: 'pill', accent: '#2563eb', bubble: 'round', fill: 'solid', border: 'subtle', radius: 16, header: 'accent', theme: 'light', avatar: true, name: 'Mudra Assistant', open: true };
+/* The embed is the same markup as the preview, so what people copy is what they saw */
+const chatCode = (c, w) => {
+  const box = w.cloneNode(true); box.removeAttribute('data-cb-widget');
+  const over = c.mode === 'embed' ? '' : ' style="position:fixed;inset:0;z-index:50;height:auto;border:0;border-radius:0;background:none;pointer-events:none"';
+  return `<link rel="stylesheet" href="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css">
+
+<div id="chat" class="cb-stage mode-${c.mode}"${over}>${box.outerHTML}</div>
+
+<script>
+  const chat = document.querySelector('#chat .cb'), box = chat.querySelector('input'), log = chat.querySelector('.cb-body');
+  chat.style.pointerEvents = 'auto';
+  const send = () => {
+    if (!box.value.trim()) return;
+    const m = document.createElement('div');
+    m.className = 'cb-m me';
+    m.textContent = box.value;
+    log.append(m);
+    m.scrollIntoView({ block: 'nearest' });
+    box.value = '';
+    // Send m.textContent to your bot here, then add its answer with the class "cb-m bot"
+  };
+  chat.addEventListener('click', e => {
+    if (e.target.closest('[data-cb-toggle]')) chat.classList.toggle('is-open');
+    if (e.target.closest('.cb-foot button')) send();
+  });
+  box.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>`;
+};
 function cbRender(root) {
   const w = root.querySelector('[data-cb-widget]'), stage = root.querySelector('[data-cb-stage]');
   const c = CB, ratio = DS.contrast(c.accent, '#ffffff');
@@ -275,7 +303,7 @@ function cbRender(root) {
   w.innerHTML = `<div class="cb-win" role="dialog" aria-label="${name}"><div class="cb-head">${c.avatar ? ava('sm') : ''}<span style="flex:1;min-width:0"><b>${name}</b><small>Usually replies instantly</small></span>${c.mode === 'embed' ? '' : `<button data-cb-toggle aria-label="Close chat">${I('Cancel01', 18)}</button>`}</div><div class="cb-body"><div class="cb-m bot">Hi! I’m ${name}. I can help with orders, refunds and delivery.</div><div class="cb-m me">Where is my order #4821?</div><div class="cb-m bot">It’s out for delivery and should arrive by 6 pm today ${c.avatar ? `<span class="cb-ai">${I('Sparkles', 10)}AI</span>` : ''}</div><div class="cb-chips"><button>Change address</button><button>Talk to a person</button></div></div><div class="cb-foot"><input placeholder="Type a message…" aria-label="Message"><button aria-label="Send">${I('ArrowUp02', 16)}</button></div></div>${c.mode === 'float' ? `<button class="cb-launch ${c.launch}" data-cb-toggle aria-expanded="${c.open}" aria-label="${c.open ? 'Close chat' : 'Open chat'}">${I(c.open ? 'Cancel01' : 'AiChat02', 22)}${c.launch === 'pill' && !c.open ? '<span>Ask us</span>' : ''}</button>` : ''}`;
   const warn = ratio < 4.5 ? `<div class="alert warning" style="margin-top:12px">${I('Alert02', 20)}<div class="ab"><b>Low contrast: ${ratio.toFixed(1)}:1</b><p>White text on this accent is hard to read. Pick a darker colour (4.5:1 or more).</p></div></div>` : `<p style="font-size:13px;color:var(--success-text);margin:10px 0 0">${I('CheckmarkCircle02', 14)} Accent contrast with white text: ${ratio.toFixed(1)}:1 (passes AA)</p>`;
   const cfg = { placement: { float: 'floating', embed: 'embedded', panel: 'panel' }[c.mode], position: c.pos === 'br' ? 'bottom-right' : 'bottom-left', launcher: c.launch, accent: c.accent, bubble: c.bubble, bubbleFill: c.fill, border: c.border, radius: c.radius, header: c.header, theme: c.theme, showAvatar: c.avatar, name: c.name };
-  root.parentNode.querySelector('[data-cb-code]').innerHTML = warn + `<h3 style="margin-top:24px">Embed on any website</h3>` + codeBlock(`<script src="https://cdn.mudra.design/chat.js"></script>\n<script>\n  Mudra.chat(${JSON.stringify(cfg, null, 2).replace(/\n/g, '\n  ')});\n</script>`, 'HTML') + `<h3>React</h3>` + codeBlock(`import { ChatWidget } from 'mudra-ui/ai';\n\n<ChatWidget\n${Object.entries(cfg).map(([k, v]) => `  ${k}=${typeof v === 'string' ? `"${v}"` : `{${v}}`}`).join('\n')}\n/>`, 'React · planned API');
+  root.parentNode.querySelector('[data-cb-code]').innerHTML = warn + `<h3 style="margin-top:24px">Embed on any website</h3>` + codeBlock(chatCode(c, w), 'HTML');
 }
 function cbInit(m) {
   const root = m.querySelector('[data-cb-root]'); if (!root) return;

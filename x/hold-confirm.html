@@ -1,0 +1,37 @@
+<!--
+title: Hold to confirm
+group: Animated buttons
+motion: Progress
+try: Press and hold
+about: A safer button for actions you cannot undo. Let go early and it pours back out.
+moves: A fill sweeps left to right while you hold
+timing: 1.2s to fill, 250ms to empty
+controls: size, range --hold Seconds 0.6 2.5 0.1 1.2
+-->
+<style>
+/* @use btn */
+.mx-hold{--mx-color:#dc2626;--hold:1.2;background:color-mix(in srgb,var(--mx-color) 14%,var(--bg-surface));color:var(--error-text);overflow:hidden;touch-action:none;transition:scale .2s}
+.mx-hold .top{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--mx-color);color:#fff;clip-path:inset(0 100% 0 0);transition:clip-path .25s var(--ease-standard)}
+.mx-hold .base{display:inline-flex;align-items:center;gap:8px}
+.mx-hold.on{scale:.97}
+.mx-hold.on .top{clip-path:inset(0);transition:clip-path calc(var(--hold)*1s) linear}
+.mx-hold.ok .top{clip-path:inset(0);background:#15803d;transition:background .3s}
+</style>
+<button class="mx-btn mx-hold"><span class="base">{{Delete02 18}}Hold to delete</span><span class="top" aria-hidden="true">{{Delete02 18}}<b>Hold to delete</b></span></button>
+<script>
+function holdConfirm(root, signal) {
+  const top = root.querySelector('.top'), text = root.querySelector('b');
+  const start = () => { if (!root.classList.contains('ok')) root.classList.add('on'); };
+  const stop = () => root.classList.remove('on');
+  root.addEventListener('pointerdown', start, { signal });
+  for (const type of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) root.addEventListener(type, stop, { signal });
+  root.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } }, { signal });
+  root.addEventListener('keyup', stop, { signal });
+  top.addEventListener('transitionend', e => {
+    if (e.propertyName !== 'clip-path' || !root.classList.contains('on')) return;
+    root.classList.replace('on', 'ok');
+    text.textContent = 'Deleted';                       // run your action here
+    setTimeout(() => { root.classList.remove('ok'); text.textContent = 'Hold to delete'; }, 1800);
+  }, { signal });
+}
+</script>

@@ -1,0 +1,25 @@
+<!--
+title: Rolling label button
+group: Animated buttons
+motion: Stagger
+try: Hover
+about: Each letter rolls up and a copy rolls in behind it, one after the other.
+moves: Letters travel one line height
+timing: 350ms each, 18ms apart
+controls: size, color
+-->
+<style>
+/* @use btn */
+.mx-roll{background:var(--mx-color)}
+.mx-roll .w{display:inline-flex;overflow:hidden;line-height:1.4;height:1.4em}
+.mx-roll i{position:relative;font-style:normal;white-space:pre;transition:transform .35s var(--ease-standard) calc(var(--i)*18ms)}
+.mx-roll i::after{content:attr(data-c);position:absolute;left:0;top:100%}
+.mx-roll:hover i,.mx-roll:focus-visible i{transform:translateY(-100%)}
+</style>
+<button class="mx-btn mx-roll" aria-label="Open account"><span class="w" aria-hidden="true">Open account</span></button>
+<script>
+function textRoll(root) {
+  const word = root.querySelector('.w');
+  word.innerHTML = [...root.getAttribute('aria-label')].map((c, i) => `<i data-c="${c}" style="--i:${i}">${c}</i>`).join('');
+}
+</script>

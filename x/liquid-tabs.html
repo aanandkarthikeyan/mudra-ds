@@ -1,0 +1,42 @@
+<!--
+title: Liquid tab bar
+group: Moving navigation
+motion: Spring
+try: Tap the icons
+about: The bar bends to hold the active icon. The curve travels with it like a drop moving through water.
+moves: One curve in the bar outline, and the icon lifts into it
+timing: Spring, stiffness 190, damping 17
+controls: color
+auto: button:nth-of-type(3)
+frame: phone
+-->
+<style>
+.mx-tabs{--mx-color:var(--primary-default);position:relative;width:320px;max-width:100%;height:92px}
+.mx-tabs>svg{position:absolute;inset:auto 0 0;width:100%;height:66px;overflow:visible;color:var(--bg-surface);filter:drop-shadow(0 0 .8px rgb(100 116 139/.7)) drop-shadow(0 8px 14px rgb(2 6 23/.12))}
+.mx-tabs .dot{position:absolute;left:-24px;top:4px;width:48px;height:48px;border-radius:50%;background:var(--mx-color);box-shadow:0 8px 16px -6px var(--mx-color)}
+.mx-tabs button{position:absolute;bottom:0;width:20%;height:66px;border:0;background:none;color:var(--text-tertiary);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mx-tabs button svg{transition:translate .4s var(--ease-spring),color .25s}
+.mx-tabs button[aria-current=page]{color:#fff}
+.mx-tabs button[aria-current=page] svg{translate:0 -31px}
+.mx-tabs button:focus-visible{outline:2px solid var(--border-focus);outline-offset:-6px;border-radius:16px}
+</style>
+<nav class="mx-tabs" aria-label="Main"><svg aria-hidden="true"><path fill="currentColor"/></svg><span class="dot"></span><button style="left:0" aria-label="Home">{{Home01 24}}</button><button style="left:20%" aria-label="Search">{{Search01 24}}</button><button style="left:40%" aria-label="Pay">{{QrCodeScan 24}}</button><button style="left:60%" aria-label="Cards">{{CreditCard 24}}</button><button style="left:80%" aria-label="Profile">{{User 24}}</button></nav>
+<script>
+function liquidTabs(root, signal) {
+  const path = root.querySelector('path'), dot = root.querySelector('.dot'), tabs = [...root.querySelectorAll('button')];
+  const spot = i => root.clientWidth * (i * .2 + .1);
+  let on = 0;
+  const go = spring({ x: spot(0) }, ({ x }) => {
+    const w = root.clientWidth, a = 44, d = 34, r = 22;
+    const l = Math.max(r, x - a), z = Math.min(w - r, x + a);
+    path.setAttribute('d', `M0 ${r}Q0 0 ${Math.min(r, l)} 0H${l}C${x - 26} 0 ${x - 30} ${d} ${x} ${d}S${x + 26} 0 ${z} 0H${Math.max(w - r, z)}Q${w} 0 ${w} ${r}V44Q${w} 66 ${w - r} 66H${r}Q0 66 0 44Z`);
+    dot.style.transform = `translateX(${x}px)`;
+  }, { stiffness: 190, damping: 17, signal });
+  const pick = (i, jump) => { on = i; go({ x: spot(i) }, jump); tabs.forEach((t, n) => n === i ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')); };
+  tabs.forEach((t, i) => t.addEventListener('click', () => pick(i), { signal }));
+  const ro = new ResizeObserver(() => go({ x: spot(on) }, true));
+  ro.observe(root);
+  signal.addEventListener('abort', () => ro.disconnect());
+  pick(0, true);
+}
+</script>

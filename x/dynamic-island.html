@@ -1,0 +1,43 @@
+<!--
+title: Status island
+group: Moving navigation
+motion: Morph
+try: Tap it to see the next state
+about: One dark pill at the top of the screen changes shape for whatever is happening: a call, a timer, a payment.
+moves: Width, height and radius together, with content swapping inside
+timing: Spring, stiffness 210, damping 20
+auto: button
+frame: phone
+-->
+<style>
+.mx-island{display:flex;justify-content:center;width:320px;max-width:100%;height:110px;font:500 14px/1.35 var(--font-body)}
+.mx-island button{position:relative;padding:0;border:0;background:#05070c;color:#fff;cursor:pointer;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.14),0 12px 30px -12px rgb(2 6 23/.6);text-align:left}
+.mx-island button:focus-visible{outline:3px solid var(--border-focus);outline-offset:3px}
+.mx-island .v{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 14px;opacity:0;filter:blur(6px);scale:.9;transition:opacity .2s,filter .3s,scale .3s}
+.mx-island .v.on{opacity:1;filter:none;scale:1;transition-delay:.1s}
+.mx-island .v>span:not(.ic){flex:1;min-width:0}
+.mx-island small{display:block;color:#94a3b8;font-size:12px}
+.mx-island .ic{flex:none;display:grid;place-items:center;width:var(--s,24px);height:var(--s,24px);border-radius:50%;background:var(--c,transparent)}
+.mx-island .eq{display:flex;gap:3px;align-items:center;height:18px}
+.mx-island .eq i{width:3px;height:100%;border-radius:9px;background:#34d399;animation:mx-eq .9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.27s)}
+@keyframes mx-eq{from{scale:1 .25}}
+</style>
+<div class="mx-island"><button aria-label="Status, tap for the next one"><span class="v on" data-size="126,36" style="justify-content:space-between"><span class="ic" style="flex:none">{{Clock01 18}}</span><b style="font-variant-numeric:tabular-nums">4:32</b></span><span class="v" data-size="208,44"><span class="ic" style="color:#34d399">{{MusicNote01 20}}</span><span>Night drive</span><span class="eq" style="flex:none"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></span><span class="v" data-size="310,84"><span class="ic" style="--s:48px;--c:#1d4ed8">{{User 24}}</span><span><small>Incoming call</small><b>Meera Iyer</b></span><span class="ic" style="--s:40px;--c:#dc2626">{{CallEnd01 20 f}}</span><span class="ic" style="--s:40px;--c:#16a34a">{{Call 20 f}}</span></span><span class="v" data-size="286,64"><span class="ic" style="--s:38px;--c:#16a34a">{{Tick02 22}}</span><span><b>₹2,500 paid</b><small>Metro card top-up</small></span></span></button></div>
+<script>
+function dynamicIsland(root, signal) {
+  const pill = root.firstElementChild, views = [...pill.children];
+  let on = 0;
+  const go = spring({ w: 126, h: 36 }, p => {
+    pill.style.width = p.w + 'px'; pill.style.height = p.h + 'px';
+    pill.style.borderRadius = Math.min(p.h / 2, 30) + 'px';
+  }, { stiffness: 210, damping: 20, signal });
+  const show = (i, jump) => {
+    on = i;
+    views.forEach((v, n) => v.classList.toggle('on', n === i));
+    const [w, h] = views[i].dataset.size.split(',').map(Number);
+    go({ w, h }, jump);
+  };
+  show(0, true);
+  pill.addEventListener('click', () => show((on + 1) % views.length), { signal });
+}
+</script>

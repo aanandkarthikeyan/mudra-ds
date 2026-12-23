@@ -1,0 +1,19 @@
+<!--
+title: Aurora
+group: Backgrounds
+motion: Loop
+try: Watch it drift
+about: Slow curtains of light behind a headline. Pure CSS, so it costs almost nothing.
+moves: Two gradient layers slide across each other
+timing: 24s a cycle
+controls: range --lap Seconds 6 40 2 24
+bg: 1
+auto: -
+-->
+<style>
+.mx-aurora{--lap:24;position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:300px;overflow:hidden;background:#04101c;color:#fff;isolation:isolate}
+.mx-aurora::before{content:"";position:absolute;inset:-40% -10%;z-index:-1;background:repeating-linear-gradient(100deg,#04101c 0 7%,transparent 10% 12%,#04101c 16%),repeating-linear-gradient(100deg,#2563eb 8%,#22d3ee 16%,#34d399 24%,#0ea5e9 32%,#1d4ed8 40%);background-size:300%,200%;filter:blur(26px) saturate(1.3);opacity:.75;animation:mx-drift calc(var(--lap)*1s) linear infinite;-webkit-mask:radial-gradient(70% 60% at 60% 20%,#000,transparent);mask:radial-gradient(70% 60% at 60% 30%,#000,transparent)}
+.mx-aurora h3{margin:0;padding:0 20px;font:400 34px/1.2 var(--font-heading);text-align:center;text-wrap:balance}
+@keyframes mx-drift{from{background-position:50% 50%,50% 50%}to{background-position:350% 50%,250% 50%}}
+</style>
+<section class="mx-aurora"><h3>Good evening, Asha</h3></section>

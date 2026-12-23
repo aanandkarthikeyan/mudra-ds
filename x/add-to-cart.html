@@ -1,0 +1,41 @@
+<!--
+title: Add to cart button
+group: Animated buttons
+motion: Story
+try: Click
+about: The item drops into the cart, the cart drives off, and the button tells you it worked.
+moves: Label out, cart in, box drops, cart leaves, tick arrives
+timing: 1.9s in five beats
+controls: size, color
+auto: .mx-cart
+-->
+<style>
+/* @use btn */
+.mx-cart{overflow:hidden;min-width:calc(var(--fs)*11)}
+.mx-cart>*{position:absolute;inset:0;margin:auto;display:flex;align-items:center;justify-content:center;gap:8px}
+.mx-cart .cart,.mx-cart .box,.mx-cart .ok{opacity:0;width:fit-content;height:fit-content}
+.mx-cart .box{width:9px;height:9px;border-radius:2px;background:#fde68a;translate:2px -5px}
+</style>
+<button class="mx-btn mx-cart"><span class="say">Add to cart</span><span class="cart" aria-hidden="true">{{ShoppingCart01 22}}</span><i class="box" aria-hidden="true"></i><span class="ok" role="status">{{Tick02 20}}Added</span></button>
+<script>
+function addToCart(root, signal) {
+  const [say, cart, box, ok] = root.children;
+  let busy = false;
+  root.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    move(say, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-24px)', opacity: 0 }], { duration: 220 });
+    await move(cart, [{ transform: 'translateX(-110px)', opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 420 }).finished;
+    await move(box, [{ transform: 'translateY(-26px)', opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.5,0,1,.6)' }).finished;
+    move(cart, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(3px)', opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 180 });
+    await new Promise(r => setTimeout(r, 200));
+    move(box, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(130px)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.5,0,1,.6)' });
+    await move(cart, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(130px)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.5,0,1,.6)' }).finished;
+    await move(ok, [{ transform: 'translateY(20px)', opacity: 0 }, { transform: 'none', opacity: 1 }]).finished;
+    await new Promise(r => setTimeout(r, 1300));
+    move(ok, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+    move(say, [{ transform: 'translateY(20px)', opacity: 0 }, { transform: 'none', opacity: 1 }]);
+    busy = false;
+  }, { signal });
+}
+</script>

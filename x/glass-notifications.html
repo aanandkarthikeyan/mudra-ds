@@ -1,0 +1,72 @@
+<!--
+title: Glass notification stack
+group: Liquid Glass
+motion: Spring
+try: Tap the stack, then swipe one away
+about: Alerts rest in a pile on the lock screen. Tap to fan them out, swipe to clear.
+moves: Cards spread from the pile. A swiped card follows your finger and leaves.
+timing: 500ms spring, 40ms apart
+auto: article
+frame: phone
+-->
+<style>
+.mx-gnote{position:relative;width:320px;max-width:100%;height:412px;border-radius:36px;overflow:hidden;color:#fff;font:500 13px/1.35 var(--font-body);touch-action:pan-y}
+.mx-gnote>.mx-scene{position:absolute;inset:0;width:100%;height:100%}
+.mx-gnote time{position:absolute;inset:26px 0 auto;text-align:center;font:500 62px/1 var(--font-body);letter-spacing:-.04em;text-shadow:0 2px 14px rgb(2 6 23/.35)}
+.mx-gnote article{position:absolute;left:14px;right:14px;top:108px;display:flex;align-items:center;gap:12px;height:68px;padding:0 14px;border-radius:24px;background:rgb(15 23 42/.42);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2),inset 0 1.5px 2px rgb(255 255 255/.45),0 10px 22px -12px rgb(2 6 23/.7);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);transform:translateY(calc(min(var(--i),2)*11px)) scale(calc(1 - min(var(--i),2)*.06));opacity:calc(3 - var(--i));z-index:calc(9 - var(--i));transition:transform .5s var(--ease-spring) calc(var(--i)*40ms),opacity .3s;cursor:pointer;user-select:none}
+.mx-gnote.open article{transform:translateY(calc(var(--i)*73px));opacity:1}
+.mx-gnote:not(.open) article:not([style*="--i: 0"]):not([style*="--i:0"]) *{opacity:0}
+.mx-gnote .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--c)}
+.mx-gnote b{display:block;font-weight:600;font-size:14px}
+.mx-gnote .none{position:absolute;inset:150px 0 auto;margin:0;text-align:center;opacity:0;transition:opacity .4s}
+.mx-gnote .none button{border:0;border-radius:99px;height:44px;padding:0 18px;background:rgb(15 23 42/.5);color:#fff;font:600 14px/1 var(--font-body);cursor:pointer}
+.mx-gnote.mx-empty .none{opacity:1}
+.mx-gnote:not(.mx-empty) .none{visibility:hidden}
+</style>
+<div class="mx-gnote">{{scene}}<time>9:41</time><p class="none"><button>Bring them back</button></p></div>
+<script>
+function glassNotifications(root, signal) {
+  const news = [['#16a34a', '{{MoneyReceive01 22}}', 'Meera paid you ₹1,200', 'Dinner on Friday'], ['#2563eb', '{{Calendar03 22}}', 'Design review at 11:00', 'Room Kaveri, 30 minutes'], ['#ea580c', '{{PackageDelivered 22}}', 'Your parcel is close', 'Arriving in ten minutes'], ['#db2777', '{{Favourite 22 f}}', 'Asha liked your photo', 'Hampi at dusk']];
+  const cards = () => [...root.querySelectorAll('article')];
+  const order = () => { cards().forEach((c, i) => c.style.setProperty('--i', i)); root.classList.toggle('mx-empty', !cards().length); };
+  const fill = () => {
+    root.classList.remove('open');
+    news.forEach(([c, icon, a, b], i) => {
+      const el = document.createElement('article');
+      el.tabIndex = 0;
+      el.style.cssText = `--i:${i}`;
+      el.innerHTML = `<span class="ic" style="--c:${c}">${icon}</span><span><b>${a}</b>${b}</span>`;
+      root.append(el);
+    });
+    order();
+  };
+  let drag = null;
+  root.addEventListener('pointerdown', e => { const el = e.target.closest('article'); if (el) drag = { el, x: e.clientX, d: 0 }; }, { signal });
+  addEventListener('pointermove', e => {
+    if (!drag || !root.classList.contains('open')) return;
+    drag.d = e.clientX - drag.x;
+    if (Math.abs(drag.d) > 4) { drag.el.style.transition = 'none'; drag.el.style.translate = drag.d + 'px 0'; drag.el.style.opacity = 1 - Math.abs(drag.d) / 320; }
+  }, { signal });
+  const drop = () => {
+    if (!drag) return;
+    const { el, d } = drag;
+    el.style.transition = el.style.opacity = '';
+    if (Math.abs(d) > 90) move(el, [{ translate: d + 'px 0', opacity: .7 }, { translate: Math.sign(d) * 360 + 'px 0', opacity: 0 }], { duration: 220 }).finished.then(() => { el.remove(); order(); }, () => { });
+    else if (d) { move(el, [{ translate: d + 'px 0' }, { translate: '0 0' }], { duration: 300, fill: 'none' }); el.style.translate = ''; }
+    setTimeout(() => { drag = null; });
+  };
+  addEventListener('pointerup', drop, { signal });
+  addEventListener('pointercancel', drop, { signal });
+  root.addEventListener('click', e => {
+    if (e.target.closest('.none')) return fill();
+    if (e.target.closest('article') && Math.abs(drag?.d || 0) < 5) root.classList.toggle('open');
+  }, { signal });
+  root.addEventListener('keydown', e => {
+    const el = e.target.closest('article');
+    if (!el) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); root.classList.toggle('open'); }
+    if (e.key === 'Delete' || e.key === 'Backspace') { el.remove(); order(); cards()[0]?.focus(); }
+  }, { signal });
+  fill();
+}
+</script>

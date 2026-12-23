@@ -1,0 +1,35 @@
+<!--
+title: Parallax tilt card
+group: Moving cards
+motion: Follow
+try: Move over the card
+about: The card leans and its layers separate, so a flat picture gets real depth.
+moves: Card rotates up to 12 degrees. Layers shift by their own depth.
+timing: Spring, stiffness 140, damping 15
+controls: range --tilt Degrees 4 24 1 12
+-->
+<style>
+.mx-tilt{--tilt:12;position:relative;display:block;width:260px;max-width:100%;height:320px;border-radius:24px;overflow:hidden;transform-style:preserve-3d;background:#0c4a6e;color:#fff;font:500 14px/1.4 var(--font-body);box-shadow:0 24px 48px -24px rgb(2 6 23/.6);will-change:transform}
+.mx-tilt .l{position:absolute;inset:-24px;transform:translate(calc(var(--mx,0)*var(--d)*1px),calc(var(--my,0)*var(--d)*1px))}
+.mx-tilt svg{width:100%;height:100%;display:block}
+.mx-tilt .t{inset:auto 20px 18px;text-shadow:0 1px 8px rgb(0 0 0/.35)}
+.mx-tilt .t b{display:block;font:400 26px/1.2 var(--font-heading)}
+</style>
+<div class="mx-tilt"><div class="l" style="--d:-8"><svg viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="360" fill="#f97316"/><rect width="300" height="150" fill="#0e7490" opacity=".75"/><circle cx="196" cy="150" r="44" fill="#fff7ed"/></svg></div><div class="l" style="--d:6"><svg viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 240L70 130l60 70 56-54 70 66 70-30v220H-20z" fill="#9a3412"/></svg></div><div class="l" style="--d:16"><svg viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true"><path d="M-30 290c60-60 120-10 170-36s100-30 190 20v120H-30z" fill="#431407"/><path d="M60 268v-34M52 250l8-20 8 20zM226 262v-40M216 244l10-26 10 26z" stroke="#1c0a03" stroke-width="4" fill="#1c0a03"/></svg></div><div class="l t" style="--d:26"><b>Hampi at dusk</b>3 days · from ₹8,400</div></div>
+<script>
+function tiltCard(root, signal) {
+  const go = spring({ x: 0, y: 0 }, p => {
+    const tilt = parseFloat(getComputedStyle(root).getPropertyValue('--tilt'));
+    root.style.transform = `perspective(900px) rotateX(${-p.y * tilt}deg) rotateY(${p.x * tilt}deg)`;
+    root.style.setProperty('--mx', p.x);
+    root.style.setProperty('--my', p.y);
+  }, { stiffness: 140, damping: 15, signal });
+  const box = root.parentElement;
+  box.addEventListener('pointermove', e => {
+    const r = root.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+    go(Math.abs(x) < 1.1 && Math.abs(y) < 1.1 ? { x, y } : { x: 0, y: 0 });
+  }, { signal });
+  box.addEventListener('pointerleave', () => go({ x: 0, y: 0 }), { signal });
+}
+</script>

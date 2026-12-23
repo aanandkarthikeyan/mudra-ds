@@ -1,0 +1,46 @@
+<!--
+title: Stretchy segmented control
+group: Micro-interactions
+motion: Spring
+try: Switch between options
+about: The pill stretches towards the option you picked, then its tail catches up.
+moves: Two springs, one for each edge. The front edge is faster.
+timing: Front edge 420 / 32, back edge 180 / 24
+controls: color
+auto: button:nth-of-type(3)
+-->
+<style>
+.mx-stretch{--mx-color:var(--primary-default);position:relative;display:inline-flex;padding:4px;border-radius:999px;background:var(--bg-hover);font:600 14px/1 var(--font-body)}
+.mx-stretch .pill{position:absolute;left:0;top:4px;bottom:4px;border-radius:999px;background:var(--mx-color)}
+.mx-stretch button{position:relative;height:36px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--text-secondary);cursor:pointer;transition:color .25s}
+.mx-stretch button[aria-checked=true]{color:#fff}
+.mx-stretch button:focus-visible{outline:2px solid var(--border-focus);outline-offset:1px}
+</style>
+<div class="mx-stretch" role="radiogroup" aria-label="Period"><span class="pill"></span><button role="radio" aria-checked="true">1M</button><button role="radio" aria-checked="false">6M</button><button role="radio" aria-checked="false">1Y</button><button role="radio" aria-checked="false">5Y</button></div>
+<script>
+function jellyTabs(root, signal) {
+  const pill = root.firstElementChild, tabs = [...root.querySelectorAll('button')], edge = { a: 0, b: 0 };
+  const draw = () => { pill.style.left = Math.min(edge.a, edge.b) + 'px'; pill.style.width = Math.abs(edge.b - edge.a) + 'px'; };
+  const box = t => ({ a: t.offsetLeft, b: t.offsetLeft + t.offsetWidth });
+  const fast = { stiffness: 420, damping: 32, signal }, slow = { stiffness: 180, damping: 24, signal };
+  const a = [fast, slow].map(o => spring({ v: 0 }, p => { edge.a = p.v; draw(); }, o));
+  const b = [fast, slow].map(o => spring({ v: 0 }, p => { edge.b = p.v; draw(); }, o));
+  let on = 0;
+  const pick = (i, jump) => {
+    const to = box(tabs[i]), right = i >= on;
+    // one spring owns each edge at a time, so hand the current position over first
+    a.forEach((s, n) => n === +right || s({ v: edge.a }, true));
+    b.forEach((s, n) => n === +!right || s({ v: edge.b }, true));
+    a[+right]({ v: edge.a }, true); b[+!right]({ v: edge.b }, true);
+    a[+right]({ v: to.a }, jump); b[+!right]({ v: to.b }, jump);
+    tabs.forEach((t, n) => { t.setAttribute('aria-checked', n === i); t.tabIndex = n === i ? 0 : -1; });
+    on = i;
+  };
+  pick(0, true);
+  root.addEventListener('click', e => { const i = tabs.indexOf(e.target.closest('button')); if (i >= 0) pick(i); }, { signal });
+  root.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); pick((on + step + tabs.length) % tabs.length); tabs[on].focus(); }
+  }, { signal });
+}
+</script>

@@ -1,0 +1,32 @@
+<!--
+title: Stacking cards on scroll
+group: Pointer and scroll
+motion: Scroll
+try: Scroll inside the frame
+about: Each card sticks and the next slides over it, while the one below steps back.
+moves: Scale and brightness of the covered card, tied to scroll
+timing: Follows the scroll, no fixed time
+frame: phone
+-->
+<style>
+.mx-pile{width:320px;max-width:100%;height:400px;overflow:auto;overscroll-behavior:contain;padding:16px;border-radius:26px;background:var(--bg-surface-sunken);box-shadow:inset 0 0 0 1px var(--border-default);font:500 15px/1.45 var(--font-body);color:#fff;scrollbar-width:none}
+.mx-pile article{position:sticky;top:calc(var(--i)*12px);height:250px;margin-bottom:90px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;border-radius:22px;background:linear-gradient(150deg,var(--a),var(--b));transform-origin:50% 0}
+.mx-pile article:last-child{margin-bottom:60px}
+.mx-pile b{display:block;margin-bottom:4px;font:400 26px/1.2 var(--font-heading)}
+.mx-pile:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+</style>
+<div class="mx-pile" tabindex="0" role="region" aria-label="How it works"><article style="--i:0;--a:#3b82f6;--b:#1e3a8a">{{UserAdd01 32}}<div><b>Sign up</b>Two minutes with your PAN and a selfie.</div></article><article style="--i:1;--a:#14b8a6;--b:#134e4a">{{Target02 32}}<div><b>Pick a goal</b>A trip, a home, or just a safety net.</div></article><article style="--i:2;--a:#f59e0b;--b:#78350f">{{Repeat 32}}<div><b>Automate it</b>We move the money on the day you choose.</div></article><article style="--i:3;--a:#ec4899;--b:#831843">{{ChartIncrease 32}}<div><b>Watch it grow</b>One calm update a week. No noise.</div></article></div>
+<script>
+function scrollStack(root, signal) {
+  const cards = [...root.children];
+  const draw = () => cards.forEach((c, i) => {
+    const next = cards[i + 1];
+    if (!next) return;
+    const p = Math.max(0, Math.min(1, 1 - (next.offsetTop - c.offsetTop - 12) / 250));
+    c.style.transform = `scale(${1 - p * .07})`;
+    c.style.filter = `brightness(${1 - p * .28})`;
+  });
+  root.addEventListener('scroll', draw, { signal, passive: true });
+  draw();
+}
+</script>

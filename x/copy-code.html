@@ -1,0 +1,36 @@
+<!--
+title: Copy button
+group: Animated buttons
+motion: Morph
+try: Click
+about: The icon turns into a tick and the word changes, so people know it is on their clipboard.
+moves: Two icons swap with scale and blur. The label slides one line.
+timing: 250ms, resets after 1.6s
+controls: size
+auto: .mx-copy
+-->
+<style>
+/* @use btn */
+.mx-copy{background:var(--bg-surface);color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--border-default);transition:background .2s,scale .2s}
+.mx-copy:hover{background:var(--bg-hover)}
+.mx-copy:active{scale:.97}
+.mx-copy .ic{display:grid}
+.mx-copy .ic svg{grid-area:1/1;transition:scale .25s var(--ease-spring),opacity .2s,filter .2s}
+.mx-copy .ic svg:last-child,.mx-copy.ok .ic svg:first-child{scale:.4;opacity:0;filter:blur(3px)}
+.mx-copy.ok .ic svg:last-child{scale:1;opacity:1;filter:none;color:#16a34a}
+.mx-copy .tx{display:grid;height:1.4em;line-height:1.4;overflow:hidden;text-align:left}
+.mx-copy .tx span{transition:translate .3s var(--ease-standard)}
+.mx-copy.ok .tx span{translate:0 -100%}
+</style>
+<button class="mx-btn mx-copy" data-copy-text="npm install mudra-ui"><span class="ic" aria-hidden="true">{{Copy01 18}}{{Tick02 18}}</span><span class="tx"><span>Copy link</span><span aria-hidden="true">Copied</span></span></button>
+<script>
+function copyCode(root, signal) {
+  let id;
+  root.addEventListener('click', () => {
+    navigator.clipboard?.writeText(root.dataset.copyText).catch(() => { });
+    root.classList.add('ok');
+    clearTimeout(id);
+    id = setTimeout(() => root.classList.remove('ok'), 1600);
+  }, { signal });
+}
+</script>

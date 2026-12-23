@@ -1,0 +1,36 @@
+<!--
+title: Glass buttons
+group: Liquid Glass
+motion: Feedback
+try: Press them, and move your pointer
+about: Clear, tinted and round. Light on the rim follows your pointer and the glass swells a little when pressed.
+moves: Rim light angle and scale
+timing: 300ms spring
+controls: color
+auto: -
+-->
+<style>
+.mx-gbtn{--mx-color:#2563eb;--a:220deg;position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;width:440px;max-width:100%;height:260px;padding:20px 0;border-radius:28px;overflow:hidden;isolation:isolate}
+.mx-gbtn .mx-scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.mx-gbtn button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:99px;background:rgb(15 23 42/.3);color:#fff;font:600 16px/1 var(--font-body);text-shadow:0 1px 3px rgb(2 6 23/.45);box-shadow:0 12px 24px -12px rgb(2 6 23/.7);-webkit-backdrop-filter:blur(6px) saturate(1.6);backdrop-filter:blur(6px) saturate(1.6);cursor:pointer;transition:scale .35s var(--ease-spring),background .2s}
+.mx-gbtn button::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),rgb(255 255 255/.95),rgb(255 255 255/.12) 22% 40%,rgb(255 255 255/.6) 52%,rgb(255 255 255/.12) 64% 82%,rgb(255 255 255/.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.mx-gbtn button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 6px 12px -6px rgb(255 255 255/.55),inset 0 -8px 14px -8px rgb(255 255 255/.3);pointer-events:none}
+.mx-gbtn .tint{background:color-mix(in srgb,var(--mx-color) 72%,transparent)}
+.mx-gbtn .round{width:52px;padding:0}
+.mx-gbtn button:hover{background:rgb(15 23 42/.2)}
+.mx-gbtn .tint:hover{background:color-mix(in srgb,var(--mx-color) 82%,transparent)}
+.mx-gbtn button:active{scale:1.07}
+.mx-gbtn button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<div class="mx-gbtn">{{scene}}<button>Not now</button><button class="tint">Book a stay</button><button class="round" aria-label="Save">{{Favourite 22}}</button><button class="round" aria-label="Share">{{Share08 22}}</button></div>
+<script>
+function glassButton(root, signal) {
+  root.querySelectorAll('button').forEach(b => glass(b, { rim: 16, bend: 34, blur: 3, signal }));
+  root.addEventListener('pointermove', e => {
+    root.querySelectorAll('button').forEach(b => {
+      const r = b.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
+      b.style.setProperty('--a', a * 180 / Math.PI + 90 + 'deg');
+    });
+  }, { signal });
+}
+</script>

@@ -1,0 +1,44 @@
+<!--
+title: Wave lines
+group: Backgrounds
+motion: Loop
+try: Move to bend the lines
+about: Thin lines breathe like the surface of water, and swell gently where your pointer is.
+moves: Each line is a sum of three sine waves
+timing: Endless, about 8s a swell
+controls: color
+bg: 1
+auto: -
+-->
+<style>
+.mx-waves{--mx-color:#2dd4bf;position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:300px;background:#062028;overflow:hidden}
+.mx-waves canvas{position:absolute;inset:0;width:100%;height:100%}
+.mx-waves h3{position:relative;margin:0;padding:0 20px;font:400 34px/1.2 var(--font-heading);color:#fff;text-align:center;pointer-events:none;text-shadow:0 0 24px #062028,0 0 12px #062028}
+</style>
+<section class="mx-waves"><canvas aria-hidden="true"></canvas><h3>Find your calm</h3></section>
+<script>
+function waveLines(root, signal) {
+  const box = fit(root.querySelector('canvas'), signal);
+  const go = spring({ x: 0, y: .5, k: 0 }, p => { at = p; }, { stiffness: 60, damping: 14, signal });
+  let at = { x: 0, y: .5, k: 0 };
+  root.addEventListener('pointermove', e => { const r = root.getBoundingClientRect(); go({ x: (e.clientX - r.left) / r.width * box.w, y: (e.clientY - r.top) / r.height, k: 1 }); }, { signal });
+  root.addEventListener('pointerleave', () => go({ k: 0 }), { signal });
+  loop(root, t => {
+    const { c, w, h } = box, s = t / 1000, lines = 26;
+    c.clearRect(0, 0, w, h);
+    c.strokeStyle = getComputedStyle(root).getPropertyValue('--mx-color');
+    c.lineWidth = 1.2;
+    for (let i = 0; i < lines; i++) {
+      const base = (i + .5) / lines, near = Math.max(0, 1 - Math.abs(base - at.y) * 3) * at.k;
+      c.globalAlpha = .16 + .6 * Math.sin(base * Math.PI) ** 2;
+      c.beginPath();
+      for (let x = -10; x <= w + 10; x += 10) {
+        const bump = Math.exp(-(((x - at.x) / 90) ** 2)) * near * (base < at.y ? -26 : 26);
+        const y = base * h + Math.sin(x * .008 + s * .7 + i * .24) * 13 + Math.sin(x * .015 - s * .45 + i * .4) * 7 + Math.sin(x * .003 + s * .3) * 12 + bump;
+        c.lineTo(x, y);
+      }
+      c.stroke();
+    }
+  }, signal);
+}
+</script>

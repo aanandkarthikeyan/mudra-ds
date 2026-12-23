@@ -1,0 +1,32 @@
+<!--
+title: Like with a burst
+group: Micro-interactions
+motion: Burst
+try: Tap the heart
+about: The heart dips, pops back with a spring, and throws out a ring of dots. The count rolls up.
+moves: Scale, a ring, eight dots and one digit
+timing: 600ms in total
+controls: color
+auto: .mx-like
+-->
+<style>
+.mx-like{--mx-color:#e11d48;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 14px;border:1px solid var(--border-default);border-radius:999px;background:var(--bg-surface);color:var(--text-secondary);font:600 15px/1.4 var(--font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mx-like:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px}
+.mx-like .h{position:relative;display:grid;place-items:center;width:24px;height:24px}
+.mx-like .h svg{grid-area:1/1;transition:color .2s}
+.mx-like .h svg:nth-child(2){color:var(--mx-color);scale:0}
+.mx-like[aria-pressed=true]{color:var(--text-primary)}
+.mx-like[aria-pressed=true] .h svg:nth-child(2){scale:1;transition:scale .5s var(--ease-spring) .08s}
+.mx-like .h::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;opacity:0;box-shadow:0 -20px 0 -1px var(--mx-color),14px -14px 0 -2px #f59e0b,20px 0 0 -1px var(--mx-color),14px 14px 0 -2px #f59e0b,0 20px 0 -1px var(--mx-color),-14px 14px 0 -2px #f59e0b,-20px 0 0 -1px var(--mx-color),-14px -14px 0 -2px #f59e0b}
+.mx-like[aria-pressed=true] .h::after{animation:mx-burst .6s var(--ease-enter)}
+.mx-like .n{display:grid;height:1.4em;overflow:hidden;font-variant-numeric:tabular-nums}
+.mx-like .n span{transition:translate .35s var(--ease-standard)}
+.mx-like[aria-pressed=true] .n span{translate:0 -100%}
+@keyframes mx-burst{0%{scale:.2;opacity:1}60%{opacity:1}to{scale:1.35;opacity:0}}
+</style>
+<button class="mx-like" aria-pressed="false" aria-label="Like"><span class="h" aria-hidden="true">{{Favourite 24}}{{Favourite 24 f}}</span><span class="n" aria-hidden="true"><span>128</span><span>129</span></span></button>
+<script>
+function likeHeart(root, signal) {
+  root.addEventListener('click', () => root.setAttribute('aria-pressed', root.getAttribute('aria-pressed') !== 'true'), { signal });
+}
+</script>

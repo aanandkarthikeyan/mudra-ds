@@ -102,6 +102,8 @@ function themeBlock(mode){
 }
 const FONTS = { heading: '"Literata", Georgia, "Times New Roman", serif', body: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif', mono: '"JetBrains Mono", ui-monospace, Menlo, monospace' };
 let css = ':root{';
+/* A gentle bounce, sampled from a real spring so plain CSS can use it */
+const SPRING = 'linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)';
 for (const k in FONTS) css += `--font-${k}:${FONTS[k]};`;
 TYPE.forEach(t => { const n = t[0].replace('/', '-'); css += `--type-${n}-size:${t[1]}px;--type-${n}-line:${t[2]}px;--type-${n}-weight:${t[3]};`; });
 for (const f in PRIM) for (const s in PRIM[f]) css += `--${f}-${s}:${PRIM[f][s]};`;
@@ -111,6 +113,7 @@ for (const k in BORDER) css += `--border-${k}:${BORDER[k]}px;`;
 for (const k in SHADOW) css += `--shadow-${k}:${SHADOW[k]};`;
 for (const k in MOTION.duration) css += `--duration-${k}:${MOTION.duration[k]};`;
 for (const k in MOTION.easing) css += `--ease-${k}:${MOTION.easing[k]};`;
+css += `--ease-spring:${SPRING};`;
 VIZ.seq.forEach((c,i)=>css+=`--viz-seq-${i+1}:${c};`);
 VIZ.div.forEach((c,i)=>css+=`--viz-div-${i+1}:${c};`);
 css += '}';

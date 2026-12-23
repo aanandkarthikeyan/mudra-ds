@@ -2,7 +2,7 @@
 
 # Mudra
 
-A design system built for people and for AI: 180 pages of foundations, components and patterns for web and mobile, with light and dark themes. Live docs: https://aanandkarthikeyan.github.io/mudra-ds/
+A design system built for people and for AI: 268 pages of foundations, components and patterns for web and mobile, with 79 animated components to copy, six style packs, and light and dark themes. Live docs: https://aanandkarthikeyan.github.io/mudra-ds/
 
 ## Use it
 
@@ -14,6 +14,18 @@ A design system built for people and for AI: 180 pages of foundations, component
 ```
 
 Set `data-mode="dark"` on `<html>` for the dark theme. Load Inter and Literata from Google Fonts.
+
+## Copy an animated component
+
+Each one works on its own. Open [the gallery](https://aanandkarthikeyan.github.io/mudra-ds/#interactive), press Copy and paste, or add the React version to a shadcn project:
+
+```bash
+npx shadcn@latest add https://aanandkarthikeyan.github.io/mudra-ds/r/fund-story.json
+```
+
+## Change the look
+
+Add `data-look="glass"` to `<html>` or to one section. The looks are `glass`, `spatial`, `soft`, `ink` and `bold`. Leave it out for the standard Mudra look.
 
 | File | What it holds |
 | --- | --- |
@@ -33,7 +45,8 @@ npm start       # http://localhost:8000
 
 - `tokens.js` is the single source of design tokens
 - `core.js` is the docs engine; `pages-*.js` register the pages
-- `styles.css`, `ai.css`, `more.css` and `plus.css` hold the styles
+- `styles.css`, `ai.css`, `more.css`, `plus.css`, `gap.css`, `looks.css` and `x.css` hold the styles
+- `x/*.html` holds one animated component per file; the build writes the React versions, `dist/x.js` and the `r/` registry from them
 - `src/mudra.js` is the library behaviour; `tools/icons.json` lists the icons by category
 - `index.html` loads `dist/site.css` and `dist/site.js`, so run the build before pushing
 

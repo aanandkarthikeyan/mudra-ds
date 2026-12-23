@@ -1,0 +1,481 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry.json",
+ "name": "mudra",
+ "homepage": "https://aanandkarthikeyan.github.io/mudra-ds/",
+ "items": [
+  {
+   "name": "add-to-cart",
+   "type": "registry:component",
+   "title": "Add to cart button",
+   "description": "The item drops into the cart, the cart drives off, and the button tells you it worked."
+  },
+  {
+   "name": "arrow-swap",
+   "type": "registry:component",
+   "title": "Arrow swap button",
+   "description": "The arrow leaves through one corner and a new one arrives from the other, so the button points where you are going."
+  },
+  {
+   "name": "confetti",
+   "type": "registry:component",
+   "title": "Confetti button",
+   "description": "A small party for a real win: a reward claimed, a goal reached, a first order."
+  },
+  {
+   "name": "copy-code",
+   "type": "registry:component",
+   "title": "Copy button",
+   "description": "The icon turns into a tick and the word changes, so people know it is on their clipboard."
+  },
+  {
+   "name": "download",
+   "type": "registry:component",
+   "title": "Download button",
+   "description": "The button becomes its own progress bar, counts up, and lands on Open."
+  },
+  {
+   "name": "hold-confirm",
+   "type": "registry:component",
+   "title": "Hold to confirm",
+   "description": "A safer button for actions you cannot undo. Let go early and it pours back out."
+  },
+  {
+   "name": "ink-fill",
+   "type": "registry:component",
+   "title": "Ink fill button",
+   "description": "Colour floods in from the exact point your pointer crossed the edge, and drains out where you leave."
+  },
+  {
+   "name": "key-press",
+   "type": "registry:component",
+   "title": "Key press button",
+   "description": "A button with real depth. It travels down under your finger and pops back up."
+  },
+  {
+   "name": "light-border",
+   "type": "registry:component",
+   "title": "Travelling light button",
+   "description": "A small light runs around the border. Keep it for the one action that matters most on the page."
+  },
+  {
+   "name": "magnetic",
+   "type": "registry:component",
+   "title": "Magnetic button",
+   "description": "The button leans towards the pointer before you reach it, then springs back when you leave."
+  },
+  {
+   "name": "ripple",
+   "type": "registry:component",
+   "title": "Ripple button",
+   "description": "A wave starts under your finger, so the press feels like it landed. Ripples can overlap."
+  },
+  {
+   "name": "share-split",
+   "type": "registry:component",
+   "title": "Share button that opens",
+   "description": "One button splits into the choices it was hiding. No menu, no jump to another place."
+  },
+  {
+   "name": "slide-to-pay",
+   "type": "registry:component",
+   "title": "Slide to pay",
+   "description": "Nobody pays by accident. The handle follows your thumb, springs back if you stop early, and locks when it lands."
+  },
+  {
+   "name": "submit-morph",
+   "type": "registry:component",
+   "title": "Submit, loading, done",
+   "description": "One button tells the whole story. It shrinks to a spinner while it works, then opens again with a tick."
+  },
+  {
+   "name": "text-roll",
+   "type": "registry:component",
+   "title": "Rolling label button",
+   "description": "Each letter rolls up and a copy rolls in behind it, one after the other."
+  },
+  {
+   "name": "bubble-slider",
+   "type": "registry:component",
+   "title": "Balloon slider",
+   "description": "The value floats in a balloon that leans back as you drag and swings upright when you stop."
+  },
+  {
+   "name": "float-field",
+   "type": "registry:component",
+   "title": "Field that checks itself",
+   "description": "The label steps aside as you type, and a tick draws itself the moment the answer is valid."
+  },
+  {
+   "name": "jelly-tabs",
+   "type": "registry:component",
+   "title": "Stretchy segmented control",
+   "description": "The pill stretches towards the option you picked, then its tail catches up."
+  },
+  {
+   "name": "jelly-toggle",
+   "type": "registry:component",
+   "title": "Jelly toggle",
+   "description": "The knob stretches as it moves and settles like jelly. You can catch it halfway."
+  },
+  {
+   "name": "like-heart",
+   "type": "registry:component",
+   "title": "Like with a burst",
+   "description": "The heart dips, pops back with a spring, and throws out a ring of dots. The count rolls up."
+  },
+  {
+   "name": "menu-cross",
+   "type": "registry:component",
+   "title": "Menu to close",
+   "description": "Three icon pairs that turn into each other: menu and close, play and pause, plus and minus."
+  },
+  {
+   "name": "quantity-roll",
+   "type": "registry:component",
+   "title": "Quantity stepper",
+   "description": "Numbers roll up when you add and down when you remove, so the direction says what happened."
+  },
+  {
+   "name": "reaction-bar",
+   "type": "registry:component",
+   "title": "Reaction picker",
+   "description": "Reactions rise one by one and swell under your finger. Your pick flies back into the button."
+  },
+  {
+   "name": "search-expand",
+   "type": "registry:component",
+   "title": "Search that opens",
+   "description": "An icon opens into a full field, and the glass handle turns into a close button."
+  },
+  {
+   "name": "star-rating",
+   "type": "registry:component",
+   "title": "Star rating",
+   "description": "Stars fill one after another up to your pick, each with a small spin, and the word under them changes."
+  },
+  {
+   "name": "theme-switch",
+   "type": "registry:component",
+   "title": "Sun and moon switch",
+   "description": "Day turns into night inside the switch. The sun slides, a shadow bites into it to make the moon, and stars come out."
+  },
+  {
+   "name": "todo-strike",
+   "type": "registry:component",
+   "title": "Checklist with a strike",
+   "description": "The box fills, the tick draws, and a line crosses the text from left to right. When all are done, the bar celebrates."
+  },
+  {
+   "name": "balance-reveal",
+   "type": "registry:component",
+   "title": "Hidden balance",
+   "description": "For checking money in public. Digits scramble into place when shown, and blur into dots when hidden."
+  },
+  {
+   "name": "bank-card",
+   "type": "registry:component",
+   "title": "Tilting bank card",
+   "description": "The card tilts under your pointer with light sliding across the foil. Click and it turns over to show the CVV."
+  },
+  {
+   "name": "bell-notify",
+   "type": "registry:component",
+   "title": "Notification bell",
+   "description": "A new alert swings the bell, pops a badge and slides a preview out. Open the bell and the alerts drop in, newest first."
+  },
+  {
+   "name": "fund-info",
+   "type": "registry:component",
+   "title": "Fund card that opens",
+   "description": "A small card grows into the full story: chart, facts and an invest button. The name and value never leave the screen."
+  },
+  {
+   "name": "fund-loading",
+   "type": "registry:component",
+   "title": "Skeleton to fund card",
+   "description": "The skeleton has the exact shape of the card, so nothing jumps. Each part then resolves in reading order: name, value, chart."
+  },
+  {
+   "name": "fund-stack",
+   "type": "registry:component",
+   "title": "Stacked fund cards",
+   "description": "Your funds sit in a neat pile. Tap once and they spread into a list with their returns, tap again and they stack back up."
+  },
+  {
+   "name": "fund-story",
+   "type": "registry:component",
+   "title": "Mutual fund story",
+   "description": "The whole journey in one screen: skeletons load, funds arrive, they stack, one opens into an info card, and the bell brings news."
+  },
+  {
+   "name": "goal-ring",
+   "type": "registry:component",
+   "title": "Savings goal",
+   "description": "Each top-up flies into the ring, which fills with a wave. At 100% it turns green and celebrates."
+  },
+  {
+   "name": "live-prices",
+   "type": "registry:component",
+   "title": "Live prices",
+   "description": "Only what changed moves. The digit rolls in the direction of the price and the row flashes once."
+  },
+  {
+   "name": "pay-success",
+   "type": "registry:component",
+   "title": "Payment sent",
+   "description": "The moment people wait for. A ring closes, the tick lands, and the receipt prints itself line by line."
+  },
+  {
+   "name": "sip-growth",
+   "type": "registry:component",
+   "title": "SIP growth slider",
+   "description": "Drag your monthly amount and watch ten years of growth reshape under your finger. The number and the chart move as one."
+  },
+  {
+   "name": "accordion-gallery",
+   "type": "registry:component",
+   "title": "Accordion gallery",
+   "description": "Four strips share one row. The one you point at opens and the rest politely make room."
+  },
+  {
+   "name": "card-to-list",
+   "type": "registry:component",
+   "title": "Grid to list",
+   "description": "Tiles travel to their new places instead of blinking there, so people can follow each one."
+  },
+  {
+   "name": "cover-flow",
+   "type": "registry:component",
+   "title": "Cover flow",
+   "description": "A carousel with depth. Cards turn to face you as they reach the centre, and a throw carries on."
+  },
+  {
+   "name": "folder-open",
+   "type": "registry:component",
+   "title": "Folder that opens",
+   "description": "The flap tips forward and three papers peek out. A friendly way to show documents or statements."
+  },
+  {
+   "name": "shared-expand",
+   "type": "registry:component",
+   "title": "Tile that becomes the page",
+   "description": "The picture you tapped grows into the detail view and shrinks home when you close it, so nobody loses their place."
+  },
+  {
+   "name": "spotlight-cards",
+   "type": "registry:component",
+   "title": "Spotlight cards",
+   "description": "One light travels under the whole group. It warms the surface and lights only the borders near your pointer."
+  },
+  {
+   "name": "swipe-deck",
+   "type": "registry:component",
+   "title": "Swipe deck",
+   "description": "Decide by feel. The card turns as you drag, a stamp fades in, and the next one steps up."
+  },
+  {
+   "name": "tilt-card",
+   "type": "registry:component",
+   "title": "Parallax tilt card",
+   "description": "The card leans and its layers separate, so a flat picture gets real depth."
+  },
+  {
+   "name": "blur-in",
+   "type": "registry:component",
+   "title": "Blur into focus",
+   "description": "Letters sharpen from a soft blur, like a lens finding focus. Calm enough for a sentence."
+  },
+  {
+   "name": "decode-text",
+   "type": "registry:component",
+   "title": "Decoding text",
+   "description": "Letters shuffle through symbols and lock into place. Good for security, codes and launches."
+  },
+  {
+   "name": "logo-marquee",
+   "type": "registry:component",
+   "title": "Endless ticker",
+   "description": "A band that never ends and never shows a seam. It eases to a crawl when someone tries to read it."
+  },
+  {
+   "name": "marker-text",
+   "type": "registry:component",
+   "title": "Marker highlight",
+   "description": "A marker stroke sweeps behind the words that matter, with a slightly rough edge so it feels drawn by hand."
+  },
+  {
+   "name": "number-roll",
+   "type": "registry:component",
+   "title": "Rolling number",
+   "description": "Every digit is a wheel. When the number changes, only the wheels that need to turn do."
+  },
+  {
+   "name": "ring-text",
+   "type": "registry:component",
+   "title": "Text on a ring",
+   "description": "A round badge that keeps turning. Put a play button or an arrow in the middle."
+  },
+  {
+   "name": "rise-text",
+   "type": "registry:component",
+   "title": "Headline that rises",
+   "description": "Words climb out from behind a hidden edge, one after another. Made for the first line on a page."
+  },
+  {
+   "name": "weight-wave",
+   "type": "registry:component",
+   "title": "Weight wave",
+   "description": "Letters grow bolder near your pointer and thin out behind it. It uses one variable font, so nothing extra loads."
+  },
+  {
+   "name": "word-rotate",
+   "type": "registry:component",
+   "title": "Rotating word",
+   "description": "One slot, many promises. The highlight stretches to fit each new word so the sentence never jumps."
+  },
+  {
+   "name": "dock",
+   "type": "registry:component",
+   "title": "Magnifying dock",
+   "description": "Icons swell under your pointer and their neighbours follow in a smooth curve, like a wave under a sheet."
+  },
+  {
+   "name": "dynamic-island",
+   "type": "registry:component",
+   "title": "Status island",
+   "description": "One dark pill at the top of the screen changes shape for whatever is happening: a call, a timer, a payment."
+  },
+  {
+   "name": "liquid-tabs",
+   "type": "registry:component",
+   "title": "Liquid tab bar",
+   "description": "The bar bends to hold the active icon. The curve travels with it like a drop moving through water."
+  },
+  {
+   "name": "mega-menu",
+   "type": "registry:component",
+   "title": "Navigation menu",
+   "description": "One panel serves the whole menu. It glides and resizes from link to link instead of closing and opening again."
+  },
+  {
+   "name": "radial-menu",
+   "type": "registry:component",
+   "title": "Radial menu",
+   "description": "Actions fan out in an arc within thumb reach and fold back into the button that made them."
+  },
+  {
+   "name": "aurora",
+   "type": "registry:component",
+   "title": "Aurora",
+   "description": "Slow curtains of light behind a headline. Pure CSS, so it costs almost nothing."
+  },
+  {
+   "name": "constellation",
+   "type": "registry:component",
+   "title": "Constellation",
+   "description": "Points drift and connect when they meet. Your pointer joins in as one of them."
+  },
+  {
+   "name": "dot-field",
+   "type": "registry:component",
+   "title": "Magnetic dot field",
+   "description": "A quiet grid that notices you. Dots lean away from the pointer and a click sends a wave through them."
+  },
+  {
+   "name": "grid-glow",
+   "type": "registry:component",
+   "title": "Glowing grid",
+   "description": "Cells light up where you have been and cool down behind you, leaving a trail."
+  },
+  {
+   "name": "light-rays",
+   "type": "registry:component",
+   "title": "Light rays",
+   "description": "Soft beams fan out from the top like sun through a window. Works in light and dark themes."
+  },
+  {
+   "name": "wave-lines",
+   "type": "registry:component",
+   "title": "Wave lines",
+   "description": "Thin lines breathe like the surface of water, and swell gently where your pointer is."
+  },
+  {
+   "name": "click-spark",
+   "type": "registry:component",
+   "title": "Click spark",
+   "description": "Eight short lines shoot out from every click. Wrap it around a page to make each tap feel alive."
+  },
+  {
+   "name": "cursor-label",
+   "type": "registry:component",
+   "title": "Cursor that talks",
+   "description": "The cursor grows into a small label that says what a click will do: View, Drag, Play."
+  },
+  {
+   "name": "picture-trail",
+   "type": "registry:component",
+   "title": "Picture trail",
+   "description": "Your pointer deals out small pictures as it travels. They land, rest a moment and sink away."
+  },
+  {
+   "name": "scroll-header",
+   "type": "registry:component",
+   "title": "Header that shrinks",
+   "description": "The large balance moves up and settles into the top bar. Scroll back and it returns."
+  },
+  {
+   "name": "scroll-stack",
+   "type": "registry:component",
+   "title": "Stacking cards on scroll",
+   "description": "Each card sticks and the next slides over it, while the one below steps back."
+  },
+  {
+   "name": "scroll-words",
+   "type": "registry:component",
+   "title": "Words that light up as you read",
+   "description": "A paragraph starts faint and each word turns solid as it reaches the reading line."
+  },
+  {
+   "name": "glass-button",
+   "type": "registry:component",
+   "title": "Glass buttons",
+   "description": "Clear, tinted and round. Light on the rim follows your pointer and the glass swells a little when pressed."
+  },
+  {
+   "name": "glass-controls",
+   "type": "registry:component",
+   "title": "Control centre",
+   "description": "A full panel of glass controls. Tiles light up when on, and the tall sliders stretch if you pull past the end."
+  },
+  {
+   "name": "glass-lens",
+   "type": "registry:component",
+   "title": "Glass lens",
+   "description": "Real bending at the rim, like a drop of water. It stretches as you pull it and settles when you let go."
+  },
+  {
+   "name": "glass-notifications",
+   "type": "registry:component",
+   "title": "Glass notification stack",
+   "description": "Alerts rest in a pile on the lock screen. Tap to fan them out, swipe to clear."
+  },
+  {
+   "name": "glass-player",
+   "type": "registry:component",
+   "title": "Glass player",
+   "description": "A small bar melts open into a full player and flows back. Controls float on glass, the artwork stays in front."
+  },
+  {
+   "name": "glass-switch",
+   "type": "registry:component",
+   "title": "Glass switch and slider",
+   "description": "Knobs are solid at rest and turn to clear glass the moment you touch them, so you can see the value underneath."
+  },
+  {
+   "name": "glass-tabs",
+   "type": "registry:component",
+   "title": "Glass tab bar",
+   "description": "The bar floats over content and lets it show through. A brighter drop of glass slides to the tab you choose and swells while you hold it."
+  }
+ ]
+}

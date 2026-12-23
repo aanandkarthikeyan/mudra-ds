@@ -1,0 +1,20 @@
+<!--
+title: Light rays
+group: Backgrounds
+motion: Loop
+try: Watch the light
+about: Soft beams fan out from the top like sun through a window. Works in light and dark themes.
+moves: A cone of stripes turns slowly under a fade
+timing: 20s sway
+controls: color
+bg: 1
+auto: -
+-->
+<style>
+.mx-rays{--mx-color:#f59e0b;position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:300px;overflow:hidden;background:var(--bg-surface);isolation:isolate}
+.mx-rays::before,.mx-rays::after{content:"";position:absolute;z-index:-1;left:50%;top:-460px;width:1300px;height:1300px;margin-left:-650px;transform-origin:50% 460px;background:repeating-conic-gradient(from 0deg at 50% 35.4%,transparent 0 4deg,color-mix(in srgb,var(--mx-color) 42%,transparent) 7deg,transparent 11deg 15deg);-webkit-mask:radial-gradient(circle at 50% 35.4%,#000,transparent 420px);mask:radial-gradient(circle at 50% 35.4%,#000,transparent 420px);animation:mx-sway 20s ease-in-out infinite alternate}
+.mx-rays::after{animation-duration:31s;animation-direction:alternate-reverse;opacity:.7}
+.mx-rays h3{margin:0;padding:0 20px;font:400 34px/1.2 var(--font-heading);color:var(--text-primary);text-align:center}
+@keyframes mx-sway{from{rotate:-14deg}to{rotate:14deg}}
+</style>
+<section class="mx-rays"><h3>A brighter morning</h3></section>

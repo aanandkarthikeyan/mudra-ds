@@ -1,0 +1,30 @@
+<!--
+title: Headline that rises
+group: Moving text
+motion: Stagger
+try: Press replay
+about: Words climb out from behind a hidden edge, one after another. Made for the first line on a page.
+moves: Each word travels its own height
+timing: 700ms each, 70ms apart
+auto: -
+-->
+<style>
+.mx-rise{max-width:460px;margin:0;font:400 40px/1.15 var(--font-heading);letter-spacing:-.02em;text-align:center;color:var(--text-primary);text-wrap:balance}
+.mx-rise span{display:inline-block;overflow:hidden;padding:.05em .02em .16em;margin-bottom:-.16em;vertical-align:top}
+.mx-rise i{display:inline-block;font-style:normal}
+@media(max-width:480px){.mx-rise{font-size:32px}}
+</style>
+<h2 class="mx-rise">Money that moves the way you do</h2>
+<script>
+function riseText(root, signal) {
+  const text = root.textContent.trim().split(/\s+/);
+  root.innerHTML = text.map(w => `<span><i>${w}</i></span>`).join(' ');
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    root.querySelectorAll('i').forEach((w, i) => move(w, [{ transform: 'translateY(115%) rotate(6deg)' }, { transform: 'none' }], { duration: 700, delay: i * 70 }));
+  }, { threshold: .5 });
+  io.observe(root);
+  signal.addEventListener('abort', () => io.disconnect());
+}
+</script>
