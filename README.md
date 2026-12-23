@@ -2,25 +2,39 @@
 
 # Mudra
 
-A design system built for people and for AI. Foundations, 70+ components, patterns, and a full AI section (prompt input, streaming messages, citations, agent controls and a customizable chatbot widget), each with light and dark themes and mobile previews.
+A design system built for people and for AI: 180 pages of foundations, components and patterns for web and mobile, with light and dark themes. Live docs: https://aanandkarthikeyan.github.io/mudra-ds/
 
-## Run locally
+## Use it
 
-It is a static site with no build step.
+```html
+<link rel="stylesheet" href="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css">
+<script src="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js" defer></script>
 
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+<button class="btn primary">Pay now</button>
 ```
 
-## Structure
+Set `data-mode="dark"` on `<html>` for the dark theme. Load Inter and Literata from Google Fonts.
 
-- `index.html` loads everything
+| File | What it holds |
+| --- | --- |
+| `dist/mudra.css` | Tokens and every component |
+| `dist/mudra.js` | Menus, tabs, steppers, one-time codes, dialogs (3 KB) |
+| `dist/tokens.css`, `dist/tokens.json` | Tokens alone, as CSS variables or W3C design tokens |
+| `dist/icons.mjs` | 805 icons, outline and filled, as tree-shakeable SVG strings |
+| `dist/components.json`, `llms.txt`, `llms-full.txt` | Component facts for AI tools |
+
+## Work on it
+
+```bash
+npm install
+npm run build   # writes dist/ and llms*.txt
+npm start       # http://localhost:8000
+```
+
 - `tokens.js` is the single source of design tokens
-- `core.js` is the docs engine (navigation, pages, previews, code tabs)
-- `pages-*.js` register the pages; `styles.css` and `ai.css` hold the component styles
-- `icons.js` holds the Hugeicons used on the site
+- `core.js` is the docs engine; `pages-*.js` register the pages
+- `styles.css`, `ai.css`, `more.css` and `plus.css` hold the styles
+- `src/mudra.js` is the library behaviour; `tools/icons.json` lists the icons by category
+- `index.html` loads `dist/site.css` and `dist/site.js`, so run the build before pushing
 
-## Deploy
-
-Any static host works. Live on GitHub Pages: https://aanandkarthikeyan.github.io/mudra-ds/
+Icons are from [Hugeicons](https://hugeicons.com) free, MIT. Pushing to `main` updates GitHub Pages.

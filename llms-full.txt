@@ -1,0 +1,2682 @@
+# Mudra
+
+> A design system built for people and for AI: 180 pages of components, patterns and foundations, with light and dark themes, for web and mobile.
+
+- Styles: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css, behaviours: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js
+- Tokens: https://aanandkarthikeyan.github.io/mudra-ds/dist/tokens.json, component facts: https://aanandkarthikeyan.github.io/mudra-ds/dist/components.json
+- Use CSS variables such as var(--primary-default), never raw hex. Dark theme: data-mode="dark" on <html>.
+- Headings use var(--font-heading), everything else var(--font-body). One primary button per view.
+
+## Overview
+
+
+
+
+## Master guidelines
+
+The rules that hold the system together. Read this page once, then use the component pages as reference.
+
+
+## Design tokens
+
+Every semantic token with its light and dark value. These are the names to use in Figma variables and CSS custom properties.
+
+
+## Theme studio
+
+Make Mudra yours. Change the accent, corners and heading font, and the whole site follows. Then copy the CSS.
+
+
+## Use with AI
+
+Mudra is written for people and for the tools they build with. Point an assistant at these files and it will use the right component, token and words.
+
+
+## Colors
+
+A blue primary, an indigo secondary, a cool neutral ramp and four status colours. Each ramp runs from 50 to 950 so there is always a step that passes contrast.
+
+Do:
+- Keep one primary (blue) action per view.
+- Pair every status colour with an icon or label.
+- Check contrast when placing text on colour.
+
+Don’t:
+- Use primitive hex values in components.
+- Use indigo or status colours for primary buttons.
+- Use red for anything that is not an error or destructive.
+
+## Data viz colors
+
+A separate palette tuned for charts. Eight categorical colours that stay distinct for common colour-vision deficiencies, plus sequential and diverging ramps.
+
+Do:
+- Assign colours in order so the same series keeps the same colour across charts.
+- Use a sequential ramp for one measure, diverging for above/below a midpoint.
+- Label lines directly or add a legend next to the chart.
+
+Don’t:
+- Use status colours (red/green) for ordinary series.
+- Use more than 8 categorical colours: group the rest as “Other”.
+- Rely on colour alone; add labels, patterns or tooltips.
+
+## Typography
+
+Two families with clear jobs. Literata, a contemporary serif, sets every heading in Regular. Inter sets body copy, labels and UI. Seventeen styles cover everything from hero headlines to captions.
+
+Do:
+- Set every heading (h1–h6, display) in Literata Regular (Medium for h5–h6) and everything else in Inter.
+- Use one H1 per page and keep heading levels in order.
+- Use Body MD (16px) for running text on all devices.
+- Use tabular numbers in tables and counters.
+
+Don’t:
+- Go below 12px for any text, or 14px for paragraphs.
+- Use more than three sizes in one component.
+- Use bold for whole paragraphs or all caps for emphasis.
+- Set Literata in bold, or use it for buttons, labels and body copy.
+
+## Spacing & grid
+
+A 4px base unit. Spacing tokens are the only values used for padding, gaps and margins, so rhythm stays consistent across screens.
+
+Do:
+- Use spacing tokens for every gap, padding and margin.
+- Let content span whole columns.
+- Use more space between groups than inside them.
+
+Don’t:
+- Use odd values like 13px or 22px.
+- Change gutters inside a page.
+- Fill every gap: white space is part of the design.
+
+## Breakpoints & responsive
+
+Five breakpoints and one rule: design mobile first, then add columns. Every component in this system works from 320px up.
+
+Do:
+- Start every layout at 375px, then widen.
+- Use min/max widths and auto-fit grids instead of fixed pixel layouts.
+- Test with long text and at 200% zoom.
+
+Don’t:
+- Hide important content on mobile.
+- Rely on hover for anything essential.
+- Let anything scroll the page sideways.
+
+## Radius
+
+Eight corner radii. Smaller controls get smaller corners so nested shapes stay optically consistent.
+
+Do:
+- Use the token that matches the component size.
+- Reduce inner radius when nesting.
+
+Don’t:
+- Mix sharp and rounded corners in one component.
+- Round only some corners unless the element is attached to an edge (sheets, tabs).
+
+## Borders & strokes
+
+Three widths and four colours. Borders separate and define; they should never compete with content.
+
+Do:
+- Use border/default for most containers.
+- Use border/input for form controls, always with a visible label.
+
+Don’t:
+- Use borders and shadows together on the same card.
+- Remove focus outlines.
+
+## Elevation
+
+Six levels of shadow describe how far a surface floats above the page. In dark mode shadows deepen and surfaces lighten to keep depth visible.
+
+Do:
+- Raise elements only when they float over other content.
+- Use bg/surface-raised with shadows in dark mode.
+
+Don’t:
+- Stack more than two elevated layers on one screen.
+- Use shadows as decoration on static cards.
+
+## Iconography
+
+Over 800 icons in 21 categories, from fintech to food. Every icon comes as an outline and a filled version drawn from the same path, so the pair always lines up.
+
+Do:
+- Pair icons with a label unless the meaning is universal (close, search, menu).
+- Use filled for the selected tab, saved item or active toggle.
+- Give icon-only buttons an aria-label and a tooltip.
+
+Don’t:
+- Mix outline and filled in one toolbar unless it shows state.
+- Mix icon libraries or stroke weights.
+- Scale icons to sizes outside the four above.
+
+## Logo & app icon
+
+Mudra means a gesture of the hand, and in Sanskrit the bindu is the point every form grows from. The mark is a lowercase m whose middle stroke has become that point: two fingertips meeting.
+
+Do:
+- Use the ink mark on light surfaces and the paper mark on dark.
+- Keep the blue tile for the app icon and splash screen.
+- Export app icons from the 1024 master so every size matches.
+
+Don’t:
+- Stretch, rotate or outline the mark.
+- Put the mark on busy photos without a tile.
+- Add a gradient, shadow or second colour.
+- Set मुद्रा in a different typeface from Noto Sans Devanagari.
+
+## Content & voice
+
+Words are part of the interface. Write like a helpful person at the counter: short, plain and kind.
+
+Do:
+- Read it aloud. If it sounds odd, rewrite it.
+- Put the most important word first.
+
+Don’t:
+- Blame the person: “You entered a wrong value”.
+- Use “please” and “sorry” in every message.
+
+## Density
+
+Three densities change spacing, never type size. Pick one per product; let people switch in tables.
+
+Do:
+- Default to comfortable on touch screens.
+- Keep a 44px touch target at every density.
+
+Don’t:
+- Shrink text to fit more in.
+- Mix densities in one view.
+
+## Haptics & sound
+
+Touch and sound confirm what the eye might miss. Use few, and always with something visible.
+
+Do:
+- Fire the haptic at the same moment as the visual change.
+- Respect silent mode and system settings.
+
+Don’t:
+- Vibrate for every tap.
+- Use sound as the only signal.
+
+## Localisation & RTL
+
+Layouts flip, words grow and numbers change shape. Build for it from the first screen.
+
+Do:
+- Use start and end, never left and right.
+- Set lang on every page and on any phrase in another language.
+
+Don’t:
+- Put text inside pictures.
+- Build sentences from pieces. Word order changes.
+
+## Layers & states
+
+A fixed order decides what sits on top. State layers show hover, focus and press the same way on every surface.
+
+Do:
+- Use the layer names in code, not raw numbers.
+- Show focus with a ring, so it differs from hover.
+
+Don’t:
+- Write z-index: 9999.
+- Open a modal from a modal.
+
+## Motion basics
+
+Motion explains change: where something came from, where it went and what just happened. It is short, purposeful, built from tokens, and switches to simple fades when someone asks for reduced motion.
+
+Do:
+- Animate opacity and transform only; they stay smooth on cheap phones.
+- Make exits faster than entrances.
+- Let people interrupt any animation; a second tap wins.
+- Respect reduced motion everywhere.
+
+Don’t:
+- Animate anything that happens on every keystroke.
+- Use durations over 500ms in product UI.
+- Bounce or spin things only for decoration.
+- Block input until an animation finishes.
+
+Accessibility:
+- prefers-reduced-motion: reduce swaps movement for fades (see above).
+- Nothing flashes more than three times per second.
+- Auto-moving content longer than 5 seconds has a pause control.
+
+## Chart motion
+
+18 ways for data to arrive. Motion here explains the shape of the data: bars grow from their axis, lines travel through time, slices share one whole.
+
+Do:
+- Animate a chart once, when it first scrolls into view.
+- Keep axes and labels still while marks move.
+- Start updates from the current value.
+
+Don’t:
+- Delay the numbers. People should be able to read them straight away.
+- Replay on every tab switch.
+- Animate more than about 60 marks at once.
+
+## List & layout motion
+
+How items arrive, leave, sort and grow. The same few moves cover feeds, tables, grids and boards.
+
+Do:
+- Cap a stagger at six items; show the rest at once.
+- Move the neighbours when one item leaves.
+
+Don’t:
+- Stagger rows again while people scroll.
+- Let the whole list fade out to change one row.
+
+## Loaders & feedback
+
+Signals for waiting, success and failure. Loaders loop quietly; results play once and stop.
+
+Do:
+- Show the loader where the result will appear.
+- Keep a success moment under one second.
+
+Don’t:
+- Use confetti for everyday actions.
+- Shake for anything except an error.
+
+## Text & number motion
+
+Movement for words and values. Use one per screen, on the thing that matters most.
+
+Do:
+- Roll balances when they change; count KPIs up on first view.
+- Keep line breaks fixed while text appears.
+
+Don’t:
+- Animate paragraphs or labels.
+- Loop rotating words more than twice.
+
+## Screen & overlay motion
+
+How screens, sheets and menus come and go. Direction tells people where they are: deeper is right, up is temporary.
+
+Do:
+- Let people interrupt: a tap during the animation reverses it.
+- Keep the exit about a third faster than the entrance.
+
+Don’t:
+- Move both screens the full width.
+- Block taps until a transition ends.
+
+## All components
+
+Every component in the system, grouped by what it does. Each one has a Design tab with specs, states and mobile examples, and a Code tab with markup, props and tokens.
+
+
+## Button
+
+Buttons start actions. Seven variants, four sizes, and every state from hover to loading. One primary button per view.
+
+Do:
+- Start labels with a verb: “Save changes”, “Add member”.
+- Use one primary button per view; pair it with outline or ghost.
+- Show a loading state when the action takes more than 300ms.
+
+Don’t:
+- Use more than three buttons in a group.
+- Disable a submit button without saying why.
+- Use danger for anything that is not destructive.
+
+Accessibility:
+- Use a native <button>. Enter and Space activate it.
+- Loading sets aria-busy="true" and keeps the label for screen readers.
+- Disabled buttons use disabled; if users need to know why, prefer aria-disabled with a tooltip.
+- Minimum hit area 44 × 44px on touch; XS and SM buttons get extra invisible padding on mobile.
+
+## Icon button
+
+A button with only an icon. For toolbars, compact rows and floating actions. Always has a label for assistive tech and a tooltip on hover.
+
+Do:
+- Use universally understood icons.
+- Add a tooltip and aria-label.
+- Use a FAB for the single most common action on mobile.
+
+Don’t:
+- Use icon buttons for primary form submits.
+- Put more than one FAB on a screen.
+
+Accessibility:
+- aria-label is required.
+- Toggle icon buttons use aria-pressed.
+
+## Button group
+
+Related buttons joined into one control: toggle groups for switching a view, and split buttons for a main action with alternatives.
+
+Do:
+- Group 2–5 related options.
+- Keep labels short and the same length where possible.
+
+Don’t:
+- Mix primary and outline buttons in a group.
+- Use for navigation between pages; use Tabs.
+
+Accessibility:
+- Wrap in role="group" with an aria-label.
+- Selected items set aria-pressed="true".
+
+## Text input
+
+Single-line text entry. Always with a visible label. Helper text explains, error text tells people how to fix it.
+
+Do:
+- Keep the label visible above the field at all times.
+- Validate on blur, then live once an error shows.
+- Size the field to the expected input length.
+
+Don’t:
+- Use placeholder text as the label.
+- Show errors before someone has finished typing.
+- Disable paste.
+
+Accessibility:
+- Connect <label for> to the input id.
+- Helper and error text are linked with aria-describedby; errors set aria-invalid="true".
+- Use 16px text on mobile so iOS does not zoom.
+- Set the right type, inputmode and autocomplete.
+
+## Textarea
+
+Multi-line text for comments, descriptions and messages. Resizes vertically and can show a character count.
+
+Do:
+- Show at least three lines by default.
+- Show a counter only when there is a limit.
+
+Don’t:
+- Use for single-line answers.
+- Lock the size when content can be long.
+
+Accessibility:
+- Same labelling rules as Text input.
+- Announce limit reached with aria-live="polite".
+
+## Search
+
+A text field tuned for finding things: a leading search icon, a clear button and optional keyboard shortcut.
+
+Do:
+- Put search where people expect it: top of the page or list.
+- Show recent searches on focus when helpful.
+
+Don’t:
+- Require pressing Enter when results can update live.
+- Hide the clear button when there is text.
+
+Accessibility:
+- Use type="search" and role="searchbox".
+- Suggestions use role="listbox" with arrow-key navigation.
+
+## Password
+
+A text field that hides its value, with a show/hide toggle and an optional strength meter.
+
+Do:
+- Let people reveal the password.
+- Show requirements up front, not after an error.
+
+Don’t:
+- Block paste or password managers.
+- Explain which part of a login was wrong (email vs password).
+
+Accessibility:
+- Use autocomplete="current-password" or "new-password".
+- The reveal button toggles its aria-label.
+
+## OTP input
+
+A row of single-digit boxes for one-time codes. Typing moves forward, Backspace moves back, and paste fills every box.
+
+Do:
+- Auto-submit when the last digit is entered.
+- Support paste and SMS autofill.
+
+Don’t:
+- Clear the code on error; let people fix one digit.
+- Use for codes longer than 8 characters.
+
+Accessibility:
+- Use autocomplete="one-time-code" and inputmode="numeric".
+- Each box has an aria-label like “Digit 3 of 6”.
+
+## Number stepper
+
+A number field with minus and plus buttons, for small quantities where tapping beats typing.
+
+Do:
+- Set sensible min and max and disable the button at each end.
+- Allow typing too.
+
+Don’t:
+- Use for large ranges; use a slider or input.
+
+Accessibility:
+- Use role="spinbutton" with aria-valuemin/max/now; arrow keys change the value.
+
+## Select
+
+Pick one option from a list. Opens a menu of choices with the current one ticked.
+
+Do:
+- Order options logically (alphabetical, frequency or size).
+- Show a sensible default when there is one.
+
+Don’t:
+- Use for actions; use a Dropdown menu.
+- Hide critical options in a select.
+
+Accessibility:
+- Trigger uses aria-haspopup="listbox" and aria-expanded.
+- Arrow keys move, Enter selects, Esc closes, typing jumps to a match.
+
+## Combobox
+
+A select you can type into. Filters long lists as you type and can allow several selections as tags.
+
+Do:
+- Highlight the matching part of each result.
+- Show an empty state when nothing matches.
+
+Don’t:
+- Auto-select the first match on blur.
+
+Accessibility:
+- Input has role="combobox", aria-expanded, aria-controls and aria-activedescendant.
+
+## Checkbox
+
+Turn an option on or off, or choose several from a list. Supports an indeterminate state for “some selected”.
+
+Do:
+- Use for independent choices and multi-select lists.
+- Make the whole label clickable.
+- Use a single checkbox for consent.
+
+Don’t:
+- Use for mutually exclusive options; use Radio.
+- Use for instant on/off settings; use Toggle.
+
+Accessibility:
+- Native input type="checkbox"; Space toggles.
+- Group with <fieldset> and <legend>.
+- Indeterminate is set via script and announced as “mixed”.
+
+## Radio
+
+Choose exactly one option from a small set. All options stay visible.
+
+Do:
+- Pre-select the most common or safest option.
+- Stack vertically for easier scanning.
+
+Don’t:
+- Use a single radio on its own.
+- Use for more than 6 options; use Select.
+
+Accessibility:
+- Group in a fieldset; arrow keys move between options.
+
+## Toggle
+
+A switch for settings that take effect immediately, like turning on notifications.
+
+Do:
+- Use for on/off settings that apply instantly.
+- Keep the label stable; do not change it to “On”/“Off”.
+
+Don’t:
+- Use in forms that need a Save button; use a checkbox.
+
+Accessibility:
+- Use role="switch" with aria-checked.
+
+## Slider
+
+Pick a value from a range by dragging. Good for volume, price filters and anything where the exact number matters less than the feel.
+
+Do:
+- Show the current value.
+- Pair with an input when exact values matter.
+
+Don’t:
+- Use for fewer than 5 steps; use a segmented control.
+
+Accessibility:
+- Native range input; arrow keys step, Page Up/Down jump.
+- Use aria-valuetext for formatted values like “$4,000”.
+
+## File upload
+
+Drop or browse for files. Shows progress for each file and clear errors when a file is rejected.
+
+Do:
+- State file types and size limits before upload.
+- Show progress per file and allow cancelling.
+
+Don’t:
+- Only support drag and drop; always offer browse.
+
+Accessibility:
+- The dropzone is a labelled button that opens the native picker.
+- Announce upload completion with a live region.
+
+## Date picker
+
+Choose a date or a range from a calendar. People can also type the date directly.
+
+Do:
+- Allow typing as well as picking.
+- Show the expected format in the placeholder.
+- Disable dates that can’t be chosen and say why.
+
+Don’t:
+- Use a calendar for birth dates; three inputs are faster.
+
+Accessibility:
+- Calendar grid uses role="grid"; arrow keys move by day, Page Up/Down by month.
+- Each day has a full label like “Thursday 24 December 2026”.
+
+## Time picker
+
+Choose a time from scrolling columns for hours, minutes and AM/PM, or type it.
+
+Do:
+- Use the 12- or 24-hour format of the person’s locale.
+- Step minutes by 5 or 15 for scheduling.
+
+Don’t:
+- Force scrolling when typing is faster.
+
+Accessibility:
+- Each column is a listbox; arrow keys move, Tab moves between columns.
+
+## Form field
+
+The wrapper every input sits in: label, optional or required marker, the control, helper text and error text. Plus the layout rules for whole forms.
+
+Do:
+- Mark the less common case: if most fields are required, mark optional ones.
+- Write errors that say how to fix the problem.
+- Group related fields with a heading.
+
+Don’t:
+- Use multi-column forms on mobile.
+- Put labels inside fields.
+
+Accessibility:
+- Required fields set aria-required; the asterisk is explained once at the top of long forms.
+- Errors are linked with aria-describedby and the first one receives focus on submit.
+
+## Rating
+
+Lets people score something, or shows an average score. Tap a star to rate; tap it again to clear.
+
+Do:
+- Show the number of ratings beside an average.
+- Let people change or clear a score.
+
+Don’t:
+- Ask for a rating before the person has finished the task.
+- Use half stars for input on touch.
+
+Accessibility:
+- Arrow keys move between stars; Space selects.
+- Read-only ratings are one image with the label “4.5 out of 5”.
+
+## Range slider
+
+Two handles that set a minimum and a maximum. Use it for price, time and size filters.
+
+Do:
+- Show both values as text while people drag.
+- Pair it with two inputs when exact numbers matter.
+
+Don’t:
+- Let the handles cross over.
+- Use it for a range wider than about 100 steps without inputs.
+
+Accessibility:
+- Each handle is its own slider with its own label.
+- Arrow keys move one step, Page Up and Down move ten.
+
+## Color picker
+
+Choose a colour from swatches, a spectrum or a hex value. The contrast check tells people whether text will be readable.
+
+Do:
+- Offer brand swatches first, the spectrum second.
+- Accept pasted hex values with or without #.
+
+Don’t:
+- Name a colour by hue alone. Give the hex or a token name.
+- Open the full picker when eight swatches are enough.
+
+Accessibility:
+- Arrow keys move the spectrum handle by 1%.
+- Swatches are radio buttons with the hex as their label.
+
+## Phone input
+
+A number field with a country code. It formats as people type and keeps the code out of the number.
+
+Do:
+- Guess the country from the locale and let people change it.
+- Use the number keypad on phones.
+
+Don’t:
+- Reject spaces, brackets or a leading zero.
+- Use a flag as the only sign of the country.
+
+Accessibility:
+- The country button says the country and code together.
+- Set autocomplete to tel-national.
+
+## Mentions
+
+Type @ to tag a person, or # for a topic, without leaving the text field.
+
+Do:
+- Put recent and relevant people first.
+- Mark a mention of the reader in a stronger tint.
+
+Don’t:
+- Notify anyone until the comment is sent.
+- Show more than six people at a time.
+
+Accessibility:
+- The field is a combobox; arrow keys move through people and Enter picks.
+- Deleting into a mention removes it whole.
+
+## Cascader
+
+Pick from a hierarchy one level at a time: country, state, city; or category, type, product.
+
+Do:
+- Show the full path once something is picked.
+- On phones, show one level per screen with a back button.
+
+Don’t:
+- Go beyond three levels.
+- Close it before the last level is chosen.
+
+Accessibility:
+- Left and Right arrows move between levels, Up and Down within one.
+- Announce the level when focus enters it.
+
+## Transfer list
+
+Move items between two lists: columns to show, members to add, permissions to grant.
+
+Do:
+- Show the count in both headers.
+- Turn it into one list with toggles on phones.
+
+Don’t:
+- Use it for fewer than six items. Checkboxes are simpler.
+
+Accessibility:
+- Move buttons say what they do: “Add selected”.
+- After a move, focus stays on the button and the new counts are announced.
+
+## Inline edit
+
+Text that turns into a field when people click it. Best for titles, names and single values.
+
+Do:
+- Save on Enter or when focus leaves; cancel on Escape.
+- Keep the text in the same place when it becomes a field.
+
+Don’t:
+- Use it for long forms or anything that needs a review.
+
+Accessibility:
+- The text is a button that says what it edits.
+- Focus returns to the text after saving.
+
+## Rich text editor
+
+A text area with formatting for comments, notes and long descriptions.
+
+Do:
+- Offer only the formats your content needs.
+- Support paste from documents and clean the styles.
+
+Don’t:
+- Let people choose fonts and colours in product content.
+- Hide the toolbar until text is selected on touch.
+
+Accessibility:
+- The toolbar is one tab stop; arrow keys move inside it.
+- Buttons report pressed when the selection already has that format.
+
+## Signature pad
+
+Sign with a finger, pen or mouse. Offer typing as an equal alternative.
+
+Do:
+- Say what the person is agreeing to, right above the pad.
+- Keep the drawing when the phone rotates.
+
+Don’t:
+- Accept an empty or one-dot signature.
+- Make drawing the only way to sign.
+
+Accessibility:
+- Typing a name is always available and has the same legal text.
+- The Clear button has a 44px target.
+
+## Badge
+
+Small labels for status and counts. Badges are read-only; for removable or clickable labels use Tag or Chip.
+
+Do:
+- Use one or two words.
+- Use status tones consistently: green = done, amber = waiting, red = problem.
+
+Don’t:
+- Make badges clickable.
+- Use more than one badge per item when one will do.
+
+Accessibility:
+- Counts on icons need the number in the button’s label, e.g. “Notifications, 3 unread”.
+- Never rely on dot colour alone: include text.
+
+## Tag
+
+Labels that categorise content and can be removed. Used for filters, keywords and multi-select values.
+
+Do:
+- Keep tag text short and in sentence case.
+- Offer “Clear all” when there are three or more.
+
+Don’t:
+- Use tags as buttons; use Chip.
+
+Accessibility:
+- The remove button has an aria-label naming the tag.
+- After removal, move focus to the next tag or the input.
+
+## Chip
+
+Interactive pills for filtering and quick choices. They toggle on and off.
+
+Do:
+- Use for filters that apply instantly.
+- Let the row scroll sideways on mobile.
+
+Don’t:
+- Use chips for primary actions.
+
+Accessibility:
+- Toggle chips are buttons with aria-pressed.
+
+## Avatar
+
+A person or organisation, shown as a photo, initials or icon, with an optional presence dot.
+
+Do:
+- Fall back to initials, then a generic icon.
+- Use square avatars for organisations and teams.
+
+Don’t:
+- Show presence where it isn’t accurate in real time.
+
+Accessibility:
+- Photo avatars need alt text with the person’s name; decorative ones next to the name use empty alt.
+
+## Avatar group
+
+Overlapping avatars to show who is involved, with a “+N” for the rest.
+
+Do:
+- Show at most 5, then +N.
+- Reveal the full list on click or hover.
+
+Don’t:
+- Mix sizes in one group.
+
+Accessibility:
+- Group has a label like “7 collaborators” and the +N opens the full list.
+
+## Card
+
+One component, endless layouts. The Card is a shell with four slots: Media, Header, Body and Footer. Drop any approved content into a slot instead of building a new card.
+
+Do:
+- Use one Card component and fill its slots.
+- Make the whole card clickable when it leads to one place, and keep inner buttons separate.
+- Keep cards in a grid the same height per row.
+
+Don’t:
+- Detach the card to add content; add a slot fill instead.
+- Nest cards inside cards.
+- Use both a border and a heavy shadow.
+
+Accessibility:
+- Clickable cards wrap the title in a link and stretch its hit area; inner buttons stay separately focusable.
+- Selected cards set aria-selected or use a radio inside.
+
+## List
+
+Rows of related items. Each row has optional leading media, a title and description, and trailing meta or actions.
+
+Do:
+- Keep one primary action per row.
+- Use dividers for dense lists, spacing for relaxed ones.
+
+Don’t:
+- Put more than two lines of text in a row.
+
+Accessibility:
+- Use <ul>/<li>; selectable lists use role="listbox".
+
+## Accordion
+
+Stacked sections that expand to reveal content. Good for FAQs and long settings pages.
+
+Do:
+- Write headers that tell people what’s inside.
+- Let several sections stay open at once unless space is tight.
+
+Don’t:
+- Hide content people need to compare side by side.
+
+Accessibility:
+- Built on <details>/<summary>, or buttons with aria-expanded and aria-controls.
+
+## Divider
+
+A thin line that separates content into groups.
+
+Do:
+- Prefer space over lines; add a divider only when space alone isn’t enough.
+
+Don’t:
+- Put dividers between every list item in a relaxed layout.
+
+Accessibility:
+- Semantic separators use <hr> or role="separator"; decorative ones are hidden.
+
+## Tooltip
+
+A short label that appears on hover or focus. For extra hints, never essential information.
+
+Do:
+- Use for icon-button labels and keyboard shortcuts.
+- Show after a short delay (~300ms) and hide on Esc.
+
+Don’t:
+- Put links or buttons in a tooltip; use Popover.
+- Rely on tooltips on touch devices.
+
+Accessibility:
+- Linked with aria-describedby; shows on focus as well as hover.
+
+## Popover
+
+A small floating panel anchored to a trigger. Unlike a tooltip it can hold actions and stays open until dismissed.
+
+Do:
+- Keep content short and focused on one thing.
+- Close on outside click and Esc.
+
+Don’t:
+- Put long forms in a popover; use a Modal or Drawer.
+
+Accessibility:
+- Trigger has aria-expanded and aria-controls; focus moves into the popover and returns on close.
+
+## Keyboard shortcut
+
+Shows a key or key combination, in menus, tooltips and help pages.
+
+Do:
+- Show the platform’s modifier (⌘ on Mac, Ctrl elsewhere).
+
+Don’t:
+- List shortcuts that don’t exist on touch devices without an alternative.
+
+Accessibility:
+- Use <kbd>; screen readers read the key names.
+
+## Tree
+
+Shows nested items that open and close, such as folders, categories or a page outline.
+
+Do:
+- Open to the selected item on first load.
+- Remember what people opened.
+
+Don’t:
+- Go deeper than about five levels.
+- Use a tree when a flat list with search would do.
+
+Accessibility:
+- Right opens a branch, Left closes it, Up and Down move.
+- A parent with some children checked is mixed.
+
+## Timeline
+
+Events in order, newest first for history or oldest first for progress.
+
+Do:
+- Give every event a time.
+- Group events by day when there are more than ten.
+
+Don’t:
+- Use it for steps people still have to do. That is a stepper.
+
+Accessibility:
+- It is an ordered list, so position is announced.
+- Status is in the text, not only in the dot colour.
+
+## Statistic
+
+One important number with its label and its change. Group two to four across the top of a page.
+
+Do:
+- Say what the change is compared with.
+- Use tabular figures so numbers line up.
+
+Don’t:
+- Colour a change green only because it went up. Refunds going up is bad.
+- Show more than four stats in a row.
+
+Accessibility:
+- The label comes before the value in the reading order.
+- Say “up 12.4%”, not only an arrow.
+
+## Descriptions
+
+Label and value pairs for one thing: an order, a person, a payment.
+
+Do:
+- Put the most used facts first.
+- Let people copy long values such as IDs.
+
+Don’t:
+- Use a table for one record.
+- Leave blanks. Write “Not set”.
+
+Accessibility:
+- It uses a real definition list.
+
+## Carousel
+
+A row of slides people swipe or step through. It uses native scrolling, so touch feels right.
+
+Do:
+- Show part of the next slide so people know there is more.
+- Keep it to six slides.
+
+Don’t:
+- Move by itself. If it must, give it a pause button.
+- Hide anything important after the first slide.
+
+Accessibility:
+- Previous and Next are real buttons.
+- Dots say “Slide 2” and mark the current one.
+
+## Image gallery
+
+A grid of pictures that opens into a full-screen viewer with next, previous and close.
+
+Do:
+- Reserve the space before pictures load.
+- Let people swipe and pinch in the viewer.
+
+Don’t:
+- Crop faces or product edges in the grid.
+- Open pictures in a new tab.
+
+Accessibility:
+- Every picture has alt text.
+- Escape closes the viewer and focus returns to the picture.
+
+## Calendar
+
+A month view for events. For choosing a date in a form, use the date picker.
+
+Do:
+- Switch to the agenda on phones.
+- Show two events per day, then “+3 more”.
+
+Don’t:
+- Use colour alone to tell calendars apart.
+
+Accessibility:
+- The month is a grid; arrow keys move by day.
+- Each event says its name, day and time.
+
+## QR code
+
+A code people scan to open a link, pay or check in. Always give the same thing as a link or number.
+
+Do:
+- Test with an old phone in poor light.
+- Say what will happen: “Scan to pay ₹480”.
+
+Don’t:
+- Invert the colours.
+- Put a code on a phone screen without a button that does the same.
+
+Accessibility:
+- The code has alt text that names its destination.
+
+## Kanban board
+
+Work in columns. Drag a card, or use its menu to move it.
+
+Do:
+- Show a count and a limit on each column.
+- Scroll columns sideways on phones, one at a time.
+
+Don’t:
+- Rely on dragging alone.
+- Put more than three facts on a card.
+
+Accessibility:
+- Left and Right arrows move the focused card.
+- Announce “Moved to Doing, position 1”.
+
+## Masonry
+
+A grid for tiles of different heights, with no gaps between rows.
+
+Do:
+- Use it when pictures must keep their shape.
+- Set each tile’s height before its picture loads.
+
+Don’t:
+- Use it for content with an order that matters.
+- Mix it with rows of equal cards.
+
+Accessibility:
+- Tab order runs down each column, so keep items independent.
+
+## Comment thread
+
+Comments with replies, reactions and a composer. One level of nesting keeps it readable.
+
+Do:
+- Put newest last in a conversation.
+- Keep a draft if people leave.
+
+Don’t:
+- Nest deeper than one level.
+- Delete a comment that has replies. Show “Comment removed”.
+
+Accessibility:
+- Each comment is an article labelled with its author.
+- Like buttons report their pressed state and count.
+
+## Data table · sticky column
+
+For wide data. The table scrolls sideways while the first column (the row’s identity) stays pinned, and the header stays pinned when scrolling down. Sort, select, search and paginate.
+
+Do:
+- Pin the column people use to identify a row.
+- Right-align numbers and use tabular figures.
+- Keep the header visible while scrolling.
+
+Don’t:
+- Pin more than one or two columns.
+- Truncate the identifying column.
+- Use zebra stripes and borders together.
+
+Accessibility:
+- Use real <table> markup with <th scope>.
+- Sortable headers are buttons and set aria-sort.
+- The scroll area is focusable (tabindex="0") with a label so keyboard users can scroll it.
+
+## Comparison table
+
+A static table that compares a fixed set of options side by side, such as plans or products. Groups features, highlights the recommended column, and uses ticks and dashes rather than colour alone.
+
+Do:
+- Keep it to 2–4 columns.
+- Highlight one recommended option.
+- Group features under short headings.
+
+Don’t:
+- Make it sortable or paginated; it is a static comparison.
+- Use a red cross for “not included”; a dash is calmer.
+
+Accessibility:
+- Ticks and dashes include hidden text (“Included”, “Not included”).
+- Column headers are <th scope="col">; feature names are <th scope="row">.
+
+## Alert
+
+Inline messages about the current page or section. They stay until the situation changes or someone dismisses them.
+
+Do:
+- Lead with what happened, then what to do.
+- Place it next to the content it’s about.
+
+Don’t:
+- Stack several alerts; combine them.
+- Use alerts for success after a quick action; use a Toast.
+
+Accessibility:
+- Errors use role="alert"; others use role="status".
+- Icon + title carry the meaning, not colour.
+
+## Toast
+
+Brief, non-blocking confirmation that appears in a corner and leaves on its own after a few seconds.
+
+Do:
+- Keep to one line where possible.
+- Offer Undo for destructive actions instead of a confirm dialog.
+- Show for 4–6 seconds; pause on hover.
+
+Don’t:
+- Put critical information or errors that need action in a toast.
+- Show more than three at once.
+
+Accessibility:
+- Toast region uses aria-live="polite".
+- Actions in toasts are also reachable another way, as toasts disappear.
+
+## Announcement bar
+
+A full-width bar at the top of the app for system-wide messages. For promotional banners with illustrations, see Illustrations & banners.
+
+Do:
+- Show one at a time.
+- Let people dismiss it and remember that choice.
+
+Don’t:
+- Use for messages about one page section; use an Alert.
+
+Accessibility:
+- Placed before the main nav in DOM order, as a labelled region.
+
+## Progress bar
+
+Shows how far along a task is. Determinate when you know the percentage, indeterminate when you don’t.
+
+Do:
+- Use for anything over 2 seconds.
+- Label what is progressing.
+
+Don’t:
+- Let it go backwards.
+- Show an indeterminate bar for over a minute without explanation.
+
+Accessibility:
+- Use role="progressbar" with aria-valuenow; indeterminate omits it.
+
+## Progress circle
+
+Circular progress for compact spaces: dashboards, avatars, upload buttons.
+
+Do:
+- Show the number inside when there is room.
+
+Don’t:
+- Use for long linear tasks; use a bar.
+
+Accessibility:
+- Same as Progress bar.
+
+## Spinner
+
+An indeterminate loading indicator for short waits inside a component.
+
+Do:
+- Use for waits under ~3 seconds.
+- Show after 300ms to avoid flicker.
+
+Don’t:
+- Use a full-page spinner when you can show a skeleton.
+
+Accessibility:
+- Wrap in role="status" with hidden text like “Loading”.
+
+## Skeleton
+
+Grey placeholder shapes that mirror the layout while content loads. They make waiting feel shorter and prevent layout shift.
+
+Do:
+- Match the real layout closely.
+- Replace all skeletons at once when data arrives.
+
+Don’t:
+- Skeleton things that load instantly.
+- Animate skeletons under reduced motion.
+
+Accessibility:
+- Container sets aria-busy="true"; skeleton shapes are hidden from assistive tech.
+
+## Empty state
+
+What people see when there is nothing to show yet. Say why it’s empty and give the next step: one action, two side by side, or none when nothing is needed.
+
+Do:
+- Say what will appear here and how to add it.
+- Use two actions when there are two real ways to start (create or import).
+- Use no action when the empty state is good news.
+
+Don’t:
+- Show a blank page or just “No data”.
+- Use more than two buttons; use a template list instead.
+- Use sad or blaming illustrations for errors people caused.
+
+Accessibility:
+- Illustrations are decorative (aria-hidden); the heading carries the message.
+- When results empty out after a search, announce “No matches” politely.
+
+## Error pages
+
+Full-page states for broken links, server errors and lost connection. Calm, honest, with a way out.
+
+Do:
+- Explain in plain words and offer a next step.
+- Keep navigation available.
+
+Don’t:
+- Show stack traces or blame the user.
+
+## Result
+
+Closes a task by saying what happened and what to do next.
+
+Do:
+- Say where the money, file or message is now.
+- Give one next step.
+
+Don’t:
+- Blame the person.
+- Show an error code as the headline.
+
+Accessibility:
+- Move focus to the heading when the result appears.
+
+## Popconfirm
+
+A small confirmation beside the button that asked for it. Lighter than a modal.
+
+Do:
+- Use verbs on both buttons: Keep, Delete.
+- Point the arrow at the button that opened it.
+
+Don’t:
+- Write “Are you sure?”.
+- Use it on phones for anything large. Use a sheet.
+
+Accessibility:
+- Focus moves to the safe button.
+- Escape closes it.
+
+## Tour & coach marks
+
+Points out a few things in the real interface, one at a time.
+
+Do:
+- Stop at three to five steps.
+- Let people leave at any time and start again from Help.
+
+Don’t:
+- Explain what is already obvious.
+- Block the app until the tour ends.
+
+Accessibility:
+- The tip is a dialog; focus moves to it at each step.
+- Say “Step 1 of 3”.
+
+## Snackbar
+
+A one-line message at the bottom of a phone screen, with at most one action. Toasts are its web cousin.
+
+Do:
+- Show one at a time and replace the old one.
+- Keep it above the bottom nav and floating button.
+
+Don’t:
+- Use it for errors people must fix.
+- Add an icon and two buttons.
+
+Accessibility:
+- Uses role status, so it is read without moving focus.
+- Stays for 10 seconds when it has an action and a screen reader is on.
+
+## Gauge & rings
+
+Shows how close a value is to its limit or goal. Rings compare up to three goals at once.
+
+Do:
+- Write the value in the middle or right beside it.
+- Use status colours only when there is a real threshold.
+
+Don’t:
+- Use a gauge to compare several things. A bar chart is clearer.
+- Nest more than three rings.
+
+Accessibility:
+- One image with one label that includes the value.
+
+## Modal
+
+A dialog that blocks the page until the person responds. On mobile it becomes a bottom sheet.
+
+Do:
+- Use for decisions that need attention now.
+- Put the primary action on the right, destructive actions in red.
+- Return focus to the trigger on close.
+
+Don’t:
+- Open a modal from a modal.
+- Use for long forms; use a page or Drawer.
+
+Accessibility:
+- role="dialog", aria-modal="true", labelled by its title.
+- Focus is trapped inside; Esc closes.
+
+## Drawer
+
+A panel that slides in from the edge for secondary tasks such as filters, details or settings, keeping the page in view.
+
+Do:
+- Use right drawers on desktop and bottom sheets on mobile.
+- Keep the page context visible.
+
+Don’t:
+- Stack drawers.
+
+Accessibility:
+- Same as Modal when it blocks the page; non-modal drawers don’t trap focus.
+
+## Dropdown menu
+
+A list of actions that opens from a button. For choosing a value, use Select.
+
+Do:
+- Group related items with dividers and headings.
+- Put destructive items last.
+
+Don’t:
+- Hide the only way to do something inside a menu.
+- Nest more than one level.
+
+Accessibility:
+- role="menu" with menuitems; arrow keys move, Enter activates, Esc closes and returns focus.
+
+## Context menu
+
+A menu that appears where you right-click or long-press, with actions for that item.
+
+Do:
+- Mirror actions available elsewhere; context menus are shortcuts.
+
+Don’t:
+- Put unique actions only in a context menu.
+
+Accessibility:
+- Also opens with Shift+F10 or the Menu key on the focused item.
+
+## Command palette
+
+A keyboard-first search for pages and actions. Press Ctrl/⌘ + K anywhere on this site.
+
+Do:
+- Show recent and suggested items before typing.
+- Show keyboard shortcuts next to actions.
+
+Don’t:
+- Make it the only way to reach a feature.
+
+Accessibility:
+- Dialog with a combobox input and listbox results; arrow keys move the active option.
+
+## Rich tooltip
+
+A tooltip with a title, a sentence and one link, for ideas that need more than a label.
+
+Do:
+- Open on tap and on hover, and stay open while people read.
+- Keep it to one short paragraph.
+
+Don’t:
+- Hide prices or terms people must agree to.
+- Put a form inside.
+
+Accessibility:
+- The trigger is a button, so touch and keyboard can open it.
+- Escape closes it.
+
+## Tabs
+
+Switch between related views on the same page without leaving it.
+
+Do:
+- Use 2–6 short labels.
+- Keep tabs in a single row; scroll sideways on mobile.
+
+Don’t:
+- Use tabs for steps in a process; use a Stepper.
+- Nest tabs inside tabs.
+
+Accessibility:
+- tablist/tab/tabpanel roles; arrow keys move between tabs.
+
+## Segmented control
+
+A compact set of mutually exclusive options, like a physical switch. Best for 2–5 short options that change a view.
+
+Do:
+- Use when the options change the content right away.
+
+Don’t:
+- Use for navigation between pages.
+- Use more than 5 segments.
+
+Accessibility:
+- A radiogroup; arrow keys change selection.
+
+## Breadcrumbs
+
+Shows where a page sits in the hierarchy and lets people jump back up.
+
+Do:
+- Start at the top level and end with the current page (not a link).
+- Collapse the middle on narrow screens.
+
+Don’t:
+- Use as the main navigation.
+
+Accessibility:
+- nav aria-label="Breadcrumb"; the last item has aria-current="page".
+
+## Pagination
+
+Moves through long lists one page at a time.
+
+Do:
+- Show total pages or results.
+- Use “Load more” or infinite scroll for feeds on mobile.
+
+Don’t:
+- Show more than 7 page buttons.
+
+Accessibility:
+- nav aria-label="Pagination"; current page has aria-current="page".
+
+## Stepper
+
+Shows progress through a multi-step task such as checkout or onboarding.
+
+Do:
+- Use 3–5 steps with short names.
+- Let people go back without losing data.
+- Use vertical steppers on mobile.
+
+Don’t:
+- Use for non-linear tasks; use Tabs.
+
+Accessibility:
+- An ordered list; the current step has aria-current="step".
+
+## Top bar
+
+The header that holds the brand, primary navigation, search and account. Desktop and mobile versions.
+
+Do:
+- Keep 3–6 top-level links on desktop.
+- Collapse to a menu or bottom nav on mobile.
+
+Don’t:
+- Put rarely-used items in the top bar.
+
+Accessibility:
+- Wrap links in <nav>; the current page uses aria-current="page".
+- Include a “Skip to content” link before it.
+
+## Sidebar
+
+Vertical navigation for apps with many sections. Collapses to icons on smaller screens.
+
+Do:
+- Group items under short headings.
+- Show counts only when they need attention.
+
+Don’t:
+- Go deeper than two levels.
+
+Accessibility:
+- nav with a label; collapsed icons get tooltips and aria-labels.
+
+## Bottom navigation
+
+Mobile navigation for 3–5 top-level destinations, always within thumb reach.
+
+Do:
+- Use 3–5 destinations with short labels.
+- Keep labels visible; icons alone are ambiguous.
+
+Don’t:
+- Use for actions; that’s what a FAB is for.
+- Hide on scroll for primary destinations.
+
+Accessibility:
+- Each item ≥ 48px tall; the current one has aria-current="page".
+- Pad for the device safe area.
+
+## Link
+
+Navigates to another page or resource. Underlined inside text so it’s identifiable without colour.
+
+Do:
+- Write link text that makes sense on its own.
+- Mark links that open a new tab or leave the site.
+
+Don’t:
+- Use “click here”.
+- Use a link for an action; use a Button.
+
+Accessibility:
+- Underline inside text (not colour only). External links announce “opens in new tab”.
+
+## Anchor nav
+
+A list of sections on a long page. The current one is marked as people scroll.
+
+Do:
+- Use it for pages longer than three screens.
+- Turn it into a dropdown under the title on phones.
+
+Don’t:
+- List every small heading. Two levels at most.
+
+Accessibility:
+- The current link has aria-current.
+- Jumping moves focus to the section.
+
+## Navigation rail
+
+Bottom navigation, turned on its side for tablets and small laptops. Three to seven destinations.
+
+Do:
+- Keep the same order as the bottom nav.
+- Use the filled icon for the current page.
+
+Don’t:
+- Show a rail and a bottom nav together.
+- Hide labels unless the icons are universal.
+
+Accessibility:
+- Current page is marked with aria-current.
+
+## FAB menu
+
+The main action of a screen, floating within thumb reach. It can open into a few related actions.
+
+Do:
+- Use one per screen, for creating or starting something.
+- Shrink the extended one to an icon as people scroll down.
+
+Don’t:
+- Use it for navigation, sharing or deleting.
+- Open more than five actions.
+
+Accessibility:
+- The button reports expanded or collapsed.
+- Escape closes the menu and focus returns to the button.
+
+## Floating toolbar
+
+A pill of actions that floats over the content it works on.
+
+Do:
+- Place it close to the selection without covering it.
+- Keep five to seven actions; put the rest in More.
+
+Don’t:
+- Use it for actions that apply to the whole page.
+
+Accessibility:
+- One tab stop, arrow keys inside.
+- Reachable with Alt F10 from the content.
+
+## Splitter
+
+Two panes with a handle between them. People choose how much room each one gets.
+
+Do:
+- Set a sensible minimum for each pane.
+- Double-click the handle to reset.
+
+Don’t:
+- Use it on phones. Show one pane at a time.
+
+Accessibility:
+- The handle is a separator with a value; arrow keys move it by 2%.
+
+## Pull to refresh
+
+Pull a list down past its top to load new items. The spinner follows the finger, then holds until the data arrives.
+
+Do:
+- Keep a visible Refresh in the menu as well.
+- Say when the list was last updated.
+
+Don’t:
+- Use it on pages that update themselves.
+- Clear the list while loading.
+
+Accessibility:
+- Offer a Refresh button for keyboard and switch users.
+- Announce “Updated, 2 new items”.
+
+## Swipe actions
+
+Swipe a row sideways to reveal quick actions. Swipe left for actions on the item, right for one positive action.
+
+Do:
+- Put the same actions in a long-press or More menu.
+- Colour only the destructive action red.
+
+Don’t:
+- Show more than two actions on one side.
+- Delete on a full swipe without an Undo.
+
+Accessibility:
+- Expose the actions as custom actions to screen readers.
+- A row stays reachable and tappable while closed.
+
+## Wheel picker
+
+Columns that spin to a value. Good for time, short dates and units on touch screens.
+
+Do:
+- Start on a sensible value, such as the next half hour.
+- Give each column a light tick of haptics.
+
+Don’t:
+- Use it on desktop, or for a birth year. Typing is faster.
+- Put more than three columns together.
+
+Accessibility:
+- Each column is a listbox; Up and Down change the value.
+- The chosen value is announced when scrolling stops.
+
+## Onboarding
+
+Up to three screens that show why the app is worth it. Each has one picture, one idea and one button.
+
+Do:
+- Let people skip from the first screen.
+- Ask for a permission only when a feature needs it.
+
+Don’t:
+- Explain buttons people can see for themselves.
+- Ask for an account before showing any value.
+
+Accessibility:
+- The dots are one image: “Page 1 of 3”.
+- Swiping and buttons both work.
+
+## Notification
+
+A message outside the app. It says who, what and why now in two lines, and works without opening anything.
+
+Do:
+- Put the news in the title: “Gate changed to 14B”.
+- Group messages from one app.
+
+Don’t:
+- Send marketing at high priority.
+- Show balances or codes on a locked screen by default.
+
+Accessibility:
+- The title and body make sense when read alone.
+- Actions are named by what they do.
+
+## Widgets
+
+One glance at the most useful thing, on the home screen. Three sizes, one tap target each for small.
+
+Do:
+- Show content, not a logo and a button.
+- Design for tinted and dark home screens.
+
+Don’t:
+- Fit a small app into a widget.
+- Show data older than an hour without a time.
+
+Accessibility:
+- The whole widget has one spoken summary.
+- Text stays above 11px and grows with system size.
+
+## Live activity
+
+Something happening now, always in view: a ride, a delivery, a timer. It grows when people touch it.
+
+Do:
+- Use it for things that end within a few hours.
+- Show the one number people are waiting for.
+
+Don’t:
+- Use it for ads or static facts.
+- Update more than once every few seconds.
+
+Accessibility:
+- Announce only big changes: “Arrived”.
+- Ends itself, or gives a way to end it.
+
+## Keyboards
+
+The right keyboard removes half the typing errors. Set the input type and mode for every field.
+
+Do:
+- Keep the active field and its button above the keyboard.
+- Label the return key: Next, Search, Done.
+
+Don’t:
+- Use type number for codes or card numbers.
+- Turn off paste.
+
+Accessibility:
+- External keyboards must be able to do everything.
+
+## Payment card
+
+Shows a bank card with only the details people need. The number stays hidden until they ask.
+
+Do:
+- Show the last four digits only.
+- Make Freeze reversible with one tap.
+
+Don’t:
+- Print the full number, CVV and expiry together.
+- Rely on the card colour to tell two cards apart.
+
+Accessibility:
+- Read as “Mudra card ending 4 8 2 1”.
+- The flip has a reduced-motion crossfade.
+
+## QR & UPI pay
+
+Pay by scanning, or show a code to be paid. Built for UPI, and works for any QR scheme.
+
+Do:
+- Show the verified name before people pay.
+- Work on a slow network: show pending, never a blank.
+
+Don’t:
+- Hide the difference between paying and requesting.
+- Ask for a PIN to receive money.
+
+Accessibility:
+- Offer a UPI ID or number for people who cannot scan.
+
+## PIN pad
+
+Enter a short code with large keys. It offers face or fingerprint first and recovers calmly from mistakes.
+
+Do:
+- Say how many tries are left.
+- Keep keys at least 64px wide.
+
+Don’t:
+- Show the digits.
+- Shuffle the keys. It slows people down more than thieves.
+
+Accessibility:
+- Announce “2 of 4 entered”, never the digit.
+- Works with a hardware keyboard.
+
+## Amount input
+
+The amount is the page. Large type, live grouping and quick picks for common values.
+
+Do:
+- Repeat the amount on the button.
+- Say the limit or balance before people hit it.
+
+Don’t:
+- Reformat while the cursor is in the middle.
+- Use a slider for money people send.
+
+Accessibility:
+- The amount in words helps people who mix up zeros.
+- Errors say the limit: “You have ₹28,400”.
+
+## Transaction list
+
+Money in and out, grouped by day. Who, when and how much in one line, with status only when it matters.
+
+Do:
+- Use a real minus sign and a plus for money in.
+- Show the shop’s name, not the bank’s code.
+
+Don’t:
+- Colour every payment red. Spending is normal.
+- Hide failed payments.
+
+Accessibility:
+- Each row reads as one sentence: “Third Wave, minus 320 rupees, 9:12 AM”.
+
+## Currency exchange
+
+Convert between two currencies with the rate, fee and arrival time in plain sight.
+
+Do:
+- Show what arrives after all fees.
+- Say how long the rate is held.
+
+Don’t:
+- Hide a margin inside the rate.
+- Round in your favour.
+
+Accessibility:
+- The result is a live region, updated when typing stops.
+
+## Portfolio summary
+
+What people own, what it is worth and how it has changed. Facts only, never advice.
+
+Do:
+- Pair every colour with a sign and a word.
+- State the period beside each gain.
+
+Don’t:
+- Celebrate gains with confetti.
+- Hide losses behind a tap.
+
+Accessibility:
+- “Up 8.6 percent, all time” is read in full.
+
+## Identity check
+
+Collects proof of identity in small steps, says why each one is needed and shows how long is left.
+
+Do:
+- Save progress after every step.
+- Tell people what went wrong with a photo: glare, blur, cut off.
+
+Don’t:
+- Ask for the same document twice.
+- Reject a name because of accents or a single word.
+
+Accessibility:
+- Give spoken guidance during capture.
+- Offer upload and video call as other ways.
+
+## Pie & donut
+
+Part-to-whole for a few categories. Hover a slice to see its share. Prefer a donut: the centre holds the total.
+
+Do:
+- Use for 2–5 slices that add up to 100%.
+- Order slices largest first, clockwise from 12 o’clock.
+- Label with percentages.
+
+Don’t:
+- Compare across several pies; use a bar chart.
+- Use 3D or exploded slices.
+
+Accessibility:
+- Give the SVG role="img" and a label; offer the data as a table.
+
+## Bar chart
+
+Compare values across categories. Grouped for side-by-side, stacked for composition.
+
+Do:
+- Start the value axis at zero.
+- Sort bars by value unless the order is time.
+
+Don’t:
+- Stack more than 4 series.
+- Use bars for continuous trends; use a line.
+
+Accessibility:
+- Hover tooltips are also exposed on focus; provide a data table alternative.
+
+## Line & area
+
+Trends over time. Hover to see every series at that point. Area charts fill under the line for volume.
+
+Do:
+- Use for continuous data over time.
+- Use a dashed line for targets or forecasts.
+- Limit to 5 lines.
+
+Don’t:
+- Smooth lines in a way that invents data.
+- Use dual y-axes.
+
+Accessibility:
+- Distinguish lines by more than colour when they cross: dashes or direct labels.
+
+## Legend & chart tooltip
+
+The pieces that explain a chart: legends name the series and tooltips show exact values on hover.
+
+Do:
+- Place legends above or right of the chart, in series order.
+- Show all series at the hovered point.
+
+Don’t:
+- Hide values only in tooltips on mobile; show key numbers in text.
+
+## Radar
+
+Compares the shape of one or two things across five to eight measures on the same scale.
+
+Do:
+- Put related measures next to each other.
+- Use one scale for every axis.
+
+Don’t:
+- Compare more than three shapes.
+- Use it when exact values matter. Use bars.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Heatmap
+
+Shows how much, across two dimensions, through the depth of one colour.
+
+Do:
+- Use one hue from light to dark.
+- Show the exact number on hover and focus.
+
+Don’t:
+- Use rainbow colours.
+- Use more than about 200 cells on a phone.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Scatter & bubble
+
+Shows how two measures relate. Bubble size can add a third.
+
+Do:
+- Add a trend line when the relation is the point.
+- Make overlapping points see-through.
+
+Don’t:
+- Say one thing causes the other.
+- Size bubbles by radius. Use area.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Funnel
+
+Shows how many people make it through each step, and where most leave.
+
+Do:
+- Label the loss between steps as well as the total.
+- Keep steps in the order people take them.
+
+Don’t:
+- Use it for parts of a whole. That is a donut.
+- Draw 3D funnels. The areas mislead.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Sparkline
+
+A tiny chart without axes that sits in a line of text, a table row or a stat.
+
+Do:
+- Put the latest value beside it as text.
+- Use the same scale when rows are compared.
+
+Don’t:
+- Add axes, labels or legends. Use a full chart.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Treemap
+
+Shows parts of a whole when there are too many for a donut. Bigger tile, bigger share.
+
+Do:
+- Order tiles from largest to smallest.
+- Group anything under 3% as Other.
+
+Don’t:
+- Use it for change over time.
+- Shrink labels to fit. Leave them out and rely on the tip.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Waterfall
+
+Explains how a starting value became an ending value, step by step.
+
+Do:
+- Start and end with full bars.
+- Print the change on every bar.
+
+Don’t:
+- Use more than eight steps.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Candlestick
+
+Shows the open, high, low and close of a price in each period.
+
+Do:
+- Make up filled and down hollow, so colour is not the only sign.
+- Offer a line chart for people new to trading.
+
+Don’t:
+- Show it to someone who only needs the price today.
+
+Accessibility:
+- Each mark has a name and a value for screen readers.
+- The same data is available as a table.
+
+## Banners
+
+Promotional surfaces in three sizes: large hero banners, small inline banners and extra-small strips. All illustrations are drawn with tokens, so they recolour in dark mode.
+
+Do:
+- Show one promotional banner per screen.
+- Let people dismiss non-essential banners and remember it.
+- Keep text off the illustration area so it stays readable in both themes.
+
+Don’t:
+- Put critical system messages in promo banners; use an Alert or Announcement bar.
+- Use photos with text overlaid without a scrim.
+
+Accessibility:
+- Illustrations are decorative (aria-hidden).
+- Dismiss buttons have labels; banners are regions with a name.
+
+## Bottom sheet
+
+A mobile surface that rises from the bottom: an illustration, a heading, body copy and one or two actions. For permissions, confirmations, offers and quick choices on phones.
+
+Do:
+- Use for one focused message or decision on mobile.
+- Allow swipe down and tap outside to dismiss non-critical sheets.
+- Keep labels to verbs: “Turn on”, “Delete”.
+
+Don’t:
+- Stack sheets on top of sheets.
+- Use on desktop; use a Popup or Modal instead.
+- Put more than three actions; use an action list.
+
+Accessibility:
+- Labelled dialog; focus moves into the sheet and returns to the trigger.
+- Esc, swipe down and the close button all dismiss it.
+- The destructive button says what it does (“Delete 3 photos”), not “OK”.
+
+## Popup
+
+A centred illustrated dialog for announcements, offers, celebrations and important confirmations. Same anatomy as the bottom sheet, so content moves between them unchanged.
+
+Do:
+- Show at most once per session, at a natural pause.
+- Always include a clear close for promotions.
+- Keep content centred; switch to left only when the text runs past three lines.
+
+Don’t:
+- Show on page load before people have done anything.
+- Use for errors; use an Alert.
+- Use two primary buttons.
+
+Accessibility:
+- Dialog with focus trap; first focus on the primary action for confirmations, on close for promotions.
+- Esc closes it, except for unsaved-changes prompts.
+
+## Illustration guidelines
+
+The illustration style: flat shapes, token colours, soft circular backdrops, rounded strokes. Built from tokens so every piece works in both themes.
+
+
+## Prompt input
+
+The composer where people write to an AI. It grows with the text, takes files, and its send button becomes a stop button while the AI is answering.
+
+Do:
+- Keep the placeholder a question or an example, not “Type here”.
+- Show the stop button for the whole time the AI is answering.
+- Keep the text if sending fails, so nothing is lost.
+
+Don’t:
+- Clear the text before the message is safely sent.
+- Hide the character limit until people pass it; show it from 90%.
+
+Accessibility:
+- Enter sends, Shift+Enter adds a line, Esc stops generating, ↑ in an empty box edits the last message.
+- The text area has a visible or aria-label name; the send button changes its label to “Stop generating”.
+- Focus stays in the text area after sending.
+- Attachment remove buttons name the file: “Remove Q3-report.pdf”.
+
+## Voice input
+
+Lets people speak instead of type. It shows clearly when it is listening, turns speech into editable text, and never sends without a check.
+
+Do:
+- Show listening with motion and a timer, not only colour.
+- Put the transcript in the text box so people can fix it before sending.
+
+Don’t:
+- Send automatically when people stop talking.
+- Keep listening in the background.
+
+Accessibility:
+- The mic is a toggle button: “Start voice input” / “Stop listening”.
+- Space held down can act as push-to-talk.
+- Listening state is announced; the waveform is decorative.
+
+## Model picker
+
+Lets people choose which AI model answers. Models are described by what they are good at, with simple speed and depth signals instead of technical names.
+
+Do:
+- Name models by job: Fast, Deep, Research.
+- Remember the last choice per conversation.
+- Show locked models with what unlocks them.
+
+Don’t:
+- Show version numbers as the main label.
+- Switch models silently.
+
+Accessibility:
+- A listbox: arrow keys move, Enter picks, Esc closes.
+- Locked models are disabled and say why.
+
+## Context chips
+
+Shows what the AI can see right now: files, pages, memory and connected apps. People can remove anything they don’t want used.
+
+Do:
+- Show context before the answer, not after.
+- Mark memory so people know it lasts between chats.
+
+Don’t:
+- Use content people removed.
+- Hide what is always on; show it as fixed.
+
+Accessibility:
+- Each chip’s remove button names the item.
+- The group is labelled “Context the AI can use”.
+
+## Message
+
+One turn in a conversation. People’s messages sit in a quiet bubble on the right; the AI’s answer reads like a document, streams in word by word, and keeps code and tables readable.
+
+Do:
+- Stream text as it arrives; people start reading sooner.
+- Show the AI’s answer full width without a bubble, so long answers read like a page.
+- Keep errors inside the message with a Retry button.
+
+Don’t:
+- Auto-scroll while someone is reading higher up; show a “Jump to latest” button instead.
+- Use a robot face or a person’s photo as the AI avatar.
+
+Accessibility:
+- The conversation is a role="log" with aria-live="polite"; announce the finished answer once, not every word.
+- Respect reduced motion: show the text in chunks with no blinking cursor.
+- Code blocks are focusable and scroll sideways with the arrow keys.
+
+## Reasoning
+
+A collapsible “Thinking” panel that shows how the AI worked toward its answer. Live while it thinks, then folds to one line.
+
+Do:
+- Fold reasoning by default once the answer arrives.
+- Write steps as plain actions: “Read…”, “Compared…”.
+
+Don’t:
+- Show raw model output with jargon.
+- Put the answer inside the reasoning panel.
+
+Accessibility:
+- Built on <details>, so Enter and Space toggle it.
+- The live label is announced once (“Thinking”), not on every step.
+
+## Prompt starters
+
+The welcome screen of an empty chat, with a few suggested prompts that show what the AI is good at.
+
+Do:
+- Show 3 or 4 starters, specific to the person’s data or role.
+- Fill the composer when a starter is picked, so it can be edited before sending.
+
+Don’t:
+- Show generic starters like “Tell me a joke”.
+
+Accessibility:
+- Starters are buttons; their full text is the accessible name.
+
+## Response actions
+
+Quiet actions under each answer: copy, rate, regenerate and branch. A thumbs-down asks why, so the feedback is useful.
+
+Do:
+- Show actions on hover on web and always on mobile.
+- Keep regenerated answers so people can switch back (“2 of 3”).
+
+Don’t:
+- Ask for feedback in a popup after every answer.
+
+Accessibility:
+- Icon buttons have names; rating buttons use aria-pressed.
+- “Copied” is announced with a live region.
+
+## Image generation
+
+Turns a prompt into pictures. Shows progress, offers variations and marks every result as made with AI.
+
+Do:
+- Show a blurred preview while the picture forms.
+- Keep the prompt editable after the result.
+
+Don’t:
+- Remove the AI mark from downloads.
+- Block a prompt without saying what to change.
+
+Accessibility:
+- Write alt text from the prompt and let people edit it.
+- Announce “4 pictures ready”.
+
+## Compare answers
+
+Two answers to one question, side by side. People pick the better one, and the choice improves the next answer.
+
+Do:
+- Hide which model wrote which until people choose.
+- Add “Both are bad” when quality is unsure.
+
+Don’t:
+- Ask more than once in a while.
+- Show three long answers on a phone. Use tabs.
+
+Accessibility:
+- The choice is a radio group.
+- Both answers are the same size.
+
+## Live voice
+
+Talking with an assistant in real time. The orb shows who is speaking, and captions show what was heard.
+
+Do:
+- Let people interrupt at any time.
+- Keep captions on by default.
+
+Don’t:
+- Record without a clear sign.
+- Use voice for long lists. Show them.
+
+Accessibility:
+- Captions make every turn readable.
+- Every voice action also has a button.
+
+## Prompt library
+
+Prompts worth keeping, with blanks to fill in. Teams share what works instead of starting from nothing.
+
+Do:
+- Show who made it and how often it is used.
+- Make the blanks obvious and tabbable.
+
+Don’t:
+- Share a prompt that has private data in it.
+
+Accessibility:
+- Each blank is an input with its own label.
+
+## Citations and sources
+
+Numbered chips tie each claim to its source. Hover or focus a chip to preview it, and flag a source that is wrong or does not say what the AI claims.
+
+Do:
+- Cite every factual claim, right after the sentence it supports.
+- Show the passage the AI used, not just the page title.
+- When a source is flagged, recheck the answer and say what changed.
+
+Don’t:
+- Cite a source the AI did not actually read.
+- Hide sources behind a single “Sources” button.
+
+Accessibility:
+- Chips are buttons named “Source 1: Q3 earnings summary”.
+- The preview opens on hover and on focus, and closes with Esc.
+
+## AI label
+
+Marks anything made with AI. Unlike a plain sparkle icon, it opens to explain how the content was made and from what.
+
+Do:
+- Label AI content where it appears, not only in a footer.
+- Say what the AI used and whether a person has edited it.
+
+Don’t:
+- Use the sparkle icon for anything that is not AI.
+- Remove the label after a person edits; change it to “Edited by you”.
+
+Accessibility:
+- The label is a button named “Made with AI. Show details”, with aria-expanded.
+- The details close with Esc and return focus to the label.
+
+## Confidence signal
+
+Tells people how sure the AI is. When confidence is low, it asks them to check before they rely on the answer.
+
+Do:
+- Explain why confidence is low and how to check.
+- Show the signal only where it changes what people do.
+
+Don’t:
+- Show a percentage the model cannot back up.
+- Label every answer “high”; it stops meaning anything.
+
+Accessibility:
+- The level is in text; bars are decorative.
+
+## Challenge a claim
+
+Lets people point at one sentence and say “this is wrong”. The AI rechecks just that claim and shows the fix in place, instead of starting over.
+
+Do:
+- Recheck only the claim, and show old and new side by side.
+- Say where the correction came from.
+- Keep a record so the team can see what the AI got wrong.
+
+Don’t:
+- Rewrite the whole answer when one fact is wrong.
+- Quietly change text without showing the edit.
+
+Accessibility:
+- Each claim is focusable; Enter opens the menu, Esc closes it.
+- The result (“Corrected” or “Confirmed”) is announced.
+
+## Usage meter
+
+Shows how much AI people have used and what is left, before they hit a limit, in units they understand.
+
+Do:
+- Use people’s units: messages, minutes, images. Not tokens.
+- Warn at 80% and say when it resets.
+
+Don’t:
+- Cut people off mid-answer without warning.
+
+Accessibility:
+- A role="meter" with value, min and max.
+
+## Consent & data use
+
+Says what an AI feature reads, where it goes and how long it stays, before it runs. Every line can be turned off.
+
+Do:
+- Give the feature a useful mode when people say no.
+- Link to delete everything it has kept.
+
+Don’t:
+- Turn optional items on by default.
+- Hide “Not now” in small text.
+
+Accessibility:
+- The button states the result: “Allow 2 items”.
+
+## Memory manager
+
+Shows what the assistant remembers about someone, where it learned it, and lets them correct or erase it.
+
+Do:
+- Say where each memory came from.
+- Offer a chat that remembers nothing.
+
+Don’t:
+- Save health, faith or money details without asking.
+- Keep using something people deleted.
+
+Accessibility:
+- Forget buttons name what they forget.
+- Announce “Forgotten. Undo”.
+
+## Answer feedback
+
+Asks what was wrong in one tap, then says what will happen with it.
+
+Do:
+- Offer to fix the answer right away.
+- Keep sharing the conversation off by default.
+
+Don’t:
+- Ask for a reason after a thumbs up.
+
+Accessibility:
+- Reasons are toggle buttons in a labelled group.
+
+## Tool call
+
+A card for each action the AI takes, such as searching the web or editing a file. It shows what ran, with what input, and what came back.
+
+Do:
+- Name the action in plain words: “Searched the web”, not “web_search()”.
+- Keep input and output folded unless something failed.
+
+Don’t:
+- Hide failed steps; show them with what the agent did next.
+
+Accessibility:
+- Each card is a <details>; status is in text, not colour alone.
+- Running state uses aria-busy="true".
+
+## Agent status
+
+A small, always-visible sign of what an AI agent is doing right now. The most important state is “Waiting for you”.
+
+Do:
+- Make “Waiting for you” stand out; it is the state that blocks work.
+- Add the step count while working.
+
+Don’t:
+- Animate the idle state.
+- Use only colour to tell states apart.
+
+Accessibility:
+- The pill is role="status", so changes are announced politely.
+- Animations stop with reduced motion.
+
+## Plan preview
+
+Before an agent acts, it shows its plan. People can run it, skip steps, or do it themselves.
+
+Do:
+- Mark steps that can’t be undone or that reach other people.
+- Let people remove steps without rewriting the request.
+
+Don’t:
+- Start acting before the plan is shown for anything that changes data.
+
+Accessibility:
+- The plan is an ordered list; step status is in text.
+- Skip buttons are named “Skip this step”.
+
+## Approval request
+
+The agent pauses and asks before a risky step. It says exactly what will happen and warns when the step can’t be undone.
+
+Do:
+- Show the exact action, target and content.
+- Make declining as easy as approving.
+- Let approvals expire and say what happens then.
+
+Don’t:
+- Ask for approval on harmless steps; people stop reading.
+- Make “Approve” the only visible button.
+
+Accessibility:
+- The card is a labelled group; the first button gets focus when it appears.
+- The irreversible warning is text plus icon, not colour alone.
+
+## Autonomy and action log
+
+Two controls that keep people in charge of an agent: a dial for how much it may do alone, and a log of everything it did, with undo.
+
+Do:
+- Default new agents to “Suggest”.
+- Let people set autonomy per task type, not only globally.
+- Say clearly when an action can no longer be undone.
+
+Don’t:
+- Hide actions that the agent took on its own.
+
+Accessibility:
+- The dial is a tablist; arrow keys move between levels.
+- Undo buttons name the action: “Undo: Renamed 12 files”.
+
+## Agent team
+
+Several agents working on one goal: who does what, who is waiting for whom, and where a person steps in.
+
+Do:
+- Give every agent one clear job.
+- Show what one agent is waiting for.
+
+Don’t:
+- Show the talk between agents by default.
+- Let two agents change the same thing.
+
+Accessibility:
+- Read as a list: name, job, status.
+- Announce only finished and blocked.
+
+## Cost & time estimate
+
+Tells people what a long job will cost and how long it will take, before it starts, and stops at a limit they set.
+
+Do:
+- Give a range when unsure: “10 to 15 minutes”.
+- Let people run it on a sample first.
+
+Don’t:
+- Show only tokens. Most people think in money and minutes.
+
+Accessibility:
+- New estimates are announced politely.
+
+## Inline AI toolbar
+
+A small toolbar that appears when people select text, with quick AI actions and a way to ask anything about the selection.
+
+Do:
+- Keep 4 or 5 actions; put the rest behind “Ask AI”.
+- Show the result as a suggested edit, never replace text silently.
+
+Don’t:
+- Cover the selected text.
+
+Accessibility:
+- Opens with ⌘/Ctrl+J on a selection; arrow keys move along the toolbar.
+- A role="toolbar" with a label.
+
+## Suggested edits
+
+Shows AI changes as suggestions in the text: what is removed, what is added, with accept and reject on each one.
+
+Do:
+- Keep each suggestion small, so people can take some and not others.
+- Label who suggested it.
+
+Don’t:
+- Apply AI edits without review in shared documents.
+
+Accessibility:
+- Deletions and insertions are announced as “deleted” and “inserted”, not by colour alone.
+- Each suggestion is reachable by keyboard; Enter accepts, Backspace rejects.
+
+## Artifact card
+
+A card for something the AI made: a document, code, an image. It opens in a side panel, keeps versions, and can be downloaded.
+
+Do:
+- Show type, size and version on the card.
+- Open in a side panel so the chat stays visible.
+
+Don’t:
+- Paste long documents into the chat itself.
+
+Accessibility:
+- The whole card is one link-like button plus separate icon buttons with names.
+
+## Generated UI
+
+The assistant answers with working components instead of text. It can only choose from Mudra, so the result is always on brand.
+
+Do:
+- Check the JSON against the component list and drop unknowns.
+- Keep typed values if the layout is made again.
+
+Don’t:
+- Render HTML that a model wrote.
+- Change the layout while someone is using it.
+
+Accessibility:
+- Parts bring their own labels and keyboard support.
+- Announce the new form by its heading.
+
+## AI chatbot widget
+
+A ready-made chatbot people can drop into any site and make their own: bubble shape, colours, borders, and whether it floats in a corner or sits inside the page.
+
+Do:
+- Pick an accent with at least 4.5:1 contrast against white text; the builder warns you when it’s lower.
+- Use “Embedded” inside help articles and “Floating” on the rest of the site.
+- Keep the launcher label to two words.
+
+Don’t:
+- Auto-open the chat on page load.
+- Cover the site’s own cookie or checkout buttons with the launcher.
+
+Accessibility:
+- The launcher is a button with aria-expanded; the window is a role="dialog" labelled by the bot name.
+- Esc closes the window and returns focus to the launcher.
+- The builder checks the accent against white text and shows the contrast ratio.
+
+## AI assistant
+
+How the AI components work together in one screen: history on the left, the conversation with reasoning, tool calls and citations in the middle, and the composer at the bottom.
+
+Do:
+- Keep the composer pinned at the bottom.
+- Show agent status in the header so it’s visible while scrolling.
+
+Don’t:
+- Open new chats for every question; keep context in one thread.
+
+Accessibility:
+- Landmarks: history is nav, the conversation is main with role="log".
+- Each new answer is announced once when it finishes.

@@ -5,7 +5,7 @@ const { MOTION } = DS;
 const EZ = () => MOTION.easing, DUR = k => parseInt(MOTION.duration[k]) || 0;
 const MO = { reduced: false };
 const sysReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isReduced = () => MO.reduced || sysReduced();
+const isReduced = window.isReduced = () => MO.reduced || sysReduced();
 
 /* Catalogue of transitions: keyframes, duration token, easing token, what moves. */
 const T = {
@@ -72,7 +72,7 @@ function curve(v) {
 const EASE_USE = { standard: 'Things that move within the screen: tabs, accordions, reorder.', enter: 'Things arriving: menus, modals, toasts, sheets. Fast start, gentle stop.', exit: 'Things leaving. Slow start, fast end, so they get out of the way.', emphasized: 'Small playful moments: toggles, likes, success. A slight overshoot.' };
 const DUR_USE = { fast: 'Press feedback, colour change', quick: 'Hover, small toggles', base: 'Dropdowns, fades, most transitions', slow: 'Modals, drawers, toasts, sheets', slower: 'Large, page-level transitions only' };
 
-window.MOTION_PAGE = () => ({ id: 'motion', title: 'Motion', keys: 'animation easing duration transition stagger micro interaction reduced motion gesture choreography', intro: 'Motion explains change: where something came from, where it went and what just happened. It is short, purposeful, built from tokens, and switches to simple fades when someone asks for reduced motion.', body: () => [
+window.MOTION_PAGE = () => ({ id: 'motion', title: 'Motion basics', keys: 'animation easing duration transition stagger micro interaction reduced motion gesture choreography', intro: 'Motion explains change: where something came from, where it went and what just happened. It is short, purposeful, built from tokens, and switches to simple fades when someone asks for reduced motion.', body: () => [
   `<div class="mo-bar-top"><label class="toggle"><input type="checkbox" role="switch" data-mo-reduce ${MO.reduced ? 'checked' : ''}><span class="tr"></span>Simulate reduced motion</label><span class="mo-note">${sysReduced() ? 'Your device asks for reduced motion, so every demo below uses the reduced version.' : 'Turn this on to see what people with reduced motion get.'}</span></div>`,
   sec('Principles', '', `<div class="mo-princ">${[['Target01', 'Purposeful', 'Every animation answers “what changed?”. If it explains nothing, remove it.'], ['Flash', 'Quick', '100–300ms for almost everything. People should never wait for motion.'], ['Activity01', 'Natural', 'Things accelerate and slow down like real objects. Nothing moves linearly.'], ['Shield01', 'Kind', 'Reduced motion swaps movement for fades. Nothing flashes more than 3 times a second.']].map(p => `<div class="mo-p"><span class="ic">${I(p[0], 18)}</span><b>${p[1]}</b><p>${p[2]}</p></div>`).join('')}</div>`),
   sec('Duration', 'Same distance, same easing, different duration tokens. Longer distances and bigger surfaces get longer durations.', demo('Durations', `<div class="col mo-tracks">${Object.entries(MOTION.duration).filter(([k]) => k !== 'instant').map(([k, v]) => `<div class="mo-row" data-track data-ease="standard" data-dur="${parseInt(v)}"><span class="mo-l"><code>duration-${k}</code><b>${v}</b><small>${DUR_USE[k] || ''}</small></span><div class="mo-track"><i></i></div><button class="btn icon ghost sm" aria-label="Play ${k}" data-track-play>${I('PlayCircle', 18)}</button></div>`).join('')}<div class="row"><button class="btn outline sm" data-track-all>${I('PlayCircle', 16)}Play all</button></div></div>`, { vp: false })),

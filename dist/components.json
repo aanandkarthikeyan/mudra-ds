@@ -1,0 +1,4760 @@
+[
+ {
+  "id": "overview",
+  "name": "Overview",
+  "section": "Get started",
+  "group": "Get started",
+  "keywords": [
+   "home",
+   "intro"
+  ],
+  "description": "",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#overview"
+ },
+ {
+  "id": "guidelines",
+  "name": "Master guidelines",
+  "section": "Get started",
+  "group": "Get started",
+  "keywords": [
+   "rules",
+   "principles",
+   "governance"
+  ],
+  "description": "The rules that hold the system together. Read this page once, then use the component pages as reference.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#guidelines"
+ },
+ {
+  "id": "tokens",
+  "name": "Design tokens",
+  "section": "Get started",
+  "group": "Get started",
+  "keywords": [
+   "variables",
+   "css",
+   "json"
+  ],
+  "description": "Every semantic token with its light and dark value. These are the names to use in Figma variables and CSS custom properties.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#tokens"
+ },
+ {
+  "id": "theme-studio",
+  "name": "Theme studio",
+  "section": "Get started",
+  "group": "Get started",
+  "keywords": [
+   "customise",
+   "brand",
+   "theme",
+   "accent",
+   "radius",
+   "font",
+   "export",
+   "css",
+   "playground"
+  ],
+  "description": "Make Mudra yours. Change the accent, corners and heading font, and the whole site follows. Then copy the CSS.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#theme-studio"
+ },
+ {
+  "id": "for-ai",
+  "name": "Use with AI",
+  "section": "Get started",
+  "group": "Get started",
+  "keywords": [
+   "llms.txt",
+   "mcp",
+   "cursor",
+   "claude",
+   "copilot",
+   "agents",
+   "prompt",
+   "json",
+   "machine",
+   "readable"
+  ],
+  "description": "Mudra is written for people and for the tools they build with. Point an assistant at these files and it will use the right component, token and words.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#for-ai"
+ },
+ {
+  "id": "colors",
+  "name": "Colors",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "palette",
+   "contrast",
+   "wcag"
+  ],
+  "description": "A blue primary, an indigo secondary, a cool neutral ramp and four status colours. Each ramp runs from 50 to 950 so there is always a step that passes contrast.",
+  "do": [
+   "Keep one primary (blue) action per view.",
+   "Pair every status colour with an icon or label.",
+   "Check contrast when placing text on colour."
+  ],
+  "dont": [
+   "Use primitive hex values in components.",
+   "Use indigo or status colours for primary buttons.",
+   "Use red for anything that is not an error or destructive."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#colors"
+ },
+ {
+  "id": "dataviz-colors",
+  "name": "Data viz colors",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "chart",
+   "palette",
+   "categorical",
+   "sequential",
+   "diverging"
+  ],
+  "description": "A separate palette tuned for charts. Eight categorical colours that stay distinct for common colour-vision deficiencies, plus sequential and diverging ramps.",
+  "do": [
+   "Assign colours in order so the same series keeps the same colour across charts.",
+   "Use a sequential ramp for one measure, diverging for above/below a midpoint.",
+   "Label lines directly or add a legend next to the chart."
+  ],
+  "dont": [
+   "Use status colours (red/green) for ordinary series.",
+   "Use more than 8 categorical colours: group the rest as “Other”.",
+   "Rely on colour alone; add labels, patterns or tooltips."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#dataviz-colors"
+ },
+ {
+  "id": "typography",
+  "name": "Typography",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "type",
+   "font",
+   "literata",
+   "inter",
+   "serif",
+   "heading",
+   "body",
+   "scale",
+   "pairing"
+  ],
+  "description": "Two families with clear jobs. Literata, a contemporary serif, sets every heading in Regular. Inter sets body copy, labels and UI. Seventeen styles cover everything from hero headlines to captions.",
+  "do": [
+   "Set every heading (h1–h6, display) in Literata Regular (Medium for h5–h6) and everything else in Inter.",
+   "Use one H1 per page and keep heading levels in order.",
+   "Use Body MD (16px) for running text on all devices.",
+   "Use tabular numbers in tables and counters."
+  ],
+  "dont": [
+   "Go below 12px for any text, or 14px for paragraphs.",
+   "Use more than three sizes in one component.",
+   "Use bold for whole paragraphs or all caps for emphasis.",
+   "Set Literata in bold, or use it for buttons, labels and body copy."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#typography"
+ },
+ {
+  "id": "spacing",
+  "name": "Spacing & grid",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "layout",
+   "grid",
+   "columns",
+   "gutter",
+   "margin"
+  ],
+  "description": "A 4px base unit. Spacing tokens are the only values used for padding, gaps and margins, so rhythm stays consistent across screens.",
+  "do": [
+   "Use spacing tokens for every gap, padding and margin.",
+   "Let content span whole columns.",
+   "Use more space between groups than inside them."
+  ],
+  "dont": [
+   "Use odd values like 13px or 22px.",
+   "Change gutters inside a page.",
+   "Fill every gap: white space is part of the design."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#spacing"
+ },
+ {
+  "id": "breakpoints",
+  "name": "Breakpoints & responsive",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "mobile",
+   "responsive",
+   "web",
+   "tablet"
+  ],
+  "description": "Five breakpoints and one rule: design mobile first, then add columns. Every component in this system works from 320px up.",
+  "do": [
+   "Start every layout at 375px, then widen.",
+   "Use min/max widths and auto-fit grids instead of fixed pixel layouts.",
+   "Test with long text and at 200% zoom."
+  ],
+  "dont": [
+   "Hide important content on mobile.",
+   "Rely on hover for anything essential.",
+   "Let anything scroll the page sideways."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#breakpoints"
+ },
+ {
+  "id": "radius",
+  "name": "Radius",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "corner",
+   "rounded"
+  ],
+  "description": "Eight corner radii. Smaller controls get smaller corners so nested shapes stay optically consistent.",
+  "do": [
+   "Use the token that matches the component size.",
+   "Reduce inner radius when nesting."
+  ],
+  "dont": [
+   "Mix sharp and rounded corners in one component.",
+   "Round only some corners unless the element is attached to an edge (sheets, tabs)."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#radius"
+ },
+ {
+  "id": "borders",
+  "name": "Borders & strokes",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "stroke",
+   "outline",
+   "border",
+   "width"
+  ],
+  "description": "Three widths and four colours. Borders separate and define; they should never compete with content.",
+  "do": [
+   "Use border/default for most containers.",
+   "Use border/input for form controls, always with a visible label."
+  ],
+  "dont": [
+   "Use borders and shadows together on the same card.",
+   "Remove focus outlines."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#borders"
+ },
+ {
+  "id": "elevation",
+  "name": "Elevation",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "shadow",
+   "depth",
+   "z-index"
+  ],
+  "description": "Six levels of shadow describe how far a surface floats above the page. In dark mode shadows deepen and surfaces lighten to keep depth visible.",
+  "do": [
+   "Raise elements only when they float over other content.",
+   "Use bg/surface-raised with shadows in dark mode."
+  ],
+  "dont": [
+   "Stack more than two elevated layers on one screen.",
+   "Use shadows as decoration on static cards."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#elevation"
+ },
+ {
+  "id": "iconography",
+  "name": "Iconography",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "icons",
+   "hugeicons",
+   "svg",
+   "fintech",
+   "filled",
+   "outline",
+   "solid",
+   "category",
+   "commerce",
+   "health",
+   "travel"
+  ],
+  "description": "Over 800 icons in 21 categories, from fintech to food. Every icon comes as an outline and a filled version drawn from the same path, so the pair always lines up.",
+  "do": [
+   "Pair icons with a label unless the meaning is universal (close, search, menu).",
+   "Use filled for the selected tab, saved item or active toggle.",
+   "Give icon-only buttons an aria-label and a tooltip."
+  ],
+  "dont": [
+   "Mix outline and filled in one toolbar unless it shows state.",
+   "Mix icon libraries or stroke weights.",
+   "Scale icons to sizes outside the four above."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#iconography"
+ },
+ {
+  "id": "logo",
+  "name": "Logo & app icon",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "brand",
+   "logo",
+   "mark",
+   "app",
+   "icon",
+   "ios",
+   "android",
+   "favicon",
+   "store"
+  ],
+  "description": "Mudra means a gesture of the hand, and in Sanskrit the bindu is the point every form grows from. The mark is a lowercase m whose middle stroke has become that point: two fingertips meeting.",
+  "do": [
+   "Use the ink mark on light surfaces and the paper mark on dark.",
+   "Keep the blue tile for the app icon and splash screen.",
+   "Export app icons from the 1024 master so every size matches."
+  ],
+  "dont": [
+   "Stretch, rotate or outline the mark.",
+   "Put the mark on busy photos without a tile.",
+   "Add a gradient, shadow or second colour.",
+   "Set मुद्रा in a different typeface from Noto Sans Devanagari."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#logo"
+ },
+ {
+  "id": "content-voice",
+  "name": "Content & voice",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "writing",
+   "copy",
+   "tone",
+   "words",
+   "microcopy",
+   "labels",
+   "errors"
+  ],
+  "description": "Words are part of the interface. Write like a helpful person at the counter: short, plain and kind.",
+  "do": [
+   "Read it aloud. If it sounds odd, rewrite it.",
+   "Put the most important word first."
+  ],
+  "dont": [
+   "Blame the person: “You entered a wrong value”.",
+   "Use “please” and “sorry” in every message."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#content-voice"
+ },
+ {
+  "id": "density",
+  "name": "Density",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "compact",
+   "comfortable",
+   "spacious",
+   "spacing",
+   "scale",
+   "rows"
+  ],
+  "description": "Three densities change spacing, never type size. Pick one per product; let people switch in tables.",
+  "do": [
+   "Default to comfortable on touch screens.",
+   "Keep a 44px touch target at every density."
+  ],
+  "dont": [
+   "Shrink text to fit more in.",
+   "Mix densities in one view."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#density"
+ },
+ {
+  "id": "haptics-sound",
+  "name": "Haptics & sound",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "vibration",
+   "feedback",
+   "taptic",
+   "audio",
+   "touch"
+  ],
+  "description": "Touch and sound confirm what the eye might miss. Use few, and always with something visible.",
+  "do": [
+   "Fire the haptic at the same moment as the visual change.",
+   "Respect silent mode and system settings."
+  ],
+  "dont": [
+   "Vibrate for every tap.",
+   "Use sound as the only signal."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#haptics-sound"
+ },
+ {
+  "id": "localisation",
+  "name": "Localisation & RTL",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "right",
+   "to",
+   "left",
+   "arabic",
+   "hebrew",
+   "translation",
+   "language",
+   "i18n",
+   "hindi",
+   "tamil"
+  ],
+  "description": "Layouts flip, words grow and numbers change shape. Build for it from the first screen.",
+  "do": [
+   "Use start and end, never left and right.",
+   "Set lang on every page and on any phrase in another language."
+  ],
+  "dont": [
+   "Put text inside pictures.",
+   "Build sentences from pieces. Word order changes."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#localisation"
+ },
+ {
+  "id": "layers",
+  "name": "Layers & states",
+  "section": "Foundations",
+  "group": "Foundations",
+  "keywords": [
+   "z-index",
+   "stacking",
+   "order",
+   "state",
+   "layer",
+   "hover",
+   "press",
+   "focus",
+   "overlay"
+  ],
+  "description": "A fixed order decides what sits on top. State layers show hover, focus and press the same way on every surface.",
+  "do": [
+   "Use the layer names in code, not raw numbers.",
+   "Show focus with a ring, so it differs from hover."
+  ],
+  "dont": [
+   "Write z-index: 9999.",
+   "Open a modal from a modal."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#layers"
+ },
+ {
+  "id": "motion",
+  "name": "Motion basics",
+  "section": "Foundations",
+  "group": "Motion",
+  "keywords": [
+   "animation",
+   "easing",
+   "duration",
+   "transition",
+   "stagger",
+   "micro",
+   "interaction",
+   "reduced",
+   "motion",
+   "gesture",
+   "choreography"
+  ],
+  "description": "Motion explains change: where something came from, where it went and what just happened. It is short, purposeful, built from tokens, and switches to simple fades when someone asks for reduced motion.",
+  "do": [
+   "Animate opacity and transform only; they stay smooth on cheap phones.",
+   "Make exits faster than entrances.",
+   "Let people interrupt any animation; a second tap wins.",
+   "Respect reduced motion everywhere."
+  ],
+  "dont": [
+   "Animate anything that happens on every keystroke.",
+   "Use durations over 500ms in product UI.",
+   "Bounce or spin things only for decoration.",
+   "Block input until an animation finishes."
+  ],
+  "accessibility": [
+   "prefers-reduced-motion: reduce swaps movement for fades (see above).",
+   "Nothing flashes more than three times per second.",
+   "Auto-moving content longer than 5 seconds has a pause control."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion"
+ },
+ {
+  "id": "motion-charts",
+  "name": "Chart motion",
+  "section": "Foundations",
+  "group": "Motion",
+  "keywords": [
+   "animation",
+   "bar",
+   "pie",
+   "donut",
+   "line",
+   "area",
+   "gauge",
+   "radar",
+   "heatmap",
+   "candlestick",
+   "race"
+  ],
+  "description": "18 ways for data to arrive. Motion here explains the shape of the data: bars grow from their axis, lines travel through time, slices share one whole.",
+  "do": [
+   "Animate a chart once, when it first scrolls into view.",
+   "Keep axes and labels still while marks move.",
+   "Start updates from the current value."
+  ],
+  "dont": [
+   "Delay the numbers. People should be able to read them straight away.",
+   "Replay on every tab switch.",
+   "Animate more than about 60 marks at once."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion-charts"
+ },
+ {
+  "id": "motion-lists",
+  "name": "List & layout motion",
+  "section": "Foundations",
+  "group": "Motion",
+  "keywords": [
+   "animation",
+   "stagger",
+   "reorder",
+   "flip",
+   "add",
+   "remove",
+   "grid",
+   "skeleton",
+   "swipe"
+  ],
+  "description": "How items arrive, leave, sort and grow. The same few moves cover feeds, tables, grids and boards.",
+  "do": [
+   "Cap a stagger at six items; show the rest at once.",
+   "Move the neighbours when one item leaves."
+  ],
+  "dont": [
+   "Stagger rows again while people scroll.",
+   "Let the whole list fade out to change one row."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion-lists"
+ },
+ {
+  "id": "motion-feedback",
+  "name": "Loaders & feedback",
+  "section": "Foundations",
+  "group": "Motion",
+  "keywords": [
+   "animation",
+   "spinner",
+   "loading",
+   "success",
+   "error",
+   "confetti",
+   "like",
+   "upload"
+  ],
+  "description": "Signals for waiting, success and failure. Loaders loop quietly; results play once and stop.",
+  "do": [
+   "Show the loader where the result will appear.",
+   "Keep a success moment under one second."
+  ],
+  "dont": [
+   "Use confetti for everyday actions.",
+   "Shake for anything except an error."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion-feedback"
+ },
+ {
+  "id": "motion-text",
+  "name": "Text & number motion",
+  "section": "Foundations",
+  "group": "Motion",
+  "keywords": [
+   "animation",
+   "typewriter",
+   "count",
+   "roll",
+   "odometer",
+   "shimmer",
+   "highlight"
+  ],
+  "description": "Movement for words and values. Use one per screen, on the thing that matters most.",
+  "do": [
+   "Roll balances when they change; count KPIs up on first view.",
+   "Keep line breaks fixed while text appears."
+  ],
+  "dont": [
+   "Animate paragraphs or labels.",
+   "Loop rotating words more than twice."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion-text"
+ },
+ {
+  "id": "motion-screens",
+  "name": "Screen & overlay motion",
+  "section": "Foundations",
+  "group": "Motion",
+  "keywords": [
+   "animation",
+   "page",
+   "transition",
+   "push",
+   "sheet",
+   "dialog",
+   "menu",
+   "toast",
+   "theme",
+   "shared",
+   "element"
+  ],
+  "description": "How screens, sheets and menus come and go. Direction tells people where they are: deeper is right, up is temporary.",
+  "do": [
+   "Let people interrupt: a tap during the animation reverses it.",
+   "Keep the exit about a third faster than the entrance."
+  ],
+  "dont": [
+   "Move both screens the full width.",
+   "Block taps until a transition ends."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#motion-screens"
+ },
+ {
+  "id": "components",
+  "name": "All components",
+  "section": "Components",
+  "group": "Overview",
+  "keywords": [
+   "catalog",
+   "gallery",
+   "index"
+  ],
+  "description": "Every component in the system, grouped by what it does. Each one has a Design tab with specs, states and mobile examples, and a Code tab with markup, props and tokens.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#components"
+ },
+ {
+  "id": "button",
+  "name": "Button",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "cta",
+   "action"
+  ],
+  "description": "Buttons start actions. Seven variants, four sizes, and every state from hover to loading. One primary button per view.",
+  "do": [
+   "Start labels with a verb: “Save changes”, “Add member”.",
+   "Use one primary button per view; pair it with outline or ghost.",
+   "Show a loading state when the action takes more than 300ms."
+  ],
+  "dont": [
+   "Use more than three buttons in a group.",
+   "Disable a submit button without saying why.",
+   "Use danger for anything that is not destructive."
+  ],
+  "accessibility": [
+   "Use a native <button>. Enter and Space activate it.",
+   "Loading sets aria-busy=\"true\" and keeps the label for screen readers.",
+   "Disabled buttons use disabled; if users need to know why, prefer aria-disabled with a tooltip.",
+   "Minimum hit area 44 × 44px on touch; XS and SM buttons get extra invisible padding on mobile."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#button"
+ },
+ {
+  "id": "icon-button",
+  "name": "Icon button",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "fab"
+  ],
+  "description": "A button with only an icon. For toolbars, compact rows and floating actions. Always has a label for assistive tech and a tooltip on hover.",
+  "do": [
+   "Use universally understood icons.",
+   "Add a tooltip and aria-label.",
+   "Use a FAB for the single most common action on mobile."
+  ],
+  "dont": [
+   "Use icon buttons for primary form submits.",
+   "Put more than one FAB on a screen."
+  ],
+  "accessibility": [
+   "aria-label is required.",
+   "Toggle icon buttons use aria-pressed."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#icon-button"
+ },
+ {
+  "id": "button-group",
+  "name": "Button group",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "split",
+   "toggle",
+   "group"
+  ],
+  "description": "Related buttons joined into one control: toggle groups for switching a view, and split buttons for a main action with alternatives.",
+  "do": [
+   "Group 2–5 related options.",
+   "Keep labels short and the same length where possible."
+  ],
+  "dont": [
+   "Mix primary and outline buttons in a group.",
+   "Use for navigation between pages; use Tabs."
+  ],
+  "accessibility": [
+   "Wrap in role=\"group\" with an aria-label.",
+   "Selected items set aria-pressed=\"true\"."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#button-group"
+ },
+ {
+  "id": "text-input",
+  "name": "Text input",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "textfield",
+   "input",
+   "form"
+  ],
+  "description": "Single-line text entry. Always with a visible label. Helper text explains, error text tells people how to fix it.",
+  "do": [
+   "Keep the label visible above the field at all times.",
+   "Validate on blur, then live once an error shows.",
+   "Size the field to the expected input length."
+  ],
+  "dont": [
+   "Use placeholder text as the label.",
+   "Show errors before someone has finished typing.",
+   "Disable paste."
+  ],
+  "accessibility": [
+   "Connect <label for> to the input id.",
+   "Helper and error text are linked with aria-describedby; errors set aria-invalid=\"true\".",
+   "Use 16px text on mobile so iOS does not zoom.",
+   "Set the right type, inputmode and autocomplete."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#text-input"
+ },
+ {
+  "id": "textarea",
+  "name": "Textarea",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "multiline"
+  ],
+  "description": "Multi-line text for comments, descriptions and messages. Resizes vertically and can show a character count.",
+  "do": [
+   "Show at least three lines by default.",
+   "Show a counter only when there is a limit."
+  ],
+  "dont": [
+   "Use for single-line answers.",
+   "Lock the size when content can be long."
+  ],
+  "accessibility": [
+   "Same labelling rules as Text input.",
+   "Announce limit reached with aria-live=\"polite\"."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#textarea"
+ },
+ {
+  "id": "search",
+  "name": "Search",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "find",
+   "query"
+  ],
+  "description": "A text field tuned for finding things: a leading search icon, a clear button and optional keyboard shortcut.",
+  "do": [
+   "Put search where people expect it: top of the page or list.",
+   "Show recent searches on focus when helpful."
+  ],
+  "dont": [
+   "Require pressing Enter when results can update live.",
+   "Hide the clear button when there is text."
+  ],
+  "accessibility": [
+   "Use type=\"search\" and role=\"searchbox\".",
+   "Suggestions use role=\"listbox\" with arrow-key navigation."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#search"
+ },
+ {
+  "id": "password",
+  "name": "Password",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "secret",
+   "login"
+  ],
+  "description": "A text field that hides its value, with a show/hide toggle and an optional strength meter.",
+  "do": [
+   "Let people reveal the password.",
+   "Show requirements up front, not after an error."
+  ],
+  "dont": [
+   "Block paste or password managers.",
+   "Explain which part of a login was wrong (email vs password)."
+  ],
+  "accessibility": [
+   "Use autocomplete=\"current-password\" or \"new-password\".",
+   "The reveal button toggles its aria-label."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#password"
+ },
+ {
+  "id": "otp",
+  "name": "OTP input",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "verification",
+   "code",
+   "pin"
+  ],
+  "description": "A row of single-digit boxes for one-time codes. Typing moves forward, Backspace moves back, and paste fills every box.",
+  "do": [
+   "Auto-submit when the last digit is entered.",
+   "Support paste and SMS autofill."
+  ],
+  "dont": [
+   "Clear the code on error; let people fix one digit.",
+   "Use for codes longer than 8 characters."
+  ],
+  "accessibility": [
+   "Use autocomplete=\"one-time-code\" and inputmode=\"numeric\".",
+   "Each box has an aria-label like “Digit 3 of 6”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#otp"
+ },
+ {
+  "id": "number-stepper",
+  "name": "Number stepper",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "quantity",
+   "counter"
+  ],
+  "description": "A number field with minus and plus buttons, for small quantities where tapping beats typing.",
+  "do": [
+   "Set sensible min and max and disable the button at each end.",
+   "Allow typing too."
+  ],
+  "dont": [
+   "Use for large ranges; use a slider or input."
+  ],
+  "accessibility": [
+   "Use role=\"spinbutton\" with aria-valuemin/max/now; arrow keys change the value."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#number-stepper"
+ },
+ {
+  "id": "select",
+  "name": "Select",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "dropdown",
+   "picker",
+   "option"
+  ],
+  "description": "Pick one option from a list. Opens a menu of choices with the current one ticked.",
+  "do": [
+   "Order options logically (alphabetical, frequency or size).",
+   "Show a sensible default when there is one."
+  ],
+  "dont": [
+   "Use for actions; use a Dropdown menu.",
+   "Hide critical options in a select."
+  ],
+  "accessibility": [
+   "Trigger uses aria-haspopup=\"listbox\" and aria-expanded.",
+   "Arrow keys move, Enter selects, Esc closes, typing jumps to a match."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#select"
+ },
+ {
+  "id": "combobox",
+  "name": "Combobox",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "autocomplete",
+   "typeahead",
+   "multi",
+   "select"
+  ],
+  "description": "A select you can type into. Filters long lists as you type and can allow several selections as tags.",
+  "do": [
+   "Highlight the matching part of each result.",
+   "Show an empty state when nothing matches."
+  ],
+  "dont": [
+   "Auto-select the first match on blur."
+  ],
+  "accessibility": [
+   "Input has role=\"combobox\", aria-expanded, aria-controls and aria-activedescendant."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#combobox"
+ },
+ {
+  "id": "checkbox",
+  "name": "Checkbox",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "tick",
+   "check",
+   "multi"
+  ],
+  "description": "Turn an option on or off, or choose several from a list. Supports an indeterminate state for “some selected”.",
+  "do": [
+   "Use for independent choices and multi-select lists.",
+   "Make the whole label clickable.",
+   "Use a single checkbox for consent."
+  ],
+  "dont": [
+   "Use for mutually exclusive options; use Radio.",
+   "Use for instant on/off settings; use Toggle."
+  ],
+  "accessibility": [
+   "Native input type=\"checkbox\"; Space toggles.",
+   "Group with <fieldset> and <legend>.",
+   "Indeterminate is set via script and announced as “mixed”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#checkbox"
+ },
+ {
+  "id": "radio",
+  "name": "Radio",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "option",
+   "single",
+   "choice"
+  ],
+  "description": "Choose exactly one option from a small set. All options stay visible.",
+  "do": [
+   "Pre-select the most common or safest option.",
+   "Stack vertically for easier scanning."
+  ],
+  "dont": [
+   "Use a single radio on its own.",
+   "Use for more than 6 options; use Select."
+  ],
+  "accessibility": [
+   "Group in a fieldset; arrow keys move between options."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#radio"
+ },
+ {
+  "id": "toggle",
+  "name": "Toggle",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "switch",
+   "on",
+   "off"
+  ],
+  "description": "A switch for settings that take effect immediately, like turning on notifications.",
+  "do": [
+   "Use for on/off settings that apply instantly.",
+   "Keep the label stable; do not change it to “On”/“Off”."
+  ],
+  "dont": [
+   "Use in forms that need a Save button; use a checkbox."
+  ],
+  "accessibility": [
+   "Use role=\"switch\" with aria-checked."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#toggle"
+ },
+ {
+  "id": "slider",
+  "name": "Slider",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "range"
+  ],
+  "description": "Pick a value from a range by dragging. Good for volume, price filters and anything where the exact number matters less than the feel.",
+  "do": [
+   "Show the current value.",
+   "Pair with an input when exact values matter."
+  ],
+  "dont": [
+   "Use for fewer than 5 steps; use a segmented control."
+  ],
+  "accessibility": [
+   "Native range input; arrow keys step, Page Up/Down jump.",
+   "Use aria-valuetext for formatted values like “$4,000”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#slider"
+ },
+ {
+  "id": "file-upload",
+  "name": "File upload",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "dropzone",
+   "attach"
+  ],
+  "description": "Drop or browse for files. Shows progress for each file and clear errors when a file is rejected.",
+  "do": [
+   "State file types and size limits before upload.",
+   "Show progress per file and allow cancelling."
+  ],
+  "dont": [
+   "Only support drag and drop; always offer browse."
+  ],
+  "accessibility": [
+   "The dropzone is a labelled button that opens the native picker.",
+   "Announce upload completion with a live region."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#file-upload"
+ },
+ {
+  "id": "date-picker",
+  "name": "Date picker",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "calendar",
+   "date",
+   "range"
+  ],
+  "description": "Choose a date or a range from a calendar. People can also type the date directly.",
+  "do": [
+   "Allow typing as well as picking.",
+   "Show the expected format in the placeholder.",
+   "Disable dates that can’t be chosen and say why."
+  ],
+  "dont": [
+   "Use a calendar for birth dates; three inputs are faster."
+  ],
+  "accessibility": [
+   "Calendar grid uses role=\"grid\"; arrow keys move by day, Page Up/Down by month.",
+   "Each day has a full label like “Thursday 24 December 2026”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#date-picker"
+ },
+ {
+  "id": "time-picker",
+  "name": "Time picker",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "clock",
+   "hour"
+  ],
+  "description": "Choose a time from scrolling columns for hours, minutes and AM/PM, or type it.",
+  "do": [
+   "Use the 12- or 24-hour format of the person’s locale.",
+   "Step minutes by 5 or 15 for scheduling."
+  ],
+  "dont": [
+   "Force scrolling when typing is faster."
+  ],
+  "accessibility": [
+   "Each column is a listbox; arrow keys move, Tab moves between columns."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#time-picker"
+ },
+ {
+  "id": "form-field",
+  "name": "Form field",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "label",
+   "helper",
+   "error",
+   "validation",
+   "form",
+   "layout"
+  ],
+  "description": "The wrapper every input sits in: label, optional or required marker, the control, helper text and error text. Plus the layout rules for whole forms.",
+  "do": [
+   "Mark the less common case: if most fields are required, mark optional ones.",
+   "Write errors that say how to fix the problem.",
+   "Group related fields with a heading."
+  ],
+  "dont": [
+   "Use multi-column forms on mobile.",
+   "Put labels inside fields."
+  ],
+  "accessibility": [
+   "Required fields set aria-required; the asterisk is explained once at the top of long forms.",
+   "Errors are linked with aria-describedby and the first one receives focus on submit."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#form-field"
+ },
+ {
+  "id": "rating",
+  "name": "Rating",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "stars",
+   "review",
+   "score",
+   "feedback",
+   "nps",
+   "emoji"
+  ],
+  "description": "Lets people score something, or shows an average score. Tap a star to rate; tap it again to clear.",
+  "do": [
+   "Show the number of ratings beside an average.",
+   "Let people change or clear a score."
+  ],
+  "dont": [
+   "Ask for a rating before the person has finished the task.",
+   "Use half stars for input on touch."
+  ],
+  "accessibility": [
+   "Arrow keys move between stars; Space selects.",
+   "Read-only ratings are one image with the label “4.5 out of 5”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#rating"
+ },
+ {
+  "id": "range-slider",
+  "name": "Range slider",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "min",
+   "max",
+   "price",
+   "dual",
+   "vertical",
+   "equaliser"
+  ],
+  "description": "Two handles that set a minimum and a maximum. Use it for price, time and size filters.",
+  "do": [
+   "Show both values as text while people drag.",
+   "Pair it with two inputs when exact numbers matter."
+  ],
+  "dont": [
+   "Let the handles cross over.",
+   "Use it for a range wider than about 100 steps without inputs."
+  ],
+  "accessibility": [
+   "Each handle is its own slider with its own label.",
+   "Arrow keys move one step, Page Up and Down move ten."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#range-slider"
+ },
+ {
+  "id": "color-picker",
+  "name": "Color picker",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "colour",
+   "swatch",
+   "hex",
+   "palette",
+   "brand"
+  ],
+  "description": "Choose a colour from swatches, a spectrum or a hex value. The contrast check tells people whether text will be readable.",
+  "do": [
+   "Offer brand swatches first, the spectrum second.",
+   "Accept pasted hex values with or without #."
+  ],
+  "dont": [
+   "Name a colour by hue alone. Give the hex or a token name.",
+   "Open the full picker when eight swatches are enough."
+  ],
+  "accessibility": [
+   "Arrow keys move the spectrum handle by 1%.",
+   "Swatches are radio buttons with the hex as their label."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#color-picker"
+ },
+ {
+  "id": "phone-input",
+  "name": "Phone input",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "mobile",
+   "country",
+   "code",
+   "dial",
+   "tel",
+   "number"
+  ],
+  "description": "A number field with a country code. It formats as people type and keeps the code out of the number.",
+  "do": [
+   "Guess the country from the locale and let people change it.",
+   "Use the number keypad on phones."
+  ],
+  "dont": [
+   "Reject spaces, brackets or a leading zero.",
+   "Use a flag as the only sign of the country."
+  ],
+  "accessibility": [
+   "The country button says the country and code together.",
+   "Set autocomplete to tel-national."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#phone-input"
+ },
+ {
+  "id": "mentions",
+  "name": "Mentions",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "at",
+   "tag",
+   "people",
+   "hashtag",
+   "comment",
+   "autocomplete"
+  ],
+  "description": "Type @ to tag a person, or # for a topic, without leaving the text field.",
+  "do": [
+   "Put recent and relevant people first.",
+   "Mark a mention of the reader in a stronger tint."
+  ],
+  "dont": [
+   "Notify anyone until the comment is sent.",
+   "Show more than six people at a time."
+  ],
+  "accessibility": [
+   "The field is a combobox; arrow keys move through people and Enter picks.",
+   "Deleting into a mention removes it whole."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#mentions"
+ },
+ {
+  "id": "cascader",
+  "name": "Cascader",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "nested",
+   "tree",
+   "select",
+   "multi",
+   "level",
+   "location",
+   "category"
+  ],
+  "description": "Pick from a hierarchy one level at a time: country, state, city; or category, type, product.",
+  "do": [
+   "Show the full path once something is picked.",
+   "On phones, show one level per screen with a back button."
+  ],
+  "dont": [
+   "Go beyond three levels.",
+   "Close it before the last level is chosen."
+  ],
+  "accessibility": [
+   "Left and Right arrows move between levels, Up and Down within one.",
+   "Announce the level when focus enters it."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#cascader"
+ },
+ {
+  "id": "transfer",
+  "name": "Transfer list",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "dual",
+   "list",
+   "shuttle",
+   "assign",
+   "move",
+   "columns"
+  ],
+  "description": "Move items between two lists: columns to show, members to add, permissions to grant.",
+  "do": [
+   "Show the count in both headers.",
+   "Turn it into one list with toggles on phones."
+  ],
+  "dont": [
+   "Use it for fewer than six items. Checkboxes are simpler."
+  ],
+  "accessibility": [
+   "Move buttons say what they do: “Add selected”.",
+   "After a move, focus stays on the button and the new counts are announced."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#transfer"
+ },
+ {
+  "id": "inline-edit",
+  "name": "Inline edit",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "editable",
+   "text",
+   "rename",
+   "click",
+   "to",
+   "edit"
+  ],
+  "description": "Text that turns into a field when people click it. Best for titles, names and single values.",
+  "do": [
+   "Save on Enter or when focus leaves; cancel on Escape.",
+   "Keep the text in the same place when it becomes a field."
+  ],
+  "dont": [
+   "Use it for long forms or anything that needs a review."
+  ],
+  "accessibility": [
+   "The text is a button that says what it edits.",
+   "Focus returns to the text after saving."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#inline-edit"
+ },
+ {
+  "id": "rich-text",
+  "name": "Rich text editor",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "wysiwyg",
+   "format",
+   "bold",
+   "markdown",
+   "toolbar"
+  ],
+  "description": "A text area with formatting for comments, notes and long descriptions.",
+  "do": [
+   "Offer only the formats your content needs.",
+   "Support paste from documents and clean the styles."
+  ],
+  "dont": [
+   "Let people choose fonts and colours in product content.",
+   "Hide the toolbar until text is selected on touch."
+  ],
+  "accessibility": [
+   "The toolbar is one tab stop; arrow keys move inside it.",
+   "Buttons report pressed when the selection already has that format."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#rich-text"
+ },
+ {
+  "id": "signature",
+  "name": "Signature pad",
+  "section": "Components",
+  "group": "Forms",
+  "keywords": [
+   "sign",
+   "draw",
+   "canvas",
+   "consent",
+   "ink"
+  ],
+  "description": "Sign with a finger, pen or mouse. Offer typing as an equal alternative.",
+  "do": [
+   "Say what the person is agreeing to, right above the pad.",
+   "Keep the drawing when the phone rotates."
+  ],
+  "dont": [
+   "Accept an empty or one-dot signature.",
+   "Make drawing the only way to sign."
+  ],
+  "accessibility": [
+   "Typing a name is always available and has the same legal text.",
+   "The Clear button has a 44px target."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#signature"
+ },
+ {
+  "id": "badge",
+  "name": "Badge",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "status",
+   "label",
+   "count",
+   "dot"
+  ],
+  "description": "Small labels for status and counts. Badges are read-only; for removable or clickable labels use Tag or Chip.",
+  "do": [
+   "Use one or two words.",
+   "Use status tones consistently: green = done, amber = waiting, red = problem."
+  ],
+  "dont": [
+   "Make badges clickable.",
+   "Use more than one badge per item when one will do."
+  ],
+  "accessibility": [
+   "Counts on icons need the number in the button’s label, e.g. “Notifications, 3 unread”.",
+   "Never rely on dot colour alone: include text."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#badge"
+ },
+ {
+  "id": "tag",
+  "name": "Tag",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "label",
+   "removable"
+  ],
+  "description": "Labels that categorise content and can be removed. Used for filters, keywords and multi-select values.",
+  "do": [
+   "Keep tag text short and in sentence case.",
+   "Offer “Clear all” when there are three or more."
+  ],
+  "dont": [
+   "Use tags as buttons; use Chip."
+  ],
+  "accessibility": [
+   "The remove button has an aria-label naming the tag.",
+   "After removal, move focus to the next tag or the input."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#tag"
+ },
+ {
+  "id": "chip",
+  "name": "Chip",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "filter",
+   "choice",
+   "pill"
+  ],
+  "description": "Interactive pills for filtering and quick choices. They toggle on and off.",
+  "do": [
+   "Use for filters that apply instantly.",
+   "Let the row scroll sideways on mobile."
+  ],
+  "dont": [
+   "Use chips for primary actions."
+  ],
+  "accessibility": [
+   "Toggle chips are buttons with aria-pressed."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#chip"
+ },
+ {
+  "id": "avatar",
+  "name": "Avatar",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "profile",
+   "user",
+   "photo",
+   "initials",
+   "presence"
+  ],
+  "description": "A person or organisation, shown as a photo, initials or icon, with an optional presence dot.",
+  "do": [
+   "Fall back to initials, then a generic icon.",
+   "Use square avatars for organisations and teams."
+  ],
+  "dont": [
+   "Show presence where it isn’t accurate in real time."
+  ],
+  "accessibility": [
+   "Photo avatars need alt text with the person’s name; decorative ones next to the name use empty alt."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#avatar"
+ },
+ {
+  "id": "avatar-group",
+  "name": "Avatar group",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "stack",
+   "facepile"
+  ],
+  "description": "Overlapping avatars to show who is involved, with a “+N” for the rest.",
+  "do": [
+   "Show at most 5, then +N.",
+   "Reveal the full list on click or hover."
+  ],
+  "dont": [
+   "Mix sizes in one group."
+  ],
+  "accessibility": [
+   "Group has a label like “7 collaborators” and the +N opens the full list."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#avatar-group"
+ },
+ {
+  "id": "card",
+  "name": "Card",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "slot",
+   "container",
+   "tile"
+  ],
+  "description": "One component, endless layouts. The Card is a shell with four slots: Media, Header, Body and Footer. Drop any approved content into a slot instead of building a new card.",
+  "do": [
+   "Use one Card component and fill its slots.",
+   "Make the whole card clickable when it leads to one place, and keep inner buttons separate.",
+   "Keep cards in a grid the same height per row."
+  ],
+  "dont": [
+   "Detach the card to add content; add a slot fill instead.",
+   "Nest cards inside cards.",
+   "Use both a border and a heavy shadow."
+  ],
+  "accessibility": [
+   "Clickable cards wrap the title in a link and stretch its hit area; inner buttons stay separately focusable.",
+   "Selected cards set aria-selected or use a radio inside."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#card"
+ },
+ {
+  "id": "list",
+  "name": "List",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "rows",
+   "items"
+  ],
+  "description": "Rows of related items. Each row has optional leading media, a title and description, and trailing meta or actions.",
+  "do": [
+   "Keep one primary action per row.",
+   "Use dividers for dense lists, spacing for relaxed ones."
+  ],
+  "dont": [
+   "Put more than two lines of text in a row."
+  ],
+  "accessibility": [
+   "Use <ul>/<li>; selectable lists use role=\"listbox\"."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#list"
+ },
+ {
+  "id": "accordion",
+  "name": "Accordion",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "collapse",
+   "expand",
+   "faq",
+   "disclosure"
+  ],
+  "description": "Stacked sections that expand to reveal content. Good for FAQs and long settings pages.",
+  "do": [
+   "Write headers that tell people what’s inside.",
+   "Let several sections stay open at once unless space is tight."
+  ],
+  "dont": [
+   "Hide content people need to compare side by side."
+  ],
+  "accessibility": [
+   "Built on <details>/<summary>, or buttons with aria-expanded and aria-controls."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#accordion"
+ },
+ {
+  "id": "divider",
+  "name": "Divider",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "separator",
+   "hr",
+   "line"
+  ],
+  "description": "A thin line that separates content into groups.",
+  "do": [
+   "Prefer space over lines; add a divider only when space alone isn’t enough."
+  ],
+  "dont": [
+   "Put dividers between every list item in a relaxed layout."
+  ],
+  "accessibility": [
+   "Semantic separators use <hr> or role=\"separator\"; decorative ones are hidden."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#divider"
+ },
+ {
+  "id": "tooltip",
+  "name": "Tooltip",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "hint",
+   "hover"
+  ],
+  "description": "A short label that appears on hover or focus. For extra hints, never essential information.",
+  "do": [
+   "Use for icon-button labels and keyboard shortcuts.",
+   "Show after a short delay (~300ms) and hide on Esc."
+  ],
+  "dont": [
+   "Put links or buttons in a tooltip; use Popover.",
+   "Rely on tooltips on touch devices."
+  ],
+  "accessibility": [
+   "Linked with aria-describedby; shows on focus as well as hover."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#tooltip"
+ },
+ {
+  "id": "popover",
+  "name": "Popover",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "flyout",
+   "bubble"
+  ],
+  "description": "A small floating panel anchored to a trigger. Unlike a tooltip it can hold actions and stays open until dismissed.",
+  "do": [
+   "Keep content short and focused on one thing.",
+   "Close on outside click and Esc."
+  ],
+  "dont": [
+   "Put long forms in a popover; use a Modal or Drawer."
+  ],
+  "accessibility": [
+   "Trigger has aria-expanded and aria-controls; focus moves into the popover and returns on close."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#popover"
+ },
+ {
+  "id": "kbd",
+  "name": "Keyboard shortcut",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "kbd",
+   "key",
+   "hotkey"
+  ],
+  "description": "Shows a key or key combination, in menus, tooltips and help pages.",
+  "do": [
+   "Show the platform’s modifier (⌘ on Mac, Ctrl elsewhere)."
+  ],
+  "dont": [
+   "List shortcuts that don’t exist on touch devices without an alternative."
+  ],
+  "accessibility": [
+   "Use <kbd>; screen readers read the key names."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#kbd"
+ },
+ {
+  "id": "tree",
+  "name": "Tree",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "folder",
+   "hierarchy",
+   "nested",
+   "file",
+   "explorer"
+  ],
+  "description": "Shows nested items that open and close, such as folders, categories or a page outline.",
+  "do": [
+   "Open to the selected item on first load.",
+   "Remember what people opened."
+  ],
+  "dont": [
+   "Go deeper than about five levels.",
+   "Use a tree when a flat list with search would do."
+  ],
+  "accessibility": [
+   "Right opens a branch, Left closes it, Up and Down move.",
+   "A parent with some children checked is mixed."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#tree"
+ },
+ {
+  "id": "timeline",
+  "name": "Timeline",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "history",
+   "activity",
+   "events",
+   "order",
+   "tracking",
+   "steps"
+  ],
+  "description": "Events in order, newest first for history or oldest first for progress.",
+  "do": [
+   "Give every event a time.",
+   "Group events by day when there are more than ten."
+  ],
+  "dont": [
+   "Use it for steps people still have to do. That is a stepper."
+  ],
+  "accessibility": [
+   "It is an ordered list, so position is announced.",
+   "Status is in the text, not only in the dot colour."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#timeline"
+ },
+ {
+  "id": "statistic",
+  "name": "Statistic",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "kpi",
+   "metric",
+   "number",
+   "stat",
+   "tile",
+   "countdown"
+  ],
+  "description": "One important number with its label and its change. Group two to four across the top of a page.",
+  "do": [
+   "Say what the change is compared with.",
+   "Use tabular figures so numbers line up."
+  ],
+  "dont": [
+   "Colour a change green only because it went up. Refunds going up is bad.",
+   "Show more than four stats in a row."
+  ],
+  "accessibility": [
+   "The label comes before the value in the reading order.",
+   "Say “up 12.4%”, not only an arrow."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#statistic"
+ },
+ {
+  "id": "descriptions",
+  "name": "Descriptions",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "key",
+   "value",
+   "details",
+   "definition",
+   "list",
+   "summary"
+  ],
+  "description": "Label and value pairs for one thing: an order, a person, a payment.",
+  "do": [
+   "Put the most used facts first.",
+   "Let people copy long values such as IDs."
+  ],
+  "dont": [
+   "Use a table for one record.",
+   "Leave blanks. Write “Not set”."
+  ],
+  "accessibility": [
+   "It uses a real definition list."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#descriptions"
+ },
+ {
+  "id": "carousel",
+  "name": "Carousel",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "slider",
+   "swipe",
+   "gallery",
+   "pager",
+   "hero",
+   "page",
+   "control",
+   "dots"
+  ],
+  "description": "A row of slides people swipe or step through. It uses native scrolling, so touch feels right.",
+  "do": [
+   "Show part of the next slide so people know there is more.",
+   "Keep it to six slides."
+  ],
+  "dont": [
+   "Move by itself. If it must, give it a pause button.",
+   "Hide anything important after the first slide."
+  ],
+  "accessibility": [
+   "Previous and Next are real buttons.",
+   "Dots say “Slide 2” and mark the current one."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#carousel"
+ },
+ {
+  "id": "image-gallery",
+  "name": "Image gallery",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "lightbox",
+   "photo",
+   "zoom",
+   "preview",
+   "grid",
+   "viewer"
+  ],
+  "description": "A grid of pictures that opens into a full-screen viewer with next, previous and close.",
+  "do": [
+   "Reserve the space before pictures load.",
+   "Let people swipe and pinch in the viewer."
+  ],
+  "dont": [
+   "Crop faces or product edges in the grid.",
+   "Open pictures in a new tab."
+  ],
+  "accessibility": [
+   "Every picture has alt text.",
+   "Escape closes the viewer and focus returns to the picture."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#image-gallery"
+ },
+ {
+  "id": "calendar",
+  "name": "Calendar",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "month",
+   "schedule",
+   "events",
+   "agenda",
+   "planner"
+  ],
+  "description": "A month view for events. For choosing a date in a form, use the date picker.",
+  "do": [
+   "Switch to the agenda on phones.",
+   "Show two events per day, then “+3 more”."
+  ],
+  "dont": [
+   "Use colour alone to tell calendars apart."
+  ],
+  "accessibility": [
+   "The month is a grid; arrow keys move by day.",
+   "Each event says its name, day and time."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#calendar"
+ },
+ {
+  "id": "qr-code",
+  "name": "QR code",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "scan",
+   "barcode",
+   "share",
+   "link",
+   "pay",
+   "ticket"
+  ],
+  "description": "A code people scan to open a link, pay or check in. Always give the same thing as a link or number.",
+  "do": [
+   "Test with an old phone in poor light.",
+   "Say what will happen: “Scan to pay ₹480”."
+  ],
+  "dont": [
+   "Invert the colours.",
+   "Put a code on a phone screen without a button that does the same."
+  ],
+  "accessibility": [
+   "The code has alt text that names its destination."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#qr-code"
+ },
+ {
+  "id": "kanban",
+  "name": "Kanban board",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "board",
+   "drag",
+   "cards",
+   "columns",
+   "trello",
+   "tasks"
+  ],
+  "description": "Work in columns. Drag a card, or use its menu to move it.",
+  "do": [
+   "Show a count and a limit on each column.",
+   "Scroll columns sideways on phones, one at a time."
+  ],
+  "dont": [
+   "Rely on dragging alone.",
+   "Put more than three facts on a card."
+  ],
+  "accessibility": [
+   "Left and Right arrows move the focused card.",
+   "Announce “Moved to Doing, position 1”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#kanban"
+ },
+ {
+  "id": "masonry",
+  "name": "Masonry",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "pinterest",
+   "grid",
+   "staggered",
+   "uneven",
+   "tiles"
+  ],
+  "description": "A grid for tiles of different heights, with no gaps between rows.",
+  "do": [
+   "Use it when pictures must keep their shape.",
+   "Set each tile’s height before its picture loads."
+  ],
+  "dont": [
+   "Use it for content with an order that matters.",
+   "Mix it with rows of equal cards."
+  ],
+  "accessibility": [
+   "Tab order runs down each column, so keep items independent."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#masonry"
+ },
+ {
+  "id": "comments",
+  "name": "Comment thread",
+  "section": "Components",
+  "group": "Data display",
+  "keywords": [
+   "reply",
+   "discussion",
+   "chat",
+   "like",
+   "conversation"
+  ],
+  "description": "Comments with replies, reactions and a composer. One level of nesting keeps it readable.",
+  "do": [
+   "Put newest last in a conversation.",
+   "Keep a draft if people leave."
+  ],
+  "dont": [
+   "Nest deeper than one level.",
+   "Delete a comment that has replies. Show “Comment removed”."
+  ],
+  "accessibility": [
+   "Each comment is an article labelled with its author.",
+   "Like buttons report their pressed state and count."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#comments"
+ },
+ {
+  "id": "data-table",
+  "name": "Data table · sticky column",
+  "section": "Components",
+  "group": "Tables",
+  "keywords": [
+   "grid",
+   "horizontal",
+   "scroll",
+   "sticky",
+   "sort",
+   "select"
+  ],
+  "description": "For wide data. The table scrolls sideways while the first column (the row’s identity) stays pinned, and the header stays pinned when scrolling down. Sort, select, search and paginate.",
+  "do": [
+   "Pin the column people use to identify a row.",
+   "Right-align numbers and use tabular figures.",
+   "Keep the header visible while scrolling."
+  ],
+  "dont": [
+   "Pin more than one or two columns.",
+   "Truncate the identifying column.",
+   "Use zebra stripes and borders together."
+  ],
+  "accessibility": [
+   "Use real <table> markup with <th scope>.",
+   "Sortable headers are buttons and set aria-sort.",
+   "The scroll area is focusable (tabindex=\"0\") with a label so keyboard users can scroll it."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#data-table"
+ },
+ {
+  "id": "comparison-table",
+  "name": "Comparison table",
+  "section": "Components",
+  "group": "Tables",
+  "keywords": [
+   "pricing",
+   "plans",
+   "static",
+   "compare"
+  ],
+  "description": "A static table that compares a fixed set of options side by side, such as plans or products. Groups features, highlights the recommended column, and uses ticks and dashes rather than colour alone.",
+  "do": [
+   "Keep it to 2–4 columns.",
+   "Highlight one recommended option.",
+   "Group features under short headings."
+  ],
+  "dont": [
+   "Make it sortable or paginated; it is a static comparison.",
+   "Use a red cross for “not included”; a dash is calmer."
+  ],
+  "accessibility": [
+   "Ticks and dashes include hidden text (“Included”, “Not included”).",
+   "Column headers are <th scope=\"col\">; feature names are <th scope=\"row\">."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#comparison-table"
+ },
+ {
+  "id": "alert",
+  "name": "Alert",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "inline",
+   "message",
+   "callout"
+  ],
+  "description": "Inline messages about the current page or section. They stay until the situation changes or someone dismisses them.",
+  "do": [
+   "Lead with what happened, then what to do.",
+   "Place it next to the content it’s about."
+  ],
+  "dont": [
+   "Stack several alerts; combine them.",
+   "Use alerts for success after a quick action; use a Toast."
+  ],
+  "accessibility": [
+   "Errors use role=\"alert\"; others use role=\"status\".",
+   "Icon + title carry the meaning, not colour."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#alert"
+ },
+ {
+  "id": "toast",
+  "name": "Toast",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "snackbar",
+   "notification"
+  ],
+  "description": "Brief, non-blocking confirmation that appears in a corner and leaves on its own after a few seconds.",
+  "do": [
+   "Keep to one line where possible.",
+   "Offer Undo for destructive actions instead of a confirm dialog.",
+   "Show for 4–6 seconds; pause on hover."
+  ],
+  "dont": [
+   "Put critical information or errors that need action in a toast.",
+   "Show more than three at once."
+  ],
+  "accessibility": [
+   "Toast region uses aria-live=\"polite\".",
+   "Actions in toasts are also reachable another way, as toasts disappear."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#toast"
+ },
+ {
+  "id": "banner",
+  "name": "Announcement bar",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "banner",
+   "system",
+   "bar",
+   "global"
+  ],
+  "description": "A full-width bar at the top of the app for system-wide messages. For promotional banners with illustrations, see Illustrations & banners.",
+  "do": [
+   "Show one at a time.",
+   "Let people dismiss it and remember that choice."
+  ],
+  "dont": [
+   "Use for messages about one page section; use an Alert."
+  ],
+  "accessibility": [
+   "Placed before the main nav in DOM order, as a labelled region."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#banner"
+ },
+ {
+  "id": "progress-bar",
+  "name": "Progress bar",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "loading",
+   "linear"
+  ],
+  "description": "Shows how far along a task is. Determinate when you know the percentage, indeterminate when you don’t.",
+  "do": [
+   "Use for anything over 2 seconds.",
+   "Label what is progressing."
+  ],
+  "dont": [
+   "Let it go backwards.",
+   "Show an indeterminate bar for over a minute without explanation."
+  ],
+  "accessibility": [
+   "Use role=\"progressbar\" with aria-valuenow; indeterminate omits it."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#progress-bar"
+ },
+ {
+  "id": "progress-circle",
+  "name": "Progress circle",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "ring",
+   "radial"
+  ],
+  "description": "Circular progress for compact spaces: dashboards, avatars, upload buttons.",
+  "do": [
+   "Show the number inside when there is room."
+  ],
+  "dont": [
+   "Use for long linear tasks; use a bar."
+  ],
+  "accessibility": [
+   "Same as Progress bar."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#progress-circle"
+ },
+ {
+  "id": "spinner",
+  "name": "Spinner",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "loader",
+   "loading"
+  ],
+  "description": "An indeterminate loading indicator for short waits inside a component.",
+  "do": [
+   "Use for waits under ~3 seconds.",
+   "Show after 300ms to avoid flicker."
+  ],
+  "dont": [
+   "Use a full-page spinner when you can show a skeleton."
+  ],
+  "accessibility": [
+   "Wrap in role=\"status\" with hidden text like “Loading”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#spinner"
+ },
+ {
+  "id": "skeleton",
+  "name": "Skeleton",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "placeholder",
+   "shimmer",
+   "loading"
+  ],
+  "description": "Grey placeholder shapes that mirror the layout while content loads. They make waiting feel shorter and prevent layout shift.",
+  "do": [
+   "Match the real layout closely.",
+   "Replace all skeletons at once when data arrives."
+  ],
+  "dont": [
+   "Skeleton things that load instantly.",
+   "Animate skeletons under reduced motion."
+  ],
+  "accessibility": [
+   "Container sets aria-busy=\"true\"; skeleton shapes are hidden from assistive tech."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#skeleton"
+ },
+ {
+  "id": "empty-state",
+  "name": "Empty state",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "zero",
+   "blank",
+   "no",
+   "data",
+   "no",
+   "results",
+   "first",
+   "use"
+  ],
+  "description": "What people see when there is nothing to show yet. Say why it’s empty and give the next step: one action, two side by side, or none when nothing is needed.",
+  "do": [
+   "Say what will appear here and how to add it.",
+   "Use two actions when there are two real ways to start (create or import).",
+   "Use no action when the empty state is good news."
+  ],
+  "dont": [
+   "Show a blank page or just “No data”.",
+   "Use more than two buttons; use a template list instead.",
+   "Use sad or blaming illustrations for errors people caused."
+  ],
+  "accessibility": [
+   "Illustrations are decorative (aria-hidden); the heading carries the message.",
+   "When results empty out after a search, announce “No matches” politely."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#empty-state"
+ },
+ {
+  "id": "error-page",
+  "name": "Error pages",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "404",
+   "500",
+   "offline"
+  ],
+  "description": "Full-page states for broken links, server errors and lost connection. Calm, honest, with a way out.",
+  "do": [
+   "Explain in plain words and offer a next step.",
+   "Keep navigation available."
+  ],
+  "dont": [
+   "Show stack traces or blame the user."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#error-page"
+ },
+ {
+  "id": "result",
+  "name": "Result",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "success",
+   "failure",
+   "outcome",
+   "confirmation",
+   "page",
+   "status"
+  ],
+  "description": "Closes a task by saying what happened and what to do next.",
+  "do": [
+   "Say where the money, file or message is now.",
+   "Give one next step."
+  ],
+  "dont": [
+   "Blame the person.",
+   "Show an error code as the headline."
+  ],
+  "accessibility": [
+   "Move focus to the heading when the result appears."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#result"
+ },
+ {
+  "id": "popconfirm",
+  "name": "Popconfirm",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "confirm",
+   "delete",
+   "popover",
+   "are",
+   "you",
+   "sure"
+  ],
+  "description": "A small confirmation beside the button that asked for it. Lighter than a modal.",
+  "do": [
+   "Use verbs on both buttons: Keep, Delete.",
+   "Point the arrow at the button that opened it."
+  ],
+  "dont": [
+   "Write “Are you sure?”.",
+   "Use it on phones for anything large. Use a sheet."
+  ],
+  "accessibility": [
+   "Focus moves to the safe button.",
+   "Escape closes it."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#popconfirm"
+ },
+ {
+  "id": "tour",
+  "name": "Tour & coach marks",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "onboarding",
+   "walkthrough",
+   "guide",
+   "hint",
+   "spotlight",
+   "product"
+  ],
+  "description": "Points out a few things in the real interface, one at a time.",
+  "do": [
+   "Stop at three to five steps.",
+   "Let people leave at any time and start again from Help."
+  ],
+  "dont": [
+   "Explain what is already obvious.",
+   "Block the app until the tour ends."
+  ],
+  "accessibility": [
+   "The tip is a dialog; focus moves to it at each step.",
+   "Say “Step 1 of 3”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#tour"
+ },
+ {
+  "id": "snackbar",
+  "name": "Snackbar",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "android",
+   "material",
+   "message",
+   "undo",
+   "bottom",
+   "brief"
+  ],
+  "description": "A one-line message at the bottom of a phone screen, with at most one action. Toasts are its web cousin.",
+  "do": [
+   "Show one at a time and replace the old one.",
+   "Keep it above the bottom nav and floating button."
+  ],
+  "dont": [
+   "Use it for errors people must fix.",
+   "Add an icon and two buttons."
+  ],
+  "accessibility": [
+   "Uses role status, so it is read without moving focus.",
+   "Stays for 10 seconds when it has an action and a screen reader is on."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#snackbar"
+ },
+ {
+  "id": "gauge",
+  "name": "Gauge & rings",
+  "section": "Components",
+  "group": "Feedback",
+  "keywords": [
+   "activity",
+   "ring",
+   "meter",
+   "score",
+   "goal",
+   "speedometer"
+  ],
+  "description": "Shows how close a value is to its limit or goal. Rings compare up to three goals at once.",
+  "do": [
+   "Write the value in the middle or right beside it.",
+   "Use status colours only when there is a real threshold."
+  ],
+  "dont": [
+   "Use a gauge to compare several things. A bar chart is clearer.",
+   "Nest more than three rings."
+  ],
+  "accessibility": [
+   "One image with one label that includes the value."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#gauge"
+ },
+ {
+  "id": "modal",
+  "name": "Modal",
+  "section": "Components",
+  "group": "Overlays",
+  "keywords": [
+   "dialog",
+   "popup",
+   "confirm"
+  ],
+  "description": "A dialog that blocks the page until the person responds. On mobile it becomes a bottom sheet.",
+  "do": [
+   "Use for decisions that need attention now.",
+   "Put the primary action on the right, destructive actions in red.",
+   "Return focus to the trigger on close."
+  ],
+  "dont": [
+   "Open a modal from a modal.",
+   "Use for long forms; use a page or Drawer."
+  ],
+  "accessibility": [
+   "role=\"dialog\", aria-modal=\"true\", labelled by its title.",
+   "Focus is trapped inside; Esc closes."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#modal"
+ },
+ {
+  "id": "drawer",
+  "name": "Drawer",
+  "section": "Components",
+  "group": "Overlays",
+  "keywords": [
+   "sheet",
+   "side",
+   "panel"
+  ],
+  "description": "A panel that slides in from the edge for secondary tasks such as filters, details or settings, keeping the page in view.",
+  "do": [
+   "Use right drawers on desktop and bottom sheets on mobile.",
+   "Keep the page context visible."
+  ],
+  "dont": [
+   "Stack drawers."
+  ],
+  "accessibility": [
+   "Same as Modal when it blocks the page; non-modal drawers don’t trap focus."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#drawer"
+ },
+ {
+  "id": "dropdown-menu",
+  "name": "Dropdown menu",
+  "section": "Components",
+  "group": "Overlays",
+  "keywords": [
+   "menu",
+   "actions",
+   "overflow"
+  ],
+  "description": "A list of actions that opens from a button. For choosing a value, use Select.",
+  "do": [
+   "Group related items with dividers and headings.",
+   "Put destructive items last."
+  ],
+  "dont": [
+   "Hide the only way to do something inside a menu.",
+   "Nest more than one level."
+  ],
+  "accessibility": [
+   "role=\"menu\" with menuitems; arrow keys move, Enter activates, Esc closes and returns focus."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#dropdown-menu"
+ },
+ {
+  "id": "context-menu",
+  "name": "Context menu",
+  "section": "Components",
+  "group": "Overlays",
+  "keywords": [
+   "right",
+   "click"
+  ],
+  "description": "A menu that appears where you right-click or long-press, with actions for that item.",
+  "do": [
+   "Mirror actions available elsewhere; context menus are shortcuts."
+  ],
+  "dont": [
+   "Put unique actions only in a context menu."
+  ],
+  "accessibility": [
+   "Also opens with Shift+F10 or the Menu key on the focused item."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#context-menu"
+ },
+ {
+  "id": "command-palette",
+  "name": "Command palette",
+  "section": "Components",
+  "group": "Overlays",
+  "keywords": [
+   "cmdk",
+   "spotlight",
+   "quick",
+   "search"
+  ],
+  "description": "A keyboard-first search for pages and actions. Press Ctrl/⌘ + K anywhere on this site.",
+  "do": [
+   "Show recent and suggested items before typing.",
+   "Show keyboard shortcuts next to actions."
+  ],
+  "dont": [
+   "Make it the only way to reach a feature."
+  ],
+  "accessibility": [
+   "Dialog with a combobox input and listbox results; arrow keys move the active option."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#command-palette"
+ },
+ {
+  "id": "rich-tooltip",
+  "name": "Rich tooltip",
+  "section": "Components",
+  "group": "Overlays",
+  "keywords": [
+   "hint",
+   "info",
+   "help",
+   "card",
+   "hover",
+   "explanation"
+  ],
+  "description": "A tooltip with a title, a sentence and one link, for ideas that need more than a label.",
+  "do": [
+   "Open on tap and on hover, and stay open while people read.",
+   "Keep it to one short paragraph."
+  ],
+  "dont": [
+   "Hide prices or terms people must agree to.",
+   "Put a form inside."
+  ],
+  "accessibility": [
+   "The trigger is a button, so touch and keyboard can open it.",
+   "Escape closes it."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#rich-tooltip"
+ },
+ {
+  "id": "tabs",
+  "name": "Tabs",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "tab",
+   "bar",
+   "switch",
+   "view"
+  ],
+  "description": "Switch between related views on the same page without leaving it.",
+  "do": [
+   "Use 2–6 short labels.",
+   "Keep tabs in a single row; scroll sideways on mobile."
+  ],
+  "dont": [
+   "Use tabs for steps in a process; use a Stepper.",
+   "Nest tabs inside tabs."
+  ],
+  "accessibility": [
+   "tablist/tab/tabpanel roles; arrow keys move between tabs."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#tabs"
+ },
+ {
+  "id": "segmented-control",
+  "name": "Segmented control",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "toggle",
+   "switcher"
+  ],
+  "description": "A compact set of mutually exclusive options, like a physical switch. Best for 2–5 short options that change a view.",
+  "do": [
+   "Use when the options change the content right away."
+  ],
+  "dont": [
+   "Use for navigation between pages.",
+   "Use more than 5 segments."
+  ],
+  "accessibility": [
+   "A radiogroup; arrow keys change selection."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#segmented-control"
+ },
+ {
+  "id": "breadcrumbs",
+  "name": "Breadcrumbs",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "path",
+   "trail"
+  ],
+  "description": "Shows where a page sits in the hierarchy and lets people jump back up.",
+  "do": [
+   "Start at the top level and end with the current page (not a link).",
+   "Collapse the middle on narrow screens."
+  ],
+  "dont": [
+   "Use as the main navigation."
+  ],
+  "accessibility": [
+   "nav aria-label=\"Breadcrumb\"; the last item has aria-current=\"page\"."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#breadcrumbs"
+ },
+ {
+  "id": "pagination",
+  "name": "Pagination",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "pages",
+   "pager"
+  ],
+  "description": "Moves through long lists one page at a time.",
+  "do": [
+   "Show total pages or results.",
+   "Use “Load more” or infinite scroll for feeds on mobile."
+  ],
+  "dont": [
+   "Show more than 7 page buttons."
+  ],
+  "accessibility": [
+   "nav aria-label=\"Pagination\"; current page has aria-current=\"page\"."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#pagination"
+ },
+ {
+  "id": "stepper",
+  "name": "Stepper",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "wizard",
+   "steps",
+   "progress",
+   "onboarding"
+  ],
+  "description": "Shows progress through a multi-step task such as checkout or onboarding.",
+  "do": [
+   "Use 3–5 steps with short names.",
+   "Let people go back without losing data.",
+   "Use vertical steppers on mobile."
+  ],
+  "dont": [
+   "Use for non-linear tasks; use Tabs."
+  ],
+  "accessibility": [
+   "An ordered list; the current step has aria-current=\"step\"."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#stepper"
+ },
+ {
+  "id": "top-bar",
+  "name": "Top bar",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "header",
+   "navbar",
+   "app",
+   "bar"
+  ],
+  "description": "The header that holds the brand, primary navigation, search and account. Desktop and mobile versions.",
+  "do": [
+   "Keep 3–6 top-level links on desktop.",
+   "Collapse to a menu or bottom nav on mobile."
+  ],
+  "dont": [
+   "Put rarely-used items in the top bar."
+  ],
+  "accessibility": [
+   "Wrap links in <nav>; the current page uses aria-current=\"page\".",
+   "Include a “Skip to content” link before it."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#top-bar"
+ },
+ {
+  "id": "sidebar",
+  "name": "Sidebar",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "side",
+   "nav",
+   "navigation",
+   "drawer"
+  ],
+  "description": "Vertical navigation for apps with many sections. Collapses to icons on smaller screens.",
+  "do": [
+   "Group items under short headings.",
+   "Show counts only when they need attention."
+  ],
+  "dont": [
+   "Go deeper than two levels."
+  ],
+  "accessibility": [
+   "nav with a label; collapsed icons get tooltips and aria-labels."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#sidebar"
+ },
+ {
+  "id": "bottom-nav",
+  "name": "Bottom navigation",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "tab",
+   "bar",
+   "mobile"
+  ],
+  "description": "Mobile navigation for 3–5 top-level destinations, always within thumb reach.",
+  "do": [
+   "Use 3–5 destinations with short labels.",
+   "Keep labels visible; icons alone are ambiguous."
+  ],
+  "dont": [
+   "Use for actions; that’s what a FAB is for.",
+   "Hide on scroll for primary destinations."
+  ],
+  "accessibility": [
+   "Each item ≥ 48px tall; the current one has aria-current=\"page\".",
+   "Pad for the device safe area."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#bottom-nav"
+ },
+ {
+  "id": "link",
+  "name": "Link",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "anchor",
+   "hyperlink"
+  ],
+  "description": "Navigates to another page or resource. Underlined inside text so it’s identifiable without colour.",
+  "do": [
+   "Write link text that makes sense on its own.",
+   "Mark links that open a new tab or leave the site."
+  ],
+  "dont": [
+   "Use “click here”.",
+   "Use a link for an action; use a Button."
+  ],
+  "accessibility": [
+   "Underline inside text (not colour only). External links announce “opens in new tab”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#link"
+ },
+ {
+  "id": "anchor-nav",
+  "name": "Anchor nav",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "table",
+   "of",
+   "contents",
+   "toc",
+   "on",
+   "this",
+   "page",
+   "scrollspy"
+  ],
+  "description": "A list of sections on a long page. The current one is marked as people scroll.",
+  "do": [
+   "Use it for pages longer than three screens.",
+   "Turn it into a dropdown under the title on phones."
+  ],
+  "dont": [
+   "List every small heading. Two levels at most."
+  ],
+  "accessibility": [
+   "The current link has aria-current.",
+   "Jumping moves focus to the section."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#anchor-nav"
+ },
+ {
+  "id": "navigation-rail",
+  "name": "Navigation rail",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "side",
+   "tablet",
+   "material",
+   "vertical",
+   "icons"
+  ],
+  "description": "Bottom navigation, turned on its side for tablets and small laptops. Three to seven destinations.",
+  "do": [
+   "Keep the same order as the bottom nav.",
+   "Use the filled icon for the current page."
+  ],
+  "dont": [
+   "Show a rail and a bottom nav together.",
+   "Hide labels unless the icons are universal."
+  ],
+  "accessibility": [
+   "Current page is marked with aria-current."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#navigation-rail"
+ },
+ {
+  "id": "fab-menu",
+  "name": "FAB menu",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "floating",
+   "action",
+   "speed",
+   "dial",
+   "extended",
+   "create"
+  ],
+  "description": "The main action of a screen, floating within thumb reach. It can open into a few related actions.",
+  "do": [
+   "Use one per screen, for creating or starting something.",
+   "Shrink the extended one to an icon as people scroll down."
+  ],
+  "dont": [
+   "Use it for navigation, sharing or deleting.",
+   "Open more than five actions."
+  ],
+  "accessibility": [
+   "The button reports expanded or collapsed.",
+   "Escape closes the menu and focus returns to the button."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#fab-menu"
+ },
+ {
+  "id": "floating-toolbar",
+  "name": "Floating toolbar",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "contextual",
+   "selection",
+   "actions",
+   "dock",
+   "pill",
+   "editor"
+  ],
+  "description": "A pill of actions that floats over the content it works on.",
+  "do": [
+   "Place it close to the selection without covering it.",
+   "Keep five to seven actions; put the rest in More."
+  ],
+  "dont": [
+   "Use it for actions that apply to the whole page."
+  ],
+  "accessibility": [
+   "One tab stop, arrow keys inside.",
+   "Reachable with Alt F10 from the content."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#floating-toolbar"
+ },
+ {
+  "id": "splitter",
+  "name": "Splitter",
+  "section": "Components",
+  "group": "Navigation",
+  "keywords": [
+   "resize",
+   "panes",
+   "split",
+   "view",
+   "divider",
+   "list",
+   "detail"
+  ],
+  "description": "Two panes with a handle between them. People choose how much room each one gets.",
+  "do": [
+   "Set a sensible minimum for each pane.",
+   "Double-click the handle to reset."
+  ],
+  "dont": [
+   "Use it on phones. Show one pane at a time."
+  ],
+  "accessibility": [
+   "The handle is a separator with a value; arrow keys move it by 2%."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#splitter"
+ },
+ {
+  "id": "pull-to-refresh",
+  "name": "Pull to refresh",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "swipe",
+   "down",
+   "reload",
+   "list",
+   "gesture"
+  ],
+  "description": "Pull a list down past its top to load new items. The spinner follows the finger, then holds until the data arrives.",
+  "do": [
+   "Keep a visible Refresh in the menu as well.",
+   "Say when the list was last updated."
+  ],
+  "dont": [
+   "Use it on pages that update themselves.",
+   "Clear the list while loading."
+  ],
+  "accessibility": [
+   "Offer a Refresh button for keyboard and switch users.",
+   "Announce “Updated, 2 new items”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#pull-to-refresh"
+ },
+ {
+  "id": "swipe-actions",
+  "name": "Swipe actions",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "list",
+   "row",
+   "delete",
+   "archive",
+   "gesture",
+   "ios"
+  ],
+  "description": "Swipe a row sideways to reveal quick actions. Swipe left for actions on the item, right for one positive action.",
+  "do": [
+   "Put the same actions in a long-press or More menu.",
+   "Colour only the destructive action red."
+  ],
+  "dont": [
+   "Show more than two actions on one side.",
+   "Delete on a full swipe without an Undo."
+  ],
+  "accessibility": [
+   "Expose the actions as custom actions to screen readers.",
+   "A row stays reachable and tappable while closed."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#swipe-actions"
+ },
+ {
+  "id": "wheel-picker",
+  "name": "Wheel picker",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "ios",
+   "spinner",
+   "drum",
+   "date",
+   "time",
+   "roller",
+   "scroll"
+  ],
+  "description": "Columns that spin to a value. Good for time, short dates and units on touch screens.",
+  "do": [
+   "Start on a sensible value, such as the next half hour.",
+   "Give each column a light tick of haptics."
+  ],
+  "dont": [
+   "Use it on desktop, or for a birth year. Typing is faster.",
+   "Put more than three columns together."
+  ],
+  "accessibility": [
+   "Each column is a listbox; Up and Down change the value.",
+   "The chosen value is announced when scrolling stops."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#wheel-picker"
+ },
+ {
+  "id": "onboarding",
+  "name": "Onboarding",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "welcome",
+   "intro",
+   "page",
+   "control",
+   "dots",
+   "first",
+   "run",
+   "splash"
+  ],
+  "description": "Up to three screens that show why the app is worth it. Each has one picture, one idea and one button.",
+  "do": [
+   "Let people skip from the first screen.",
+   "Ask for a permission only when a feature needs it."
+  ],
+  "dont": [
+   "Explain buttons people can see for themselves.",
+   "Ask for an account before showing any value."
+  ],
+  "accessibility": [
+   "The dots are one image: “Page 1 of 3”.",
+   "Swiping and buttons both work."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#onboarding"
+ },
+ {
+  "id": "notification",
+  "name": "Notification",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "push",
+   "lock",
+   "screen",
+   "alert",
+   "message",
+   "heads",
+   "up"
+  ],
+  "description": "A message outside the app. It says who, what and why now in two lines, and works without opening anything.",
+  "do": [
+   "Put the news in the title: “Gate changed to 14B”.",
+   "Group messages from one app."
+  ],
+  "dont": [
+   "Send marketing at high priority.",
+   "Show balances or codes on a locked screen by default."
+  ],
+  "accessibility": [
+   "The title and body make sense when read alone.",
+   "Actions are named by what they do."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#notification"
+ },
+ {
+  "id": "widgets",
+  "name": "Widgets",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "home",
+   "screen",
+   "glance",
+   "small",
+   "medium",
+   "large"
+  ],
+  "description": "One glance at the most useful thing, on the home screen. Three sizes, one tap target each for small.",
+  "do": [
+   "Show content, not a logo and a button.",
+   "Design for tinted and dark home screens."
+  ],
+  "dont": [
+   "Fit a small app into a widget.",
+   "Show data older than an hour without a time."
+  ],
+  "accessibility": [
+   "The whole widget has one spoken summary.",
+   "Text stays above 11px and grows with system size."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#widgets"
+ },
+ {
+  "id": "live-activity",
+  "name": "Live activity",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "dynamic",
+   "island",
+   "ongoing",
+   "progress",
+   "tracking",
+   "status",
+   "lock"
+  ],
+  "description": "Something happening now, always in view: a ride, a delivery, a timer. It grows when people touch it.",
+  "do": [
+   "Use it for things that end within a few hours.",
+   "Show the one number people are waiting for."
+  ],
+  "dont": [
+   "Use it for ads or static facts.",
+   "Update more than once every few seconds."
+  ],
+  "accessibility": [
+   "Announce only big changes: “Arrived”.",
+   "Ends itself, or gives a way to end it."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#live-activity"
+ },
+ {
+  "id": "keyboards",
+  "name": "Keyboards",
+  "section": "Components",
+  "group": "Mobile",
+  "keywords": [
+   "input",
+   "mode",
+   "numeric",
+   "email",
+   "tel",
+   "type",
+   "on",
+   "screen"
+  ],
+  "description": "The right keyboard removes half the typing errors. Set the input type and mode for every field.",
+  "do": [
+   "Keep the active field and its button above the keyboard.",
+   "Label the return key: Next, Search, Done."
+  ],
+  "dont": [
+   "Use type number for codes or card numbers.",
+   "Turn off paste."
+  ],
+  "accessibility": [
+   "External keyboards must be able to do everything."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#keyboards"
+ },
+ {
+  "id": "payment-card",
+  "name": "Payment card",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "credit",
+   "debit",
+   "bank",
+   "card",
+   "virtual",
+   "freeze",
+   "visa"
+  ],
+  "description": "Shows a bank card with only the details people need. The number stays hidden until they ask.",
+  "do": [
+   "Show the last four digits only.",
+   "Make Freeze reversible with one tap."
+  ],
+  "dont": [
+   "Print the full number, CVV and expiry together.",
+   "Rely on the card colour to tell two cards apart."
+  ],
+  "accessibility": [
+   "Read as “Mudra card ending 4 8 2 1”.",
+   "The flip has a reduced-motion crossfade."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#payment-card"
+ },
+ {
+  "id": "qr-pay",
+  "name": "QR & UPI pay",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "upi",
+   "scan",
+   "pay",
+   "merchant",
+   "collect",
+   "request",
+   "bhim"
+  ],
+  "description": "Pay by scanning, or show a code to be paid. Built for UPI, and works for any QR scheme.",
+  "do": [
+   "Show the verified name before people pay.",
+   "Work on a slow network: show pending, never a blank."
+  ],
+  "dont": [
+   "Hide the difference between paying and requesting.",
+   "Ask for a PIN to receive money."
+  ],
+  "accessibility": [
+   "Offer a UPI ID or number for people who cannot scan."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#qr-pay"
+ },
+ {
+  "id": "pin-pad",
+  "name": "PIN pad",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "passcode",
+   "keypad",
+   "unlock",
+   "biometrics",
+   "face",
+   "lock"
+  ],
+  "description": "Enter a short code with large keys. It offers face or fingerprint first and recovers calmly from mistakes.",
+  "do": [
+   "Say how many tries are left.",
+   "Keep keys at least 64px wide."
+  ],
+  "dont": [
+   "Show the digits.",
+   "Shuffle the keys. It slows people down more than thieves."
+  ],
+  "accessibility": [
+   "Announce “2 of 4 entered”, never the digit.",
+   "Works with a hardware keyboard."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#pin-pad"
+ },
+ {
+  "id": "amount-input",
+  "name": "Amount input",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "money",
+   "currency",
+   "price",
+   "large",
+   "number",
+   "send"
+  ],
+  "description": "The amount is the page. Large type, live grouping and quick picks for common values.",
+  "do": [
+   "Repeat the amount on the button.",
+   "Say the limit or balance before people hit it."
+  ],
+  "dont": [
+   "Reformat while the cursor is in the middle.",
+   "Use a slider for money people send."
+  ],
+  "accessibility": [
+   "The amount in words helps people who mix up zeros.",
+   "Errors say the limit: “You have ₹28,400”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#amount-input"
+ },
+ {
+  "id": "transactions",
+  "name": "Transaction list",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "history",
+   "statement",
+   "payments",
+   "ledger",
+   "activity"
+  ],
+  "description": "Money in and out, grouped by day. Who, when and how much in one line, with status only when it matters.",
+  "do": [
+   "Use a real minus sign and a plus for money in.",
+   "Show the shop’s name, not the bank’s code."
+  ],
+  "dont": [
+   "Colour every payment red. Spending is normal.",
+   "Hide failed payments."
+  ],
+  "accessibility": [
+   "Each row reads as one sentence: “Third Wave, minus 320 rupees, 9:12 AM”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#transactions"
+ },
+ {
+  "id": "exchange",
+  "name": "Currency exchange",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "convert",
+   "fx",
+   "rate",
+   "remittance",
+   "swap",
+   "forex"
+  ],
+  "description": "Convert between two currencies with the rate, fee and arrival time in plain sight.",
+  "do": [
+   "Show what arrives after all fees.",
+   "Say how long the rate is held."
+  ],
+  "dont": [
+   "Hide a margin inside the rate.",
+   "Round in your favour."
+  ],
+  "accessibility": [
+   "The result is a live region, updated when typing stops."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#exchange"
+ },
+ {
+  "id": "portfolio",
+  "name": "Portfolio summary",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "investment",
+   "stocks",
+   "holdings",
+   "gain",
+   "loss",
+   "funds"
+  ],
+  "description": "What people own, what it is worth and how it has changed. Facts only, never advice.",
+  "do": [
+   "Pair every colour with a sign and a word.",
+   "State the period beside each gain."
+  ],
+  "dont": [
+   "Celebrate gains with confetti.",
+   "Hide losses behind a tap."
+  ],
+  "accessibility": [
+   "“Up 8.6 percent, all time” is read in full."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#portfolio"
+ },
+ {
+  "id": "kyc",
+  "name": "Identity check",
+  "section": "Components",
+  "group": "Fintech",
+  "keywords": [
+   "kyc",
+   "verification",
+   "selfie",
+   "document",
+   "aadhaar",
+   "pan",
+   "passport"
+  ],
+  "description": "Collects proof of identity in small steps, says why each one is needed and shows how long is left.",
+  "do": [
+   "Save progress after every step.",
+   "Tell people what went wrong with a photo: glare, blur, cut off."
+  ],
+  "dont": [
+   "Ask for the same document twice.",
+   "Reject a name because of accents or a single word."
+  ],
+  "accessibility": [
+   "Give spoken guidance during capture.",
+   "Offer upload and video call as other ways."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#kyc"
+ },
+ {
+  "id": "pie-chart",
+  "name": "Pie & donut",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "pie",
+   "donut",
+   "ring",
+   "share"
+  ],
+  "description": "Part-to-whole for a few categories. Hover a slice to see its share. Prefer a donut: the centre holds the total.",
+  "do": [
+   "Use for 2–5 slices that add up to 100%.",
+   "Order slices largest first, clockwise from 12 o’clock.",
+   "Label with percentages."
+  ],
+  "dont": [
+   "Compare across several pies; use a bar chart.",
+   "Use 3D or exploded slices."
+  ],
+  "accessibility": [
+   "Give the SVG role=\"img\" and a label; offer the data as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#pie-chart"
+ },
+ {
+  "id": "bar-chart",
+  "name": "Bar chart",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "column",
+   "histogram",
+   "stacked",
+   "grouped"
+  ],
+  "description": "Compare values across categories. Grouped for side-by-side, stacked for composition.",
+  "do": [
+   "Start the value axis at zero.",
+   "Sort bars by value unless the order is time."
+  ],
+  "dont": [
+   "Stack more than 4 series.",
+   "Use bars for continuous trends; use a line."
+  ],
+  "accessibility": [
+   "Hover tooltips are also exposed on focus; provide a data table alternative."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#bar-chart"
+ },
+ {
+  "id": "line-chart",
+  "name": "Line & area",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "trend",
+   "time",
+   "series",
+   "area"
+  ],
+  "description": "Trends over time. Hover to see every series at that point. Area charts fill under the line for volume.",
+  "do": [
+   "Use for continuous data over time.",
+   "Use a dashed line for targets or forecasts.",
+   "Limit to 5 lines."
+  ],
+  "dont": [
+   "Smooth lines in a way that invents data.",
+   "Use dual y-axes."
+  ],
+  "accessibility": [
+   "Distinguish lines by more than colour when they cross: dashes or direct labels."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#line-chart"
+ },
+ {
+  "id": "legend-tooltip",
+  "name": "Legend & chart tooltip",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "legend",
+   "key",
+   "chart",
+   "tooltip"
+  ],
+  "description": "The pieces that explain a chart: legends name the series and tooltips show exact values on hover.",
+  "do": [
+   "Place legends above or right of the chart, in series order.",
+   "Show all series at the hovered point."
+  ],
+  "dont": [
+   "Hide values only in tooltips on mobile; show key numbers in text."
+  ],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#legend-tooltip"
+ },
+ {
+  "id": "radar-chart",
+  "name": "Radar",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "spider",
+   "web",
+   "compare",
+   "profile",
+   "skills"
+  ],
+  "description": "Compares the shape of one or two things across five to eight measures on the same scale.",
+  "do": [
+   "Put related measures next to each other.",
+   "Use one scale for every axis."
+  ],
+  "dont": [
+   "Compare more than three shapes.",
+   "Use it when exact values matter. Use bars."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#radar-chart"
+ },
+ {
+  "id": "heatmap",
+  "name": "Heatmap",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "matrix",
+   "calendar",
+   "density",
+   "grid",
+   "contribution",
+   "hours"
+  ],
+  "description": "Shows how much, across two dimensions, through the depth of one colour.",
+  "do": [
+   "Use one hue from light to dark.",
+   "Show the exact number on hover and focus."
+  ],
+  "dont": [
+   "Use rainbow colours.",
+   "Use more than about 200 cells on a phone."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#heatmap"
+ },
+ {
+  "id": "scatter-chart",
+  "name": "Scatter & bubble",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "correlation",
+   "points",
+   "dots",
+   "relation"
+  ],
+  "description": "Shows how two measures relate. Bubble size can add a third.",
+  "do": [
+   "Add a trend line when the relation is the point.",
+   "Make overlapping points see-through."
+  ],
+  "dont": [
+   "Say one thing causes the other.",
+   "Size bubbles by radius. Use area."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#scatter-chart"
+ },
+ {
+  "id": "funnel-chart",
+  "name": "Funnel",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "conversion",
+   "drop",
+   "off",
+   "steps",
+   "stages"
+  ],
+  "description": "Shows how many people make it through each step, and where most leave.",
+  "do": [
+   "Label the loss between steps as well as the total.",
+   "Keep steps in the order people take them."
+  ],
+  "dont": [
+   "Use it for parts of a whole. That is a donut.",
+   "Draw 3D funnels. The areas mislead."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#funnel-chart"
+ },
+ {
+  "id": "sparkline",
+  "name": "Sparkline",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "inline",
+   "trend",
+   "mini",
+   "small",
+   "table"
+  ],
+  "description": "A tiny chart without axes that sits in a line of text, a table row or a stat.",
+  "do": [
+   "Put the latest value beside it as text.",
+   "Use the same scale when rows are compared."
+  ],
+  "dont": [
+   "Add axes, labels or legends. Use a full chart."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#sparkline"
+ },
+ {
+  "id": "treemap",
+  "name": "Treemap",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "proportion",
+   "hierarchy",
+   "nested",
+   "rectangles"
+  ],
+  "description": "Shows parts of a whole when there are too many for a donut. Bigger tile, bigger share.",
+  "do": [
+   "Order tiles from largest to smallest.",
+   "Group anything under 3% as Other."
+  ],
+  "dont": [
+   "Use it for change over time.",
+   "Shrink labels to fit. Leave them out and rely on the tip."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#treemap"
+ },
+ {
+  "id": "waterfall-chart",
+  "name": "Waterfall",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "bridge",
+   "profit",
+   "loss",
+   "change",
+   "finance"
+  ],
+  "description": "Explains how a starting value became an ending value, step by step.",
+  "do": [
+   "Start and end with full bars.",
+   "Print the change on every bar."
+  ],
+  "dont": [
+   "Use more than eight steps."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#waterfall-chart"
+ },
+ {
+  "id": "candlestick",
+  "name": "Candlestick",
+  "section": "Patterns",
+  "group": "Data visualisation",
+  "keywords": [
+   "chart",
+   "graph",
+   "stock",
+   "trading",
+   "ohlc",
+   "finance",
+   "price",
+   "market"
+  ],
+  "description": "Shows the open, high, low and close of a price in each period.",
+  "do": [
+   "Make up filled and down hollow, so colour is not the only sign.",
+   "Offer a line chart for people new to trading."
+  ],
+  "dont": [
+   "Show it to someone who only needs the price today."
+  ],
+  "accessibility": [
+   "Each mark has a name and a value for screen readers.",
+   "The same data is available as a table."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#candlestick"
+ },
+ {
+  "id": "banners",
+  "name": "Banners",
+  "section": "Patterns",
+  "group": "Illustrations & banners",
+  "keywords": [
+   "promo",
+   "hero",
+   "banner",
+   "large",
+   "small",
+   "extra",
+   "small"
+  ],
+  "description": "Promotional surfaces in three sizes: large hero banners, small inline banners and extra-small strips. All illustrations are drawn with tokens, so they recolour in dark mode.",
+  "do": [
+   "Show one promotional banner per screen.",
+   "Let people dismiss non-essential banners and remember it.",
+   "Keep text off the illustration area so it stays readable in both themes."
+  ],
+  "dont": [
+   "Put critical system messages in promo banners; use an Alert or Announcement bar.",
+   "Use photos with text overlaid without a scrim."
+  ],
+  "accessibility": [
+   "Illustrations are decorative (aria-hidden).",
+   "Dismiss buttons have labels; banners are regions with a name."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#banners"
+ },
+ {
+  "id": "bottom-sheet",
+  "name": "Bottom sheet",
+  "section": "Patterns",
+  "group": "Illustrations & banners",
+  "keywords": [
+   "mobile",
+   "sheet",
+   "illustration",
+   "cta",
+   "actions",
+   "permission",
+   "confirm"
+  ],
+  "description": "A mobile surface that rises from the bottom: an illustration, a heading, body copy and one or two actions. For permissions, confirmations, offers and quick choices on phones.",
+  "do": [
+   "Use for one focused message or decision on mobile.",
+   "Allow swipe down and tap outside to dismiss non-critical sheets.",
+   "Keep labels to verbs: “Turn on”, “Delete”."
+  ],
+  "dont": [
+   "Stack sheets on top of sheets.",
+   "Use on desktop; use a Popup or Modal instead.",
+   "Put more than three actions; use an action list."
+  ],
+  "accessibility": [
+   "Labelled dialog; focus moves into the sheet and returns to the trigger.",
+   "Esc, swipe down and the close button all dismiss it.",
+   "The destructive button says what it does (“Delete 3 photos”), not “OK”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#bottom-sheet"
+ },
+ {
+  "id": "popup",
+  "name": "Popup",
+  "section": "Patterns",
+  "group": "Illustrations & banners",
+  "keywords": [
+   "promo",
+   "modal",
+   "illustration",
+   "announcement",
+   "dialog",
+   "cta"
+  ],
+  "description": "A centred illustrated dialog for announcements, offers, celebrations and important confirmations. Same anatomy as the bottom sheet, so content moves between them unchanged.",
+  "do": [
+   "Show at most once per session, at a natural pause.",
+   "Always include a clear close for promotions.",
+   "Keep content centred; switch to left only when the text runs past three lines."
+  ],
+  "dont": [
+   "Show on page load before people have done anything.",
+   "Use for errors; use an Alert.",
+   "Use two primary buttons."
+  ],
+  "accessibility": [
+   "Dialog with focus trap; first focus on the primary action for confirmations, on close for promotions.",
+   "Esc closes it, except for unsaved-changes prompts."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#popup"
+ },
+ {
+  "id": "illustrations",
+  "name": "Illustration guidelines",
+  "section": "Patterns",
+  "group": "Illustrations & banners",
+  "keywords": [
+   "art",
+   "spot",
+   "illustration",
+   "style"
+  ],
+  "description": "The illustration style: flat shapes, token colours, soft circular backdrops, rounded strokes. Built from tokens so every piece works in both themes.",
+  "do": [],
+  "dont": [],
+  "accessibility": [],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#illustrations"
+ },
+ {
+  "id": "prompt-input",
+  "name": "Prompt input",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "composer",
+   "chat",
+   "input",
+   "message",
+   "box",
+   "ai",
+   "send",
+   "stop",
+   "attach"
+  ],
+  "description": "The composer where people write to an AI. It grows with the text, takes files, and its send button becomes a stop button while the AI is answering.",
+  "do": [
+   "Keep the placeholder a question or an example, not “Type here”.",
+   "Show the stop button for the whole time the AI is answering.",
+   "Keep the text if sending fails, so nothing is lost."
+  ],
+  "dont": [
+   "Clear the text before the message is safely sent.",
+   "Hide the character limit until people pass it; show it from 90%."
+  ],
+  "accessibility": [
+   "Enter sends, Shift+Enter adds a line, Esc stops generating, ↑ in an empty box edits the last message.",
+   "The text area has a visible or aria-label name; the send button changes its label to “Stop generating”.",
+   "Focus stays in the text area after sending.",
+   "Attachment remove buttons name the file: “Remove Q3-report.pdf”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#prompt-input"
+ },
+ {
+  "id": "voice-input",
+  "name": "Voice input",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "speech",
+   "mic",
+   "dictation",
+   "microphone",
+   "talk",
+   "audio"
+  ],
+  "description": "Lets people speak instead of type. It shows clearly when it is listening, turns speech into editable text, and never sends without a check.",
+  "do": [
+   "Show listening with motion and a timer, not only colour.",
+   "Put the transcript in the text box so people can fix it before sending."
+  ],
+  "dont": [
+   "Send automatically when people stop talking.",
+   "Keep listening in the background."
+  ],
+  "accessibility": [
+   "The mic is a toggle button: “Start voice input” / “Stop listening”.",
+   "Space held down can act as push-to-talk.",
+   "Listening state is announced; the waveform is decorative."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#voice-input"
+ },
+ {
+  "id": "model-picker",
+  "name": "Model picker",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "model",
+   "select",
+   "switch",
+   "llm",
+   "fast",
+   "deep"
+  ],
+  "description": "Lets people choose which AI model answers. Models are described by what they are good at, with simple speed and depth signals instead of technical names.",
+  "do": [
+   "Name models by job: Fast, Deep, Research.",
+   "Remember the last choice per conversation.",
+   "Show locked models with what unlocks them."
+  ],
+  "dont": [
+   "Show version numbers as the main label.",
+   "Switch models silently."
+  ],
+  "accessibility": [
+   "A listbox: arrow keys move, Enter picks, Esc closes.",
+   "Locked models are disabled and say why."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#model-picker"
+ },
+ {
+  "id": "context-chips",
+  "name": "Context chips",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "context",
+   "memory",
+   "attachments",
+   "knowledge",
+   "sources",
+   "scope"
+  ],
+  "description": "Shows what the AI can see right now: files, pages, memory and connected apps. People can remove anything they don’t want used.",
+  "do": [
+   "Show context before the answer, not after.",
+   "Mark memory so people know it lasts between chats."
+  ],
+  "dont": [
+   "Use content people removed.",
+   "Hide what is always on; show it as fixed."
+  ],
+  "accessibility": [
+   "Each chip’s remove button names the item.",
+   "The group is labelled “Context the AI can use”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#context-chips"
+ },
+ {
+  "id": "ai-message",
+  "name": "Message",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "chat",
+   "bubble",
+   "streaming",
+   "response",
+   "markdown",
+   "code",
+   "ai",
+   "answer"
+  ],
+  "description": "One turn in a conversation. People’s messages sit in a quiet bubble on the right; the AI’s answer reads like a document, streams in word by word, and keeps code and tables readable.",
+  "do": [
+   "Stream text as it arrives; people start reading sooner.",
+   "Show the AI’s answer full width without a bubble, so long answers read like a page.",
+   "Keep errors inside the message with a Retry button."
+  ],
+  "dont": [
+   "Auto-scroll while someone is reading higher up; show a “Jump to latest” button instead.",
+   "Use a robot face or a person’s photo as the AI avatar."
+  ],
+  "accessibility": [
+   "The conversation is a role=\"log\" with aria-live=\"polite\"; announce the finished answer once, not every word.",
+   "Respect reduced motion: show the text in chunks with no blinking cursor.",
+   "Code blocks are focusable and scroll sideways with the arrow keys."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#ai-message"
+ },
+ {
+  "id": "reasoning",
+  "name": "Reasoning",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "thinking",
+   "chain",
+   "of",
+   "thought",
+   "steps",
+   "ai"
+  ],
+  "description": "A collapsible “Thinking” panel that shows how the AI worked toward its answer. Live while it thinks, then folds to one line.",
+  "do": [
+   "Fold reasoning by default once the answer arrives.",
+   "Write steps as plain actions: “Read…”, “Compared…”."
+  ],
+  "dont": [
+   "Show raw model output with jargon.",
+   "Put the answer inside the reasoning panel."
+  ],
+  "accessibility": [
+   "Built on <details>, so Enter and Space toggle it.",
+   "The live label is announced once (“Thinking”), not on every step."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#reasoning"
+ },
+ {
+  "id": "prompt-starters",
+  "name": "Prompt starters",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "suggestions",
+   "empty",
+   "chat",
+   "welcome",
+   "examples"
+  ],
+  "description": "The welcome screen of an empty chat, with a few suggested prompts that show what the AI is good at.",
+  "do": [
+   "Show 3 or 4 starters, specific to the person’s data or role.",
+   "Fill the composer when a starter is picked, so it can be edited before sending."
+  ],
+  "dont": [
+   "Show generic starters like “Tell me a joke”."
+  ],
+  "accessibility": [
+   "Starters are buttons; their full text is the accessible name."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#prompt-starters"
+ },
+ {
+  "id": "response-actions",
+  "name": "Response actions",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "feedback",
+   "thumbs",
+   "copy",
+   "regenerate",
+   "branch",
+   "rating"
+  ],
+  "description": "Quiet actions under each answer: copy, rate, regenerate and branch. A thumbs-down asks why, so the feedback is useful.",
+  "do": [
+   "Show actions on hover on web and always on mobile.",
+   "Keep regenerated answers so people can switch back (“2 of 3”)."
+  ],
+  "dont": [
+   "Ask for feedback in a popup after every answer."
+  ],
+  "accessibility": [
+   "Icon buttons have names; rating buttons use aria-pressed.",
+   "“Copied” is announced with a live region."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#response-actions"
+ },
+ {
+  "id": "image-generation",
+  "name": "Image generation",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "ai",
+   "picture",
+   "art",
+   "create",
+   "variations",
+   "upscale"
+  ],
+  "description": "Turns a prompt into pictures. Shows progress, offers variations and marks every result as made with AI.",
+  "do": [
+   "Show a blurred preview while the picture forms.",
+   "Keep the prompt editable after the result."
+  ],
+  "dont": [
+   "Remove the AI mark from downloads.",
+   "Block a prompt without saying what to change."
+  ],
+  "accessibility": [
+   "Write alt text from the prompt and let people edit it.",
+   "Announce “4 pictures ready”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#image-generation"
+ },
+ {
+  "id": "compare-answers",
+  "name": "Compare answers",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "ai",
+   "side",
+   "by",
+   "side",
+   "models",
+   "ab",
+   "preference",
+   "vote"
+  ],
+  "description": "Two answers to one question, side by side. People pick the better one, and the choice improves the next answer.",
+  "do": [
+   "Hide which model wrote which until people choose.",
+   "Add “Both are bad” when quality is unsure."
+  ],
+  "dont": [
+   "Ask more than once in a while.",
+   "Show three long answers on a phone. Use tabs."
+  ],
+  "accessibility": [
+   "The choice is a radio group.",
+   "Both answers are the same size."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#compare-answers"
+ },
+ {
+  "id": "live-voice",
+  "name": "Live voice",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "ai",
+   "speech",
+   "conversation",
+   "call",
+   "talk",
+   "orb",
+   "listening"
+  ],
+  "description": "Talking with an assistant in real time. The orb shows who is speaking, and captions show what was heard.",
+  "do": [
+   "Let people interrupt at any time.",
+   "Keep captions on by default."
+  ],
+  "dont": [
+   "Record without a clear sign.",
+   "Use voice for long lists. Show them."
+  ],
+  "accessibility": [
+   "Captions make every turn readable.",
+   "Every voice action also has a button."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#live-voice"
+ },
+ {
+  "id": "prompt-library",
+  "name": "Prompt library",
+  "section": "AI",
+  "group": "Conversation",
+  "keywords": [
+   "ai",
+   "saved",
+   "templates",
+   "snippets",
+   "reuse",
+   "share"
+  ],
+  "description": "Prompts worth keeping, with blanks to fill in. Teams share what works instead of starting from nothing.",
+  "do": [
+   "Show who made it and how often it is used.",
+   "Make the blanks obvious and tabbable."
+  ],
+  "dont": [
+   "Share a prompt that has private data in it."
+  ],
+  "accessibility": [
+   "Each blank is an input with its own label."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#prompt-library"
+ },
+ {
+  "id": "citations",
+  "name": "Citations and sources",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "sources",
+   "references",
+   "footnotes",
+   "grounding",
+   "flag",
+   "hallucination"
+  ],
+  "description": "Numbered chips tie each claim to its source. Hover or focus a chip to preview it, and flag a source that is wrong or does not say what the AI claims.",
+  "do": [
+   "Cite every factual claim, right after the sentence it supports.",
+   "Show the passage the AI used, not just the page title.",
+   "When a source is flagged, recheck the answer and say what changed."
+  ],
+  "dont": [
+   "Cite a source the AI did not actually read.",
+   "Hide sources behind a single “Sources” button."
+  ],
+  "accessibility": [
+   "Chips are buttons named “Source 1: Q3 earnings summary”.",
+   "The preview opens on hover and on focus, and closes with Esc."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#citations"
+ },
+ {
+  "id": "ai-label",
+  "name": "AI label",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "ai",
+   "badge",
+   "sparkle",
+   "generated",
+   "disclosure",
+   "transparency"
+  ],
+  "description": "Marks anything made with AI. Unlike a plain sparkle icon, it opens to explain how the content was made and from what.",
+  "do": [
+   "Label AI content where it appears, not only in a footer.",
+   "Say what the AI used and whether a person has edited it."
+  ],
+  "dont": [
+   "Use the sparkle icon for anything that is not AI.",
+   "Remove the label after a person edits; change it to “Edited by you”."
+  ],
+  "accessibility": [
+   "The label is a button named “Made with AI. Show details”, with aria-expanded.",
+   "The details close with Esc and return focus to the label."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#ai-label"
+ },
+ {
+  "id": "confidence",
+  "name": "Confidence signal",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "certainty",
+   "uncertainty",
+   "trust",
+   "verify",
+   "low",
+   "confidence"
+  ],
+  "description": "Tells people how sure the AI is. When confidence is low, it asks them to check before they rely on the answer.",
+  "do": [
+   "Explain why confidence is low and how to check.",
+   "Show the signal only where it changes what people do."
+  ],
+  "dont": [
+   "Show a percentage the model cannot back up.",
+   "Label every answer “high”; it stops meaning anything."
+  ],
+  "accessibility": [
+   "The level is in text; bars are decorative."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#confidence"
+ },
+ {
+  "id": "challenge-claim",
+  "name": "Challenge a claim",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "wrong",
+   "hallucination",
+   "correct",
+   "fact",
+   "check",
+   "dispute",
+   "report"
+  ],
+  "description": "Lets people point at one sentence and say “this is wrong”. The AI rechecks just that claim and shows the fix in place, instead of starting over.",
+  "do": [
+   "Recheck only the claim, and show old and new side by side.",
+   "Say where the correction came from.",
+   "Keep a record so the team can see what the AI got wrong."
+  ],
+  "dont": [
+   "Rewrite the whole answer when one fact is wrong.",
+   "Quietly change text without showing the edit."
+  ],
+  "accessibility": [
+   "Each claim is focusable; Enter opens the menu, Esc closes it.",
+   "The result (“Corrected” or “Confirmed”) is announced."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#challenge-claim"
+ },
+ {
+  "id": "usage-meter",
+  "name": "Usage meter",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "tokens",
+   "credits",
+   "limit",
+   "quota",
+   "cost",
+   "plan",
+   "usage"
+  ],
+  "description": "Shows how much AI people have used and what is left, before they hit a limit, in units they understand.",
+  "do": [
+   "Use people’s units: messages, minutes, images. Not tokens.",
+   "Warn at 80% and say when it resets."
+  ],
+  "dont": [
+   "Cut people off mid-answer without warning."
+  ],
+  "accessibility": [
+   "A role=\"meter\" with value, min and max."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#usage-meter"
+ },
+ {
+  "id": "data-consent",
+  "name": "Consent & data use",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "ai",
+   "privacy",
+   "training",
+   "permission",
+   "opt",
+   "out",
+   "gdpr"
+  ],
+  "description": "Says what an AI feature reads, where it goes and how long it stays, before it runs. Every line can be turned off.",
+  "do": [
+   "Give the feature a useful mode when people say no.",
+   "Link to delete everything it has kept."
+  ],
+  "dont": [
+   "Turn optional items on by default.",
+   "Hide “Not now” in small text."
+  ],
+  "accessibility": [
+   "The button states the result: “Allow 2 items”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#data-consent"
+ },
+ {
+  "id": "memory-manager",
+  "name": "Memory manager",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "ai",
+   "remember",
+   "forget",
+   "personalisation",
+   "what",
+   "it",
+   "knows"
+  ],
+  "description": "Shows what the assistant remembers about someone, where it learned it, and lets them correct or erase it.",
+  "do": [
+   "Say where each memory came from.",
+   "Offer a chat that remembers nothing."
+  ],
+  "dont": [
+   "Save health, faith or money details without asking.",
+   "Keep using something people deleted."
+  ],
+  "accessibility": [
+   "Forget buttons name what they forget.",
+   "Announce “Forgotten. Undo”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#memory-manager"
+ },
+ {
+  "id": "ai-feedback",
+  "name": "Answer feedback",
+  "section": "AI",
+  "group": "Trust & safety",
+  "keywords": [
+   "ai",
+   "thumbs",
+   "report",
+   "wrong",
+   "reason",
+   "rating"
+  ],
+  "description": "Asks what was wrong in one tap, then says what will happen with it.",
+  "do": [
+   "Offer to fix the answer right away.",
+   "Keep sharing the conversation off by default."
+  ],
+  "dont": [
+   "Ask for a reason after a thumbs up."
+  ],
+  "accessibility": [
+   "Reasons are toggle buttons in a labelled group."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#ai-feedback"
+ },
+ {
+  "id": "tool-call",
+  "name": "Tool call",
+  "section": "AI",
+  "group": "Agents",
+  "keywords": [
+   "function",
+   "call",
+   "action",
+   "agent",
+   "step",
+   "search",
+   "edit",
+   "api"
+  ],
+  "description": "A card for each action the AI takes, such as searching the web or editing a file. It shows what ran, with what input, and what came back.",
+  "do": [
+   "Name the action in plain words: “Searched the web”, not “web_search()”.",
+   "Keep input and output folded unless something failed."
+  ],
+  "dont": [
+   "Hide failed steps; show them with what the agent did next."
+  ],
+  "accessibility": [
+   "Each card is a <details>; status is in text, not colour alone.",
+   "Running state uses aria-busy=\"true\"."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#tool-call"
+ },
+ {
+  "id": "agent-status",
+  "name": "Agent status",
+  "section": "AI",
+  "group": "Agents",
+  "keywords": [
+   "indicator",
+   "working",
+   "thinking",
+   "idle",
+   "waiting",
+   "presence",
+   "agent"
+  ],
+  "description": "A small, always-visible sign of what an AI agent is doing right now. The most important state is “Waiting for you”.",
+  "do": [
+   "Make “Waiting for you” stand out; it is the state that blocks work.",
+   "Add the step count while working."
+  ],
+  "dont": [
+   "Animate the idle state.",
+   "Use only colour to tell states apart."
+  ],
+  "accessibility": [
+   "The pill is role=\"status\", so changes are announced politely.",
+   "Animations stop with reduced motion."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#agent-status"
+ },
+ {
+  "id": "plan-preview",
+  "name": "Plan preview",
+  "section": "AI",
+  "group": "Agents",
+  "keywords": [
+   "agent",
+   "plan",
+   "steps",
+   "intent",
+   "preview",
+   "checklist",
+   "run"
+  ],
+  "description": "Before an agent acts, it shows its plan. People can run it, skip steps, or do it themselves.",
+  "do": [
+   "Mark steps that can’t be undone or that reach other people.",
+   "Let people remove steps without rewriting the request."
+  ],
+  "dont": [
+   "Start acting before the plan is shown for anything that changes data."
+  ],
+  "accessibility": [
+   "The plan is an ordered list; step status is in text.",
+   "Skip buttons are named “Skip this step”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#plan-preview"
+ },
+ {
+  "id": "approval-request",
+  "name": "Approval request",
+  "section": "AI",
+  "group": "Agents",
+  "keywords": [
+   "human",
+   "in",
+   "the",
+   "loop",
+   "confirm",
+   "permission",
+   "consent",
+   "agent",
+   "risky"
+  ],
+  "description": "The agent pauses and asks before a risky step. It says exactly what will happen and warns when the step can’t be undone.",
+  "do": [
+   "Show the exact action, target and content.",
+   "Make declining as easy as approving.",
+   "Let approvals expire and say what happens then."
+  ],
+  "dont": [
+   "Ask for approval on harmless steps; people stop reading.",
+   "Make “Approve” the only visible button."
+  ],
+  "accessibility": [
+   "The card is a labelled group; the first button gets focus when it appears.",
+   "The irreversible warning is text plus icon, not colour alone."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#approval-request"
+ },
+ {
+  "id": "autonomy-log",
+  "name": "Autonomy and action log",
+  "section": "AI",
+  "group": "Agents",
+  "keywords": [
+   "autonomy",
+   "level",
+   "agent",
+   "control",
+   "undo",
+   "audit",
+   "history",
+   "log"
+  ],
+  "description": "Two controls that keep people in charge of an agent: a dial for how much it may do alone, and a log of everything it did, with undo.",
+  "do": [
+   "Default new agents to “Suggest”.",
+   "Let people set autonomy per task type, not only globally.",
+   "Say clearly when an action can no longer be undone."
+  ],
+  "dont": [
+   "Hide actions that the agent took on its own."
+  ],
+  "accessibility": [
+   "The dial is a tablist; arrow keys move between levels.",
+   "Undo buttons name the action: “Undo: Renamed 12 files”."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#autonomy-log"
+ },
+ {
+  "id": "agent-team",
+  "name": "Agent team",
+  "section": "AI",
+  "group": "Agents",
+  "keywords": [
+   "ai",
+   "multi",
+   "agent",
+   "handoff",
+   "orchestrator",
+   "delegate",
+   "parallel"
+  ],
+  "description": "Several agents working on one goal: who does what, who is waiting for whom, and where a person steps in.",
+  "do": [
+   "Give every agent one clear job.",
+   "Show what one agent is waiting for."
+  ],
+  "dont": [
+   "Show the talk between agents by default.",
+   "Let two agents change the same thing."
+  ],
+  "accessibility": [
+   "Read as a list: name, job, status.",
+   "Announce only finished and blocked."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#agent-team"
+ },
+ {
+  "id": "cost-estimate",
+  "name": "Cost & time estimate",
+  "section": "AI",
+  "group": "Agents",
+  "keywords": [
+   "ai",
+   "tokens",
+   "budget",
+   "price",
+   "limit",
+   "before",
+   "run"
+  ],
+  "description": "Tells people what a long job will cost and how long it will take, before it starts, and stops at a limit they set.",
+  "do": [
+   "Give a range when unsure: “10 to 15 minutes”.",
+   "Let people run it on a sample first."
+  ],
+  "dont": [
+   "Show only tokens. Most people think in money and minutes."
+  ],
+  "accessibility": [
+   "New estimates are announced politely."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#cost-estimate"
+ },
+ {
+  "id": "inline-assist",
+  "name": "Inline AI toolbar",
+  "section": "AI",
+  "group": "In your product",
+  "keywords": [
+   "selection",
+   "rewrite",
+   "improve",
+   "shorten",
+   "translate",
+   "ask",
+   "ai",
+   "editor"
+  ],
+  "description": "A small toolbar that appears when people select text, with quick AI actions and a way to ask anything about the selection.",
+  "do": [
+   "Keep 4 or 5 actions; put the rest behind “Ask AI”.",
+   "Show the result as a suggested edit, never replace text silently."
+  ],
+  "dont": [
+   "Cover the selected text."
+  ],
+  "accessibility": [
+   "Opens with ⌘/Ctrl+J on a selection; arrow keys move along the toolbar.",
+   "A role=\"toolbar\" with a label."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#inline-assist"
+ },
+ {
+  "id": "suggested-edits",
+  "name": "Suggested edits",
+  "section": "AI",
+  "group": "In your product",
+  "keywords": [
+   "diff",
+   "track",
+   "changes",
+   "accept",
+   "reject",
+   "rewrite",
+   "ai",
+   "edits"
+  ],
+  "description": "Shows AI changes as suggestions in the text: what is removed, what is added, with accept and reject on each one.",
+  "do": [
+   "Keep each suggestion small, so people can take some and not others.",
+   "Label who suggested it."
+  ],
+  "dont": [
+   "Apply AI edits without review in shared documents."
+  ],
+  "accessibility": [
+   "Deletions and insertions are announced as “deleted” and “inserted”, not by colour alone.",
+   "Each suggestion is reachable by keyboard; Enter accepts, Backspace rejects."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#suggested-edits"
+ },
+ {
+  "id": "ai-artifact",
+  "name": "Artifact card",
+  "section": "AI",
+  "group": "In your product",
+  "keywords": [
+   "generated",
+   "file",
+   "document",
+   "code",
+   "image",
+   "output",
+   "attachment",
+   "canvas"
+  ],
+  "description": "A card for something the AI made: a document, code, an image. It opens in a side panel, keeps versions, and can be downloaded.",
+  "do": [
+   "Show type, size and version on the card.",
+   "Open in a side panel so the chat stays visible."
+  ],
+  "dont": [
+   "Paste long documents into the chat itself."
+  ],
+  "accessibility": [
+   "The whole card is one link-like button plus separate icon buttons with names."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#ai-artifact"
+ },
+ {
+  "id": "generated-ui",
+  "name": "Generated UI",
+  "section": "AI",
+  "group": "In your product",
+  "keywords": [
+   "ai",
+   "generative",
+   "interface",
+   "form",
+   "dynamic",
+   "component",
+   "a2ui"
+  ],
+  "description": "The assistant answers with working components instead of text. It can only choose from Mudra, so the result is always on brand.",
+  "do": [
+   "Check the JSON against the component list and drop unknowns.",
+   "Keep typed values if the layout is made again."
+  ],
+  "dont": [
+   "Render HTML that a model wrote.",
+   "Change the layout while someone is using it."
+  ],
+  "accessibility": [
+   "Parts bring their own labels and keyboard support.",
+   "Announce the new form by its heading."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#generated-ui"
+ },
+ {
+  "id": "ai-chatbot",
+  "name": "AI chatbot widget",
+  "section": "AI",
+  "group": "AI patterns",
+  "keywords": [
+   "chatbot",
+   "widget",
+   "launcher",
+   "floating",
+   "embed",
+   "customise",
+   "bubble",
+   "plugin",
+   "support",
+   "bot"
+  ],
+  "description": "A ready-made chatbot people can drop into any site and make their own: bubble shape, colours, borders, and whether it floats in a corner or sits inside the page.",
+  "do": [
+   "Pick an accent with at least 4.5:1 contrast against white text; the builder warns you when it’s lower.",
+   "Use “Embedded” inside help articles and “Floating” on the rest of the site.",
+   "Keep the launcher label to two words."
+  ],
+  "dont": [
+   "Auto-open the chat on page load.",
+   "Cover the site’s own cookie or checkout buttons with the launcher."
+  ],
+  "accessibility": [
+   "The launcher is a button with aria-expanded; the window is a role=\"dialog\" labelled by the bot name.",
+   "Esc closes the window and returns focus to the launcher.",
+   "The builder checks the accent against white text and shows the contrast ratio."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#ai-chatbot"
+ },
+ {
+  "id": "ai-assistant",
+  "name": "AI assistant",
+  "section": "AI",
+  "group": "AI patterns",
+  "keywords": [
+   "chat",
+   "page",
+   "full",
+   "screen",
+   "pattern",
+   "copilot",
+   "assistant",
+   "layout"
+  ],
+  "description": "How the AI components work together in one screen: history on the left, the conversation with reasoning, tool calls and citations in the middle, and the composer at the bottom.",
+  "do": [
+   "Keep the composer pinned at the bottom.",
+   "Show agent status in the header so it’s visible while scrolling."
+  ],
+  "dont": [
+   "Open new chats for every question; keep context in one thread."
+  ],
+  "accessibility": [
+   "Landmarks: history is nav, the conversation is main with role=\"log\".",
+   "Each new answer is announced once when it finishes."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#ai-assistant"
+ }
+]

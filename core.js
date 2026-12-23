@@ -1,5 +1,16 @@
 /* Mudra — docs engine: helpers, page registry, router, nav, search, interactive behaviours. */
-const I = (n, s = 20, cls = '') => `<svg class="i ${cls}" data-i="${n}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+/* Icons are stored as "body~detail" path data. Outline draws both; filled fills the body and knocks the detail out. */
+let maskN = 0;
+const iconPaths = (n, fill) => {
+  const [b, d] = (ICONS[n] || '~').split('~');
+  const st = 'stroke-linecap="round" stroke-linejoin="round"';
+  if (!fill) return `<path d="${b}${d}" stroke="currentColor" stroke-width="1.5" ${st}/>`;
+  if (!b) return `<path d="${d}" stroke="currentColor" stroke-width="2.25" ${st}/>`;
+  if (!d) return `<path d="${b}" fill="currentColor" stroke="currentColor" stroke-width="1.5" ${st}/>`;
+  const m = 'im' + (++maskN);
+  return `<mask id="${m}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke-width="1.5" ${st}><path d="${d}" stroke="#fff"/><path d="${b}" fill="#fff" stroke="#fff"/><clipPath id="${m}c"><path d="${b}"/></clipPath><path d="${d}" stroke="#000" clip-path="url(#${m}c)"/></mask><path fill="currentColor" d="M0 0h24v24H0z" mask="url(#${m})"/>`;
+};
+const I = (n, s = 20, cls = '', fill) => `<svg class="i ${cls}" data-i="${n}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${iconPaths(n, fill)}</svg>`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const PAGES = [];
 const GROUPS = [];
@@ -11,7 +22,9 @@ let demoN = 0;
 function demo(title, html, o = {}) {
   const id = 'd' + (++demoN);
   const code = o.code || html;
-  return `<figure class="demo" id="${id}" data-title="${esc(title)}">
+  const pop = o.pad && html.includes('pop-wrap') && +(o.pad.match(/(\d+)px$/) || [])[1] >= 200;   /* overlays: show them open, and size the stage to the panel */
+  if (pop) html = html.replace('class="pop-wrap', 'class="pop-wrap open');
+  return `<figure class="demo${pop ? ' fit-pop' : ''}" id="${id}" data-title="${esc(title)}">
   <div class="demo-bar"><span class="t">${title}</span>
     <div class="seg-mini" role="group" aria-label="Preview theme"><button data-dmode="light" title="Light preview" aria-label="Light preview">${I('Sun03', 15)}</button><button data-dmode="dark" title="Dark preview" aria-label="Dark preview">${I('Moon02', 15)}</button></div>
     ${o.vp === false ? '' : `<div class="seg-mini" role="group" aria-label="Preview width"><button data-vp="web" class="on" title="Web" aria-label="Web width">${I('Computer', 15)}</button><button data-vp="mobile" title="Mobile" aria-label="Mobile width">${I('SmartPhone01', 15)}</button></div>`}
@@ -33,13 +46,19 @@ const codeBlock = (txt, lang = '') => `<div class="cblock"><div class="cbh"><spa
 /* Site sections (top bar) → groups (side nav) → pages. */
 const SECTIONS = [
   { id: 'start', name: 'Get started', groups: ['Get started'] },
-  { id: 'found', name: 'Foundations', groups: ['Foundations'] },
-  { id: 'comp', name: 'Components', groups: ['Overview', 'Forms', 'Data display', 'Tables', 'Feedback', 'Overlays', 'Navigation'] },
+  { id: 'found', name: 'Foundations', groups: ['Foundations', 'Motion'] },
+  { id: 'comp', name: 'Components', groups: ['Overview', 'Forms', 'Data display', 'Tables', 'Feedback', 'Overlays', 'Navigation', 'Mobile', 'Fintech'] },
   { id: 'pat', name: 'Patterns', groups: ['Data visualisation', 'Illustrations & banners'] },
   { id: 'ai', name: 'AI', groups: ['Conversation', 'Trust & safety', 'Agents', 'In your product', 'AI patterns'] },
 ];
 const sectionOf = p => SECTIONS.find(s => s.groups.includes(p.group)) || SECTIONS[0];
 const hasTabs = p => ['comp', 'pat', 'ai'].includes(sectionOf(p).id) && p.id !== 'components' && p.id !== 'illustrations';
+/* On-screen keyboards for phone previews: keyboard("text" | "email" | "num") */
+{
+const key = (k, c = '') => `<button class="${c}" ${/^</.test(k) ? '' : `data-k="${k}"`} tabindex="-1">${k}</button>`;
+const kbd = { text: () => ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? key(I('ArrowUp02', 18), 'w') : ''}${[...r].map(k => key(k)).join('')}${i === 2 ? key(I('Cancel01', 18), 'w') : ''}</div>`).join('') + `<div>${key('123', 'w')}${key(I('Smile', 18), 'w')}<button class="sp" tabindex="-1">space</button>${key('return', 'x')}</div>`, num: () => [[1, 2, 3], [4, 5, 6], [7, 8, 9], ['', 0, I('Cancel01', 20)]].map(r => `<div>${r.map(k => k === '' ? '<i></i>' : key(k)).join('')}</div>`).join(''), email: () => ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div>${[...r].map(k => key(k)).join('')}</div>`).join('') + `<div>${key('123', 'w')}<button class="sp" tabindex="-1">space</button>${key('@')}${key('.')}${key('next', 'x')}</div>` };
+window.keyboard = k => `<div class="mb-kb ${k}" aria-hidden="true">${kbd[k]()}</div>`;
+}
 const SPEC = {};   /* filled by pages-specs.js: sizes, redline, mobile screens, thumbnails, status */
 
 /* Design tab: hero phone, examples, spec, mobile, usage, a11y. */
@@ -66,7 +85,7 @@ function codeTab(p, designHtml) {
   const name = pascal(p.title.split('·')[0].replace('&', ''));
   const props = p.props || [];
   const jsxProps = props.filter(r => r[2] && !/false|^$/.test(r[2]) && !r[0].includes('/')).slice(0, 3).map(r => ` ${r[0]}=${/^\d+$/.test(r[2]) ? `{${r[2]}}` : `"${r[2]}"`}`).join('');
-  let h = sec('Install and import', 'The coded library is the next phase. Until then the HTML and CSS below work today with the tokens file; the React API shows the planned interface.', codeBlock(`<!-- Tokens + components -->\n<link rel="stylesheet" href="mudra-ui/styles.css">\n<script src="mudra-ui/tokens.js"></script>`, 'HTML') + codeBlock(`import { ${name} } from 'mudra-ui/react';\n\nexport function Example() {\n  return <${name}${jsxProps}>${/button|link|tag|chip|badge/i.test(name) ? 'Label' : ''}</${name}>;\n}`, 'React · planned API'));
+  let h = sec('Install and import', 'Link the stylesheet, copy the markup below, and it works in any framework. React components are planned; the second block shows the intended API.', codeBlock(`<link rel="stylesheet" href="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css">\n<script src="https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js" defer></script>`, 'HTML') + codeBlock(`import { ${name} } from 'mudra-ui/react';\n\nexport function Example() {\n  return <${name}${jsxProps}>${/button|link|tag|chip|badge/i.test(name) ? 'Label' : ''}</${name}>;\n}`, 'React · planned API'));
   if (props.length) h += sec('Props', 'Figma variant properties map one to one to these props.', table(['Prop', 'Type', 'Default', 'Description'], props.map(r => [`<code>${r[0]}</code>`, `<code>${esc(r[1])}</code>`, r[2] ? `<code>${esc(r[2])}</code>` : '—', r[3]])));
   if (ex.length) h += sec('Examples', `Markup for every example on the Design tab (${ex.length}).`, ex.map(e => `<h3>${e.t}</h3>` + codeBlock(e.c, 'HTML')).join(''));
   const tks = (p.tokens || []).filter(t => DS.SEM.light[t]);
@@ -79,7 +98,7 @@ function codeTab(p, designHtml) {
 function redline(o) {
   const s = 2, padX = o.px * s, ic = (o.icon || 0) * s, gap = o.icon && o.label ? o.gap * s : 0, fs = o.font * s;
   const lw = o.label ? Math.round(o.label.length * o.font * .58 * s) : 0;
-  const w = Math.max(o.w ? o.w * s : 0, padX * 2 + ic + gap + lw), h = o.h * s, r = Math.min(o.r * s, h / 2);
+  const w = Math.max(o.w ? o.w * s : 0, padX * 2 + ic + gap + lw + (lw ? 4 : 0)), h = o.h * s, r = Math.min(o.r * s, h / 2);
   const X = 110, Y = 70, W = w + X + 150, c = 'var(--error-default)', cy = Y + h / 2;
   const ix = X + padX, lx = ix + ic + gap;
   const gy = gap && o.px && (ix + ic + gap / 2) - (X + padX / 2) < 70 ? 44 : 0;
@@ -88,13 +107,14 @@ function redline(o) {
   let g = `<svg class="redline" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.name || 'Component'} spec: height ${o.h}px, horizontal padding ${o.px}px${o.icon ? `, icon ${o.icon}px, gap ${o.gap}px` : ''}, radius ${o.r}px">`;
   g += `<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="${r}" fill="${o.fill || 'var(--primary-default)'}" stroke="${o.stroke || 'none'}" stroke-width="${o.stroke ? 2 : 0}"/>`;
   g += `<rect x="${X}" y="${Y}" width="${padX}" height="${h}" fill="${c}" opacity=".14" rx="${r}"/><rect x="${X + w - padX}" y="${Y}" width="${padX}" height="${h}" fill="${c}" opacity=".14" rx="${r}"/>`;
-  if (ic) g += `<rect x="${ix}" y="${cy - ic / 2}" width="${ic}" height="${ic}" fill="none" stroke="${o.ink || '#fff'}" stroke-dasharray="4 3" stroke-width="1.5" opacity=".9"/><g transform="translate(${ix},${cy - ic / 2}) scale(${ic / 24})" fill="none" style="color:${o.ink || '#fff'}">${ICONS[o.iconName || 'Add01'] || ''}</g>`;
+  if (ic && o.dot) g += `<circle cx="${ix + ic / 2}" cy="${cy}" r="${ic / 2}" fill="${o.ink}"/>`;
+  else if (ic) g += `<rect x="${ix}" y="${cy - ic / 2}" width="${ic}" height="${ic}" fill="none" stroke="${o.ink || '#fff'}" stroke-dasharray="4 3" stroke-width="1.5" opacity=".9"/><g transform="translate(${ix},${cy - ic / 2}) scale(${ic / 24})" fill="none" style="color:${o.ink || '#fff'}">${iconPaths(o.iconName || 'Add01')}</g>`;
   if (gap) g += `<rect x="${ix + ic}" y="${cy - ic / 2}" width="${gap}" height="${ic}" fill="${c}" opacity=".28"/>`;
   if (lw) g += `<text x="${lx}" y="${cy + fs * .35}" style="font:${o.weight || 500} ${fs}px Inter,sans-serif" fill="${o.ink || '#fff'}">${o.label}</text>`;
   g += dim(X + w + 28, Y, X + w + 28, Y + h, `${o.h}`, X + w + 42, cy + 5, 'start') + `<text x="${X + w + 42}" y="${cy + 22}" class="rl-s">height</text>`;
   if (o.px) g += dim(X, Y + h + 24, X + padX, Y + h + 24, `${o.px}`, X + padX / 2, Y + h + 46) + `<text x="${X + padX / 2}" y="${Y + h + 62}" text-anchor="middle" class="rl-s">padding</text>`;
   if (gap) { g += dim(ix + ic, Y + h + 24 + gy, ix + ic + gap, Y + h + 24 + gy, `${o.gap}`, ix + ic + gap / 2, Y + h + 46 + gy) + `<text x="${ix + ic + gap / 2}" y="${Y + h + 62 + gy}" text-anchor="middle" class="rl-s">gap</text>`; }
-  if (ic) g += dim(ix, Y - 22, ix + ic, Y - 22, `${o.icon}`, ix + ic / 2, Y - 32) + `<text x="${ix + ic / 2}" y="${Y - 48}" text-anchor="middle" class="rl-s">icon</text>`;
+  if (ic) g += dim(ix, Y - 22, ix + ic, Y - 22, `${o.icon}`, ix + ic / 2, Y - 32) + `<text x="${ix + ic / 2}" y="${Y - 48}" text-anchor="middle" class="rl-s">${o.dot ? 'dot' : 'icon'}</text>`;
   g += `<path d="M${X + r * .3} ${Y + r * .3} L${X - 30} ${Y - 30}" stroke="${c}" stroke-width="1.5"/><text x="${X - 34}" y="${Y - 36}" text-anchor="end" class="rl-t">r ${o.r === 9999 ? 'full' : o.r}</text>`;
   if (lw) g += `<path d="M${lx + lw / 2} ${Y + h} L${lx + lw / 2} ${Y + h + 82 + gy}" stroke="${c}" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${lx + lw / 2}" y="${Y + h + 100 + gy}" text-anchor="middle" class="rl-t">${o.type || `${o.font}px · Medium`}</text>`;
   return g + '</svg>';
@@ -247,7 +267,6 @@ document.addEventListener('click', e => {
   if ((el = t.closest('[data-vp]'))) { const d = el.closest('.demo'); d.classList.toggle('mobile', el.dataset.vp === 'mobile'); el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); return; }
   if ((el = t.closest('[data-code]'))) { el.closest('.demo').classList.toggle('code'); el.classList.toggle('on'); return; }
   if ((el = t.closest('[data-copy]'))) { const txt = el.dataset.copy || el.closest('.cblock,.demo-code,.demo').querySelector('pre').innerText; navigator.clipboard?.writeText(txt).then(() => { el.innerHTML = I('Tick02', 14) + ' Copied'; setTimeout(() => el.innerHTML = I('Copy01', 14) + ' Copy', 1400); }).catch(() => { }); return; }
-  if ((el = t.closest('.icon-cell'))) { const n = el.dataset.n; navigator.clipboard?.writeText(n + 'Icon').catch(() => { }); el.querySelector('span').textContent = 'Copied'; setTimeout(() => el.querySelector('span').textContent = n, 1000); return; }
   if (t.closest('#modeBtn')) { setMode(root.dataset.mode === 'dark' ? 'light' : 'dark', 1); return; }
   if (t.closest('#menuBtn') || t.closest('.s-scrim')) { document.body.classList.toggle('nav-open'); return; }
   if ((el = t.closest('[data-toast]'))) { toast(el.dataset.toast); }
@@ -329,8 +348,11 @@ function stepGo(b) {
   w.querySelector('[data-stepgo=back]').disabled = n === 0; const nx = w.querySelector('[data-stepgo=next]'); nx.textContent = n >= st.length - 1 ? 'Finish' : 'Continue'; nx.disabled = n >= st.length;
 }
 function initDynamic(scope) {
+  if (window.plusInit) plusInit(scope);
   scope.querySelectorAll('.slider input[type=range]').forEach(t => t.dispatchEvent(new Event('input', { bubbles: true })));
   scope.querySelectorAll('input[data-indet]').forEach(i => i.indeterminate = true);
+  scope.querySelectorAll('.time .colm').forEach(m => { const s = m.querySelector('.sel'); if (s) m.scrollTop = s.offsetTop - m.offsetTop; });
+  scope.querySelectorAll('.fit-pop').forEach(d => { const pn = d.querySelector('.pop-wrap.open>.panel'), st = d.querySelector('.demo-stage'); if (pn) { const w = pn.parentNode; st.style.paddingBottom = Math.max(40, pn.offsetTop + pn.offsetHeight - w.offsetHeight + 40) + 'px'; } });
   scope.querySelectorAll('[data-chart]').forEach(el => CHARTS[el.dataset.chart] && CHARTS[el.dataset.chart](el));
 }
 

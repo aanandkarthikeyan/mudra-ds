@@ -1,0 +1,245 @@
+# Mudra
+
+> A design system built for people and for AI: 180 pages of components, patterns and foundations, with light and dark themes, for web and mobile.
+
+- Styles: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css, behaviours: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js
+- Tokens: https://aanandkarthikeyan.github.io/mudra-ds/dist/tokens.json, component facts: https://aanandkarthikeyan.github.io/mudra-ds/dist/components.json
+- Use CSS variables such as var(--primary-default), never raw hex. Dark theme: data-mode="dark" on <html>.
+- Headings use var(--font-heading), everything else var(--font-body). One primary button per view.
+
+## Get started
+
+- [Overview](https://aanandkarthikeyan.github.io/mudra-ds/#overview): 
+- [Master guidelines](https://aanandkarthikeyan.github.io/mudra-ds/#guidelines): The rules that hold the system together. Read this page once, then use the component pages as reference.
+- [Design tokens](https://aanandkarthikeyan.github.io/mudra-ds/#tokens): Every semantic token with its light and dark value. These are the names to use in Figma variables and CSS custom properties.
+- [Theme studio](https://aanandkarthikeyan.github.io/mudra-ds/#theme-studio): Make Mudra yours. Change the accent, corners and heading font, and the whole site follows. Then copy the CSS.
+- [Use with AI](https://aanandkarthikeyan.github.io/mudra-ds/#for-ai): Mudra is written for people and for the tools they build with. Point an assistant at these files and it will use the right component, token and words.
+
+## Foundations
+
+- [Colors](https://aanandkarthikeyan.github.io/mudra-ds/#colors): A blue primary, an indigo secondary, a cool neutral ramp and four status colours. Each ramp runs from 50 to 950 so there is always a step that passes contrast.
+- [Data viz colors](https://aanandkarthikeyan.github.io/mudra-ds/#dataviz-colors): A separate palette tuned for charts. Eight categorical colours that stay distinct for common colour-vision deficiencies, plus sequential and diverging ramps.
+- [Typography](https://aanandkarthikeyan.github.io/mudra-ds/#typography): Two families with clear jobs. Literata, a contemporary serif, sets every heading in Regular. Inter sets body copy, labels and UI. Seventeen styles cover everything from hero headlines to captions.
+- [Spacing & grid](https://aanandkarthikeyan.github.io/mudra-ds/#spacing): A 4px base unit. Spacing tokens are the only values used for padding, gaps and margins, so rhythm stays consistent across screens.
+- [Breakpoints & responsive](https://aanandkarthikeyan.github.io/mudra-ds/#breakpoints): Five breakpoints and one rule: design mobile first, then add columns. Every component in this system works from 320px up.
+- [Radius](https://aanandkarthikeyan.github.io/mudra-ds/#radius): Eight corner radii. Smaller controls get smaller corners so nested shapes stay optically consistent.
+- [Borders & strokes](https://aanandkarthikeyan.github.io/mudra-ds/#borders): Three widths and four colours. Borders separate and define; they should never compete with content.
+- [Elevation](https://aanandkarthikeyan.github.io/mudra-ds/#elevation): Six levels of shadow describe how far a surface floats above the page. In dark mode shadows deepen and surfaces lighten to keep depth visible.
+- [Iconography](https://aanandkarthikeyan.github.io/mudra-ds/#iconography): Over 800 icons in 21 categories, from fintech to food. Every icon comes as an outline and a filled version drawn from the same path, so the pair always lines up.
+- [Logo & app icon](https://aanandkarthikeyan.github.io/mudra-ds/#logo): Mudra means a gesture of the hand, and in Sanskrit the bindu is the point every form grows from. The mark is a lowercase m whose middle stroke has become that point: two fingertips meeting.
+- [Content & voice](https://aanandkarthikeyan.github.io/mudra-ds/#content-voice): Words are part of the interface. Write like a helpful person at the counter: short, plain and kind.
+- [Density](https://aanandkarthikeyan.github.io/mudra-ds/#density): Three densities change spacing, never type size. Pick one per product; let people switch in tables.
+- [Haptics & sound](https://aanandkarthikeyan.github.io/mudra-ds/#haptics-sound): Touch and sound confirm what the eye might miss. Use few, and always with something visible.
+- [Localisation & RTL](https://aanandkarthikeyan.github.io/mudra-ds/#localisation): Layouts flip, words grow and numbers change shape. Build for it from the first screen.
+- [Layers & states](https://aanandkarthikeyan.github.io/mudra-ds/#layers): A fixed order decides what sits on top. State layers show hover, focus and press the same way on every surface.
+
+## Motion
+
+- [Motion basics](https://aanandkarthikeyan.github.io/mudra-ds/#motion): Motion explains change: where something came from, where it went and what just happened. It is short, purposeful, built from tokens, and switches to simple fades when someone asks for reduced motion.
+- [Chart motion](https://aanandkarthikeyan.github.io/mudra-ds/#motion-charts): 18 ways for data to arrive. Motion here explains the shape of the data: bars grow from their axis, lines travel through time, slices share one whole.
+- [List & layout motion](https://aanandkarthikeyan.github.io/mudra-ds/#motion-lists): How items arrive, leave, sort and grow. The same few moves cover feeds, tables, grids and boards.
+- [Loaders & feedback](https://aanandkarthikeyan.github.io/mudra-ds/#motion-feedback): Signals for waiting, success and failure. Loaders loop quietly; results play once and stop.
+- [Text & number motion](https://aanandkarthikeyan.github.io/mudra-ds/#motion-text): Movement for words and values. Use one per screen, on the thing that matters most.
+- [Screen & overlay motion](https://aanandkarthikeyan.github.io/mudra-ds/#motion-screens): How screens, sheets and menus come and go. Direction tells people where they are: deeper is right, up is temporary.
+
+## Overview
+
+- [All components](https://aanandkarthikeyan.github.io/mudra-ds/#components): Every component in the system, grouped by what it does. Each one has a Design tab with specs, states and mobile examples, and a Code tab with markup, props and tokens.
+
+## Forms
+
+- [Button](https://aanandkarthikeyan.github.io/mudra-ds/#button): Buttons start actions. Seven variants, four sizes, and every state from hover to loading. One primary button per view.
+- [Icon button](https://aanandkarthikeyan.github.io/mudra-ds/#icon-button): A button with only an icon. For toolbars, compact rows and floating actions. Always has a label for assistive tech and a tooltip on hover.
+- [Button group](https://aanandkarthikeyan.github.io/mudra-ds/#button-group): Related buttons joined into one control: toggle groups for switching a view, and split buttons for a main action with alternatives.
+- [Text input](https://aanandkarthikeyan.github.io/mudra-ds/#text-input): Single-line text entry. Always with a visible label. Helper text explains, error text tells people how to fix it.
+- [Textarea](https://aanandkarthikeyan.github.io/mudra-ds/#textarea): Multi-line text for comments, descriptions and messages. Resizes vertically and can show a character count.
+- [Search](https://aanandkarthikeyan.github.io/mudra-ds/#search): A text field tuned for finding things: a leading search icon, a clear button and optional keyboard shortcut.
+- [Password](https://aanandkarthikeyan.github.io/mudra-ds/#password): A text field that hides its value, with a show/hide toggle and an optional strength meter.
+- [OTP input](https://aanandkarthikeyan.github.io/mudra-ds/#otp): A row of single-digit boxes for one-time codes. Typing moves forward, Backspace moves back, and paste fills every box.
+- [Number stepper](https://aanandkarthikeyan.github.io/mudra-ds/#number-stepper): A number field with minus and plus buttons, for small quantities where tapping beats typing.
+- [Select](https://aanandkarthikeyan.github.io/mudra-ds/#select): Pick one option from a list. Opens a menu of choices with the current one ticked.
+- [Combobox](https://aanandkarthikeyan.github.io/mudra-ds/#combobox): A select you can type into. Filters long lists as you type and can allow several selections as tags.
+- [Checkbox](https://aanandkarthikeyan.github.io/mudra-ds/#checkbox): Turn an option on or off, or choose several from a list. Supports an indeterminate state for “some selected”.
+- [Radio](https://aanandkarthikeyan.github.io/mudra-ds/#radio): Choose exactly one option from a small set. All options stay visible.
+- [Toggle](https://aanandkarthikeyan.github.io/mudra-ds/#toggle): A switch for settings that take effect immediately, like turning on notifications.
+- [Slider](https://aanandkarthikeyan.github.io/mudra-ds/#slider): Pick a value from a range by dragging. Good for volume, price filters and anything where the exact number matters less than the feel.
+- [File upload](https://aanandkarthikeyan.github.io/mudra-ds/#file-upload): Drop or browse for files. Shows progress for each file and clear errors when a file is rejected.
+- [Date picker](https://aanandkarthikeyan.github.io/mudra-ds/#date-picker): Choose a date or a range from a calendar. People can also type the date directly.
+- [Time picker](https://aanandkarthikeyan.github.io/mudra-ds/#time-picker): Choose a time from scrolling columns for hours, minutes and AM/PM, or type it.
+- [Form field](https://aanandkarthikeyan.github.io/mudra-ds/#form-field): The wrapper every input sits in: label, optional or required marker, the control, helper text and error text. Plus the layout rules for whole forms.
+- [Rating](https://aanandkarthikeyan.github.io/mudra-ds/#rating): Lets people score something, or shows an average score. Tap a star to rate; tap it again to clear.
+- [Range slider](https://aanandkarthikeyan.github.io/mudra-ds/#range-slider): Two handles that set a minimum and a maximum. Use it for price, time and size filters.
+- [Color picker](https://aanandkarthikeyan.github.io/mudra-ds/#color-picker): Choose a colour from swatches, a spectrum or a hex value. The contrast check tells people whether text will be readable.
+- [Phone input](https://aanandkarthikeyan.github.io/mudra-ds/#phone-input): A number field with a country code. It formats as people type and keeps the code out of the number.
+- [Mentions](https://aanandkarthikeyan.github.io/mudra-ds/#mentions): Type @ to tag a person, or # for a topic, without leaving the text field.
+- [Cascader](https://aanandkarthikeyan.github.io/mudra-ds/#cascader): Pick from a hierarchy one level at a time: country, state, city; or category, type, product.
+- [Transfer list](https://aanandkarthikeyan.github.io/mudra-ds/#transfer): Move items between two lists: columns to show, members to add, permissions to grant.
+- [Inline edit](https://aanandkarthikeyan.github.io/mudra-ds/#inline-edit): Text that turns into a field when people click it. Best for titles, names and single values.
+- [Rich text editor](https://aanandkarthikeyan.github.io/mudra-ds/#rich-text): A text area with formatting for comments, notes and long descriptions.
+- [Signature pad](https://aanandkarthikeyan.github.io/mudra-ds/#signature): Sign with a finger, pen or mouse. Offer typing as an equal alternative.
+
+## Data display
+
+- [Badge](https://aanandkarthikeyan.github.io/mudra-ds/#badge): Small labels for status and counts. Badges are read-only; for removable or clickable labels use Tag or Chip.
+- [Tag](https://aanandkarthikeyan.github.io/mudra-ds/#tag): Labels that categorise content and can be removed. Used for filters, keywords and multi-select values.
+- [Chip](https://aanandkarthikeyan.github.io/mudra-ds/#chip): Interactive pills for filtering and quick choices. They toggle on and off.
+- [Avatar](https://aanandkarthikeyan.github.io/mudra-ds/#avatar): A person or organisation, shown as a photo, initials or icon, with an optional presence dot.
+- [Avatar group](https://aanandkarthikeyan.github.io/mudra-ds/#avatar-group): Overlapping avatars to show who is involved, with a “+N” for the rest.
+- [Card](https://aanandkarthikeyan.github.io/mudra-ds/#card): One component, endless layouts. The Card is a shell with four slots: Media, Header, Body and Footer. Drop any approved content into a slot instead of building a new card.
+- [List](https://aanandkarthikeyan.github.io/mudra-ds/#list): Rows of related items. Each row has optional leading media, a title and description, and trailing meta or actions.
+- [Accordion](https://aanandkarthikeyan.github.io/mudra-ds/#accordion): Stacked sections that expand to reveal content. Good for FAQs and long settings pages.
+- [Divider](https://aanandkarthikeyan.github.io/mudra-ds/#divider): A thin line that separates content into groups.
+- [Tooltip](https://aanandkarthikeyan.github.io/mudra-ds/#tooltip): A short label that appears on hover or focus. For extra hints, never essential information.
+- [Popover](https://aanandkarthikeyan.github.io/mudra-ds/#popover): A small floating panel anchored to a trigger. Unlike a tooltip it can hold actions and stays open until dismissed.
+- [Keyboard shortcut](https://aanandkarthikeyan.github.io/mudra-ds/#kbd): Shows a key or key combination, in menus, tooltips and help pages.
+- [Tree](https://aanandkarthikeyan.github.io/mudra-ds/#tree): Shows nested items that open and close, such as folders, categories or a page outline.
+- [Timeline](https://aanandkarthikeyan.github.io/mudra-ds/#timeline): Events in order, newest first for history or oldest first for progress.
+- [Statistic](https://aanandkarthikeyan.github.io/mudra-ds/#statistic): One important number with its label and its change. Group two to four across the top of a page.
+- [Descriptions](https://aanandkarthikeyan.github.io/mudra-ds/#descriptions): Label and value pairs for one thing: an order, a person, a payment.
+- [Carousel](https://aanandkarthikeyan.github.io/mudra-ds/#carousel): A row of slides people swipe or step through. It uses native scrolling, so touch feels right.
+- [Image gallery](https://aanandkarthikeyan.github.io/mudra-ds/#image-gallery): A grid of pictures that opens into a full-screen viewer with next, previous and close.
+- [Calendar](https://aanandkarthikeyan.github.io/mudra-ds/#calendar): A month view for events. For choosing a date in a form, use the date picker.
+- [QR code](https://aanandkarthikeyan.github.io/mudra-ds/#qr-code): A code people scan to open a link, pay or check in. Always give the same thing as a link or number.
+- [Kanban board](https://aanandkarthikeyan.github.io/mudra-ds/#kanban): Work in columns. Drag a card, or use its menu to move it.
+- [Masonry](https://aanandkarthikeyan.github.io/mudra-ds/#masonry): A grid for tiles of different heights, with no gaps between rows.
+- [Comment thread](https://aanandkarthikeyan.github.io/mudra-ds/#comments): Comments with replies, reactions and a composer. One level of nesting keeps it readable.
+
+## Tables
+
+- [Data table · sticky column](https://aanandkarthikeyan.github.io/mudra-ds/#data-table): For wide data. The table scrolls sideways while the first column (the row’s identity) stays pinned, and the header stays pinned when scrolling down. Sort, select, search and paginate.
+- [Comparison table](https://aanandkarthikeyan.github.io/mudra-ds/#comparison-table): A static table that compares a fixed set of options side by side, such as plans or products. Groups features, highlights the recommended column, and uses ticks and dashes rather than colour alone.
+
+## Feedback
+
+- [Alert](https://aanandkarthikeyan.github.io/mudra-ds/#alert): Inline messages about the current page or section. They stay until the situation changes or someone dismisses them.
+- [Toast](https://aanandkarthikeyan.github.io/mudra-ds/#toast): Brief, non-blocking confirmation that appears in a corner and leaves on its own after a few seconds.
+- [Announcement bar](https://aanandkarthikeyan.github.io/mudra-ds/#banner): A full-width bar at the top of the app for system-wide messages. For promotional banners with illustrations, see Illustrations & banners.
+- [Progress bar](https://aanandkarthikeyan.github.io/mudra-ds/#progress-bar): Shows how far along a task is. Determinate when you know the percentage, indeterminate when you don’t.
+- [Progress circle](https://aanandkarthikeyan.github.io/mudra-ds/#progress-circle): Circular progress for compact spaces: dashboards, avatars, upload buttons.
+- [Spinner](https://aanandkarthikeyan.github.io/mudra-ds/#spinner): An indeterminate loading indicator for short waits inside a component.
+- [Skeleton](https://aanandkarthikeyan.github.io/mudra-ds/#skeleton): Grey placeholder shapes that mirror the layout while content loads. They make waiting feel shorter and prevent layout shift.
+- [Empty state](https://aanandkarthikeyan.github.io/mudra-ds/#empty-state): What people see when there is nothing to show yet. Say why it’s empty and give the next step: one action, two side by side, or none when nothing is needed.
+- [Error pages](https://aanandkarthikeyan.github.io/mudra-ds/#error-page): Full-page states for broken links, server errors and lost connection. Calm, honest, with a way out.
+- [Result](https://aanandkarthikeyan.github.io/mudra-ds/#result): Closes a task by saying what happened and what to do next.
+- [Popconfirm](https://aanandkarthikeyan.github.io/mudra-ds/#popconfirm): A small confirmation beside the button that asked for it. Lighter than a modal.
+- [Tour & coach marks](https://aanandkarthikeyan.github.io/mudra-ds/#tour): Points out a few things in the real interface, one at a time.
+- [Snackbar](https://aanandkarthikeyan.github.io/mudra-ds/#snackbar): A one-line message at the bottom of a phone screen, with at most one action. Toasts are its web cousin.
+- [Gauge & rings](https://aanandkarthikeyan.github.io/mudra-ds/#gauge): Shows how close a value is to its limit or goal. Rings compare up to three goals at once.
+
+## Overlays
+
+- [Modal](https://aanandkarthikeyan.github.io/mudra-ds/#modal): A dialog that blocks the page until the person responds. On mobile it becomes a bottom sheet.
+- [Drawer](https://aanandkarthikeyan.github.io/mudra-ds/#drawer): A panel that slides in from the edge for secondary tasks such as filters, details or settings, keeping the page in view.
+- [Dropdown menu](https://aanandkarthikeyan.github.io/mudra-ds/#dropdown-menu): A list of actions that opens from a button. For choosing a value, use Select.
+- [Context menu](https://aanandkarthikeyan.github.io/mudra-ds/#context-menu): A menu that appears where you right-click or long-press, with actions for that item.
+- [Command palette](https://aanandkarthikeyan.github.io/mudra-ds/#command-palette): A keyboard-first search for pages and actions. Press Ctrl/⌘ + K anywhere on this site.
+- [Rich tooltip](https://aanandkarthikeyan.github.io/mudra-ds/#rich-tooltip): A tooltip with a title, a sentence and one link, for ideas that need more than a label.
+
+## Navigation
+
+- [Tabs](https://aanandkarthikeyan.github.io/mudra-ds/#tabs): Switch between related views on the same page without leaving it.
+- [Segmented control](https://aanandkarthikeyan.github.io/mudra-ds/#segmented-control): A compact set of mutually exclusive options, like a physical switch. Best for 2–5 short options that change a view.
+- [Breadcrumbs](https://aanandkarthikeyan.github.io/mudra-ds/#breadcrumbs): Shows where a page sits in the hierarchy and lets people jump back up.
+- [Pagination](https://aanandkarthikeyan.github.io/mudra-ds/#pagination): Moves through long lists one page at a time.
+- [Stepper](https://aanandkarthikeyan.github.io/mudra-ds/#stepper): Shows progress through a multi-step task such as checkout or onboarding.
+- [Top bar](https://aanandkarthikeyan.github.io/mudra-ds/#top-bar): The header that holds the brand, primary navigation, search and account. Desktop and mobile versions.
+- [Sidebar](https://aanandkarthikeyan.github.io/mudra-ds/#sidebar): Vertical navigation for apps with many sections. Collapses to icons on smaller screens.
+- [Bottom navigation](https://aanandkarthikeyan.github.io/mudra-ds/#bottom-nav): Mobile navigation for 3–5 top-level destinations, always within thumb reach.
+- [Link](https://aanandkarthikeyan.github.io/mudra-ds/#link): Navigates to another page or resource. Underlined inside text so it’s identifiable without colour.
+- [Anchor nav](https://aanandkarthikeyan.github.io/mudra-ds/#anchor-nav): A list of sections on a long page. The current one is marked as people scroll.
+- [Navigation rail](https://aanandkarthikeyan.github.io/mudra-ds/#navigation-rail): Bottom navigation, turned on its side for tablets and small laptops. Three to seven destinations.
+- [FAB menu](https://aanandkarthikeyan.github.io/mudra-ds/#fab-menu): The main action of a screen, floating within thumb reach. It can open into a few related actions.
+- [Floating toolbar](https://aanandkarthikeyan.github.io/mudra-ds/#floating-toolbar): A pill of actions that floats over the content it works on.
+- [Splitter](https://aanandkarthikeyan.github.io/mudra-ds/#splitter): Two panes with a handle between them. People choose how much room each one gets.
+
+## Mobile
+
+- [Pull to refresh](https://aanandkarthikeyan.github.io/mudra-ds/#pull-to-refresh): Pull a list down past its top to load new items. The spinner follows the finger, then holds until the data arrives.
+- [Swipe actions](https://aanandkarthikeyan.github.io/mudra-ds/#swipe-actions): Swipe a row sideways to reveal quick actions. Swipe left for actions on the item, right for one positive action.
+- [Wheel picker](https://aanandkarthikeyan.github.io/mudra-ds/#wheel-picker): Columns that spin to a value. Good for time, short dates and units on touch screens.
+- [Onboarding](https://aanandkarthikeyan.github.io/mudra-ds/#onboarding): Up to three screens that show why the app is worth it. Each has one picture, one idea and one button.
+- [Notification](https://aanandkarthikeyan.github.io/mudra-ds/#notification): A message outside the app. It says who, what and why now in two lines, and works without opening anything.
+- [Widgets](https://aanandkarthikeyan.github.io/mudra-ds/#widgets): One glance at the most useful thing, on the home screen. Three sizes, one tap target each for small.
+- [Live activity](https://aanandkarthikeyan.github.io/mudra-ds/#live-activity): Something happening now, always in view: a ride, a delivery, a timer. It grows when people touch it.
+- [Keyboards](https://aanandkarthikeyan.github.io/mudra-ds/#keyboards): The right keyboard removes half the typing errors. Set the input type and mode for every field.
+
+## Fintech
+
+- [Payment card](https://aanandkarthikeyan.github.io/mudra-ds/#payment-card): Shows a bank card with only the details people need. The number stays hidden until they ask.
+- [QR & UPI pay](https://aanandkarthikeyan.github.io/mudra-ds/#qr-pay): Pay by scanning, or show a code to be paid. Built for UPI, and works for any QR scheme.
+- [PIN pad](https://aanandkarthikeyan.github.io/mudra-ds/#pin-pad): Enter a short code with large keys. It offers face or fingerprint first and recovers calmly from mistakes.
+- [Amount input](https://aanandkarthikeyan.github.io/mudra-ds/#amount-input): The amount is the page. Large type, live grouping and quick picks for common values.
+- [Transaction list](https://aanandkarthikeyan.github.io/mudra-ds/#transactions): Money in and out, grouped by day. Who, when and how much in one line, with status only when it matters.
+- [Currency exchange](https://aanandkarthikeyan.github.io/mudra-ds/#exchange): Convert between two currencies with the rate, fee and arrival time in plain sight.
+- [Portfolio summary](https://aanandkarthikeyan.github.io/mudra-ds/#portfolio): What people own, what it is worth and how it has changed. Facts only, never advice.
+- [Identity check](https://aanandkarthikeyan.github.io/mudra-ds/#kyc): Collects proof of identity in small steps, says why each one is needed and shows how long is left.
+
+## Data visualisation
+
+- [Pie & donut](https://aanandkarthikeyan.github.io/mudra-ds/#pie-chart): Part-to-whole for a few categories. Hover a slice to see its share. Prefer a donut: the centre holds the total.
+- [Bar chart](https://aanandkarthikeyan.github.io/mudra-ds/#bar-chart): Compare values across categories. Grouped for side-by-side, stacked for composition.
+- [Line & area](https://aanandkarthikeyan.github.io/mudra-ds/#line-chart): Trends over time. Hover to see every series at that point. Area charts fill under the line for volume.
+- [Legend & chart tooltip](https://aanandkarthikeyan.github.io/mudra-ds/#legend-tooltip): The pieces that explain a chart: legends name the series and tooltips show exact values on hover.
+- [Radar](https://aanandkarthikeyan.github.io/mudra-ds/#radar-chart): Compares the shape of one or two things across five to eight measures on the same scale.
+- [Heatmap](https://aanandkarthikeyan.github.io/mudra-ds/#heatmap): Shows how much, across two dimensions, through the depth of one colour.
+- [Scatter & bubble](https://aanandkarthikeyan.github.io/mudra-ds/#scatter-chart): Shows how two measures relate. Bubble size can add a third.
+- [Funnel](https://aanandkarthikeyan.github.io/mudra-ds/#funnel-chart): Shows how many people make it through each step, and where most leave.
+- [Sparkline](https://aanandkarthikeyan.github.io/mudra-ds/#sparkline): A tiny chart without axes that sits in a line of text, a table row or a stat.
+- [Treemap](https://aanandkarthikeyan.github.io/mudra-ds/#treemap): Shows parts of a whole when there are too many for a donut. Bigger tile, bigger share.
+- [Waterfall](https://aanandkarthikeyan.github.io/mudra-ds/#waterfall-chart): Explains how a starting value became an ending value, step by step.
+- [Candlestick](https://aanandkarthikeyan.github.io/mudra-ds/#candlestick): Shows the open, high, low and close of a price in each period.
+
+## Illustrations & banners
+
+- [Banners](https://aanandkarthikeyan.github.io/mudra-ds/#banners): Promotional surfaces in three sizes: large hero banners, small inline banners and extra-small strips. All illustrations are drawn with tokens, so they recolour in dark mode.
+- [Bottom sheet](https://aanandkarthikeyan.github.io/mudra-ds/#bottom-sheet): A mobile surface that rises from the bottom: an illustration, a heading, body copy and one or two actions. For permissions, confirmations, offers and quick choices on phones.
+- [Popup](https://aanandkarthikeyan.github.io/mudra-ds/#popup): A centred illustrated dialog for announcements, offers, celebrations and important confirmations. Same anatomy as the bottom sheet, so content moves between them unchanged.
+- [Illustration guidelines](https://aanandkarthikeyan.github.io/mudra-ds/#illustrations): The illustration style: flat shapes, token colours, soft circular backdrops, rounded strokes. Built from tokens so every piece works in both themes.
+
+## Conversation
+
+- [Prompt input](https://aanandkarthikeyan.github.io/mudra-ds/#prompt-input): The composer where people write to an AI. It grows with the text, takes files, and its send button becomes a stop button while the AI is answering.
+- [Voice input](https://aanandkarthikeyan.github.io/mudra-ds/#voice-input): Lets people speak instead of type. It shows clearly when it is listening, turns speech into editable text, and never sends without a check.
+- [Model picker](https://aanandkarthikeyan.github.io/mudra-ds/#model-picker): Lets people choose which AI model answers. Models are described by what they are good at, with simple speed and depth signals instead of technical names.
+- [Context chips](https://aanandkarthikeyan.github.io/mudra-ds/#context-chips): Shows what the AI can see right now: files, pages, memory and connected apps. People can remove anything they don’t want used.
+- [Message](https://aanandkarthikeyan.github.io/mudra-ds/#ai-message): One turn in a conversation. People’s messages sit in a quiet bubble on the right; the AI’s answer reads like a document, streams in word by word, and keeps code and tables readable.
+- [Reasoning](https://aanandkarthikeyan.github.io/mudra-ds/#reasoning): A collapsible “Thinking” panel that shows how the AI worked toward its answer. Live while it thinks, then folds to one line.
+- [Prompt starters](https://aanandkarthikeyan.github.io/mudra-ds/#prompt-starters): The welcome screen of an empty chat, with a few suggested prompts that show what the AI is good at.
+- [Response actions](https://aanandkarthikeyan.github.io/mudra-ds/#response-actions): Quiet actions under each answer: copy, rate, regenerate and branch. A thumbs-down asks why, so the feedback is useful.
+- [Image generation](https://aanandkarthikeyan.github.io/mudra-ds/#image-generation): Turns a prompt into pictures. Shows progress, offers variations and marks every result as made with AI.
+- [Compare answers](https://aanandkarthikeyan.github.io/mudra-ds/#compare-answers): Two answers to one question, side by side. People pick the better one, and the choice improves the next answer.
+- [Live voice](https://aanandkarthikeyan.github.io/mudra-ds/#live-voice): Talking with an assistant in real time. The orb shows who is speaking, and captions show what was heard.
+- [Prompt library](https://aanandkarthikeyan.github.io/mudra-ds/#prompt-library): Prompts worth keeping, with blanks to fill in. Teams share what works instead of starting from nothing.
+
+## Trust & safety
+
+- [Citations and sources](https://aanandkarthikeyan.github.io/mudra-ds/#citations): Numbered chips tie each claim to its source. Hover or focus a chip to preview it, and flag a source that is wrong or does not say what the AI claims.
+- [AI label](https://aanandkarthikeyan.github.io/mudra-ds/#ai-label): Marks anything made with AI. Unlike a plain sparkle icon, it opens to explain how the content was made and from what.
+- [Confidence signal](https://aanandkarthikeyan.github.io/mudra-ds/#confidence): Tells people how sure the AI is. When confidence is low, it asks them to check before they rely on the answer.
+- [Challenge a claim](https://aanandkarthikeyan.github.io/mudra-ds/#challenge-claim): Lets people point at one sentence and say “this is wrong”. The AI rechecks just that claim and shows the fix in place, instead of starting over.
+- [Usage meter](https://aanandkarthikeyan.github.io/mudra-ds/#usage-meter): Shows how much AI people have used and what is left, before they hit a limit, in units they understand.
+- [Consent & data use](https://aanandkarthikeyan.github.io/mudra-ds/#data-consent): Says what an AI feature reads, where it goes and how long it stays, before it runs. Every line can be turned off.
+- [Memory manager](https://aanandkarthikeyan.github.io/mudra-ds/#memory-manager): Shows what the assistant remembers about someone, where it learned it, and lets them correct or erase it.
+- [Answer feedback](https://aanandkarthikeyan.github.io/mudra-ds/#ai-feedback): Asks what was wrong in one tap, then says what will happen with it.
+
+## Agents
+
+- [Tool call](https://aanandkarthikeyan.github.io/mudra-ds/#tool-call): A card for each action the AI takes, such as searching the web or editing a file. It shows what ran, with what input, and what came back.
+- [Agent status](https://aanandkarthikeyan.github.io/mudra-ds/#agent-status): A small, always-visible sign of what an AI agent is doing right now. The most important state is “Waiting for you”.
+- [Plan preview](https://aanandkarthikeyan.github.io/mudra-ds/#plan-preview): Before an agent acts, it shows its plan. People can run it, skip steps, or do it themselves.
+- [Approval request](https://aanandkarthikeyan.github.io/mudra-ds/#approval-request): The agent pauses and asks before a risky step. It says exactly what will happen and warns when the step can’t be undone.
+- [Autonomy and action log](https://aanandkarthikeyan.github.io/mudra-ds/#autonomy-log): Two controls that keep people in charge of an agent: a dial for how much it may do alone, and a log of everything it did, with undo.
+- [Agent team](https://aanandkarthikeyan.github.io/mudra-ds/#agent-team): Several agents working on one goal: who does what, who is waiting for whom, and where a person steps in.
+- [Cost & time estimate](https://aanandkarthikeyan.github.io/mudra-ds/#cost-estimate): Tells people what a long job will cost and how long it will take, before it starts, and stops at a limit they set.
+
+## In your product
+
+- [Inline AI toolbar](https://aanandkarthikeyan.github.io/mudra-ds/#inline-assist): A small toolbar that appears when people select text, with quick AI actions and a way to ask anything about the selection.
+- [Suggested edits](https://aanandkarthikeyan.github.io/mudra-ds/#suggested-edits): Shows AI changes as suggestions in the text: what is removed, what is added, with accept and reject on each one.
+- [Artifact card](https://aanandkarthikeyan.github.io/mudra-ds/#ai-artifact): A card for something the AI made: a document, code, an image. It opens in a side panel, keeps versions, and can be downloaded.
+- [Generated UI](https://aanandkarthikeyan.github.io/mudra-ds/#generated-ui): The assistant answers with working components instead of text. It can only choose from Mudra, so the result is always on brand.
+
+## AI patterns
+
+- [AI chatbot widget](https://aanandkarthikeyan.github.io/mudra-ds/#ai-chatbot): A ready-made chatbot people can drop into any site and make their own: bubble shape, colours, borders, and whether it floats in a corner or sits inside the page.
+- [AI assistant](https://aanandkarthikeyan.github.io/mudra-ds/#ai-assistant): How the AI components work together in one screen: history on the left, the conversation with reasoning, tool calls and citations in the middle, and the composer at the bottom.

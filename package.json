@@ -1,0 +1,21 @@
+{
+  "name": "mudra-ui",
+  "version": "1.0.0",
+  "description": "Mudra: a design system built for people and for AI. CSS components, design tokens and 800+ icons.",
+  "homepage": "https://aanandkarthikeyan.github.io/mudra-ds/",
+  "repository": { "type": "git", "url": "git+https://github.com/aanandkarthikeyan/mudra-ds.git" },
+  "keywords": ["design-system", "css", "components", "design-tokens", "ai", "fintech", "icons"],
+  "style": "dist/mudra.css",
+  "main": "dist/mudra.js",
+  "exports": {
+    ".": "./dist/mudra.js",
+    "./styles.css": "./dist/mudra.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./icons": "./dist/icons.mjs"
+  },
+  "files": ["dist/mudra.css", "dist/mudra.js", "dist/tokens.css", "dist/tokens.json", "dist/components.json", "dist/icons.mjs", "llms.txt"],
+  "sideEffects": ["*.css", "dist/mudra.js"],
+  "scripts": { "build": "node tools/build.mjs", "start": "python3 -m http.server 8000" },
+  "devDependencies": { "esbuild": "^0.25.0", "postcss": "^8.5.0" }
+}

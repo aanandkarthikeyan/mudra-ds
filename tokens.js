@@ -106,7 +106,7 @@ for (const k in FONTS) css += `--font-${k}:${FONTS[k]};`;
 TYPE.forEach(t => { const n = t[0].replace('/', '-'); css += `--type-${n}-size:${t[1]}px;--type-${n}-line:${t[2]}px;--type-${n}-weight:${t[3]};`; });
 for (const f in PRIM) for (const s in PRIM[f]) css += `--${f}-${s}:${PRIM[f][s]};`;
 for (const k in SPACE) css += `--space-${String(k).replace('.','_')}:${SPACE[k]}px;`;
-for (const k in RADIUS) css += `--radius-${k}:${RADIUS[k]}px;`;
+for (const k in RADIUS) css += `--radius-${k}:${RADIUS[k] > 999 ? RADIUS[k] + 'px' : `calc(${RADIUS[k]}px * var(--rs,1))`};`;
 for (const k in BORDER) css += `--border-${k}:${BORDER[k]}px;`;
 for (const k in SHADOW) css += `--shadow-${k}:${SHADOW[k]};`;
 for (const k in MOTION.duration) css += `--duration-${k}:${MOTION.duration[k]};`;
