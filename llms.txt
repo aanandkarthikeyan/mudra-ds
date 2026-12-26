@@ -9,7 +9,7 @@
 
 ## Get started
 
-- [Overview](https://aanandkarthikeyan.github.io/mudra-ds/#overview): 
+- [Home](https://aanandkarthikeyan.github.io/mudra-ds/#overview): A design system for web and mobile: foundations, components, motion, fintech and AI, with code to copy.
 - [Master guidelines](https://aanandkarthikeyan.github.io/mudra-ds/#guidelines): The rules that hold the system together. Read this page once, then use the component pages as reference.
 - [Design tokens](https://aanandkarthikeyan.github.io/mudra-ds/#tokens): Every semantic token with its light and dark value. These are the names to use in Figma variables and CSS custom properties.
 - [Theme studio](https://aanandkarthikeyan.github.io/mudra-ds/#theme-studio): Make Mudra yours. Change the accent, corners and heading font, and the whole site follows. Then copy the CSS.
@@ -18,7 +18,7 @@
 
 ## Explore
 
-- [All interactive components](https://aanandkarthikeyan.github.io/mudra-ds/#interactive): 79 animated components you can copy into any project. No library to install, no licence key, and every one works in light, dark and with reduced motion.
+- [Interactive components](https://aanandkarthikeyan.github.io/mudra-ds/#interactive): 79 animated components to copy into any project, with no library to install. Each one works in light and dark, and stays still for people who prefer less motion.
 
 ## Animated buttons
 
@@ -156,7 +156,7 @@
 
 ## Overview
 
-- [All components](https://aanandkarthikeyan.github.io/mudra-ds/#components): Every component in the system, grouped by what it does. Each one has a Design tab with specs, states and mobile examples, and a Code tab with markup, props and tokens.
+- [All components](https://aanandkarthikeyan.github.io/mudra-ds/#components): Grouped by what they do. Open one to see its states, measurements, phone version and code.
 
 ## Forms
 

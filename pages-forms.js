@@ -15,7 +15,10 @@ const inputStates = (pre = '', suf = '', ph = 'Placeholder', val = 'Typed value'
 ], 'wide');
 
 group('Overview');
-reg({ id: 'components', title: 'All components', keys: 'catalog gallery index', intro: 'Every component in the system, grouped by what it does. Each one has a Design tab with specs, states and mobile examples, and a Code tab with markup, props and tokens.', body: () => catalog() });
+reg({ id: 'components', title: 'All components', keys: 'catalog gallery index', intro: 'Grouped by what they do. Open one to see its states, measurements, phone version and code.', body: () => catalog(), after: m => {
+  const bs = [...m.querySelectorAll('[data-cg]')], gs = [...m.querySelectorAll('[data-cgroup]')];
+  bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); gs.forEach(g => { g.hidden = !!b.dataset.cg && g.dataset.cgroup !== b.dataset.cg; }); buildDock(); }));
+} });
 
 group('Forms');
 reg({ id: 'button', title: 'Button', keys: 'cta action', intro: 'Buttons start actions. Seven variants, four sizes, and every state from hover to loading. One primary button per view.', body: () => {
@@ -23,7 +26,7 @@ reg({ id: 'button', title: 'Button', keys: 'cta action', intro: 'Buttons start a
   return [
     sec('Variants', '', demo('Variants', `<div class="row center">${vs.map(v => `<button class="btn ${v[0]}">${v[1]}</button>`).join('')}</div>`)),
     sec('Sizes', 'XS 28 · SM 32 · MD 40 (default) · LG 48. Use LG for mobile primary actions.', demo('Sizes', `<div class="row center"><button class="btn primary xs">Extra small</button><button class="btn primary sm">Small</button><button class="btn primary">Medium</button><button class="btn primary lg">Large</button></div>`)),
-    sec('States', 'Every variant in every state. Hover the live row to compare.', demo('All states', `<div class="tbl-wrap" style="border:0;background:none"><table class="doc" style="min-width:720px"><thead><tr><th></th>${['Default', 'Hover', 'Focus', 'Pressed', 'Loading', 'Disabled'].map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>${vs.slice(0, 6).map(v => `<tr><td><b style="color:var(--text-primary)">${v[1]}</b></td>${['', 'is-hover', 'is-focus', 'is-active', 'is-loading', 'is-disabled'].map(s => `<td><button class="btn sm ${v[0]} ${s}" ${s === 'is-disabled' ? 'disabled' : ''}>Button</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`, { vp: false })),
+    sec('States', 'Every variant in every state. Hover the live row to compare.', demo('All states', `<div class="tbl-wrap" style="border:0;background:none"><table class="doc tight" style="min-width:620px"><thead><tr><th></th>${['Default', 'Hover', 'Focus', 'Pressed', 'Loading', 'Disabled'].map(s => `<th>${s}</th>`).join('')}</tr></thead><tbody>${vs.slice(0, 6).map(v => `<tr><td><b style="color:var(--text-primary)">${v[1]}</b></td>${['', 'is-hover', 'is-focus', 'is-active', 'is-loading', 'is-disabled'].map(s => `<td><button class="btn sm ${v[0]} ${s}" ${s === 'is-disabled' ? 'disabled' : ''}>Button</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`, { vp: false })),
     sec('With icons', '', demo('Icon placement', `<div class="row center"><button class="btn primary">${I('Add01', 18)}New project</button><button class="btn outline">Next${I('ArrowRight01', 18)}</button><button class="btn tonal">${I('Download01', 18)}Export</button><button class="btn ghost">${I('Share01', 18)}Share</button><button class="btn danger">${I('Delete02', 18)}Delete</button></div>`)),
     sec('Full width and loading', 'On mobile, the primary action spans the width and sits at the bottom of the screen.', demo('Mobile actions', `<div class="col" style="max-width:360px;margin:0 auto"><button class="btn primary lg block">Continue</button><button class="btn primary lg block is-loading">Continue</button><button class="btn ghost lg block">Skip for now</button></div>`)),
   ];

@@ -16,12 +16,13 @@
 <header class="s-top">
   <button class="s-iconbtn s-menu" id="menuBtn" aria-label="Open navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="s-logo" href="#overview"><span class="s-mark">M</span><b>Mudra</b></a>
+  <button class="s-iconbtn" data-modebtn aria-label="Toggle light or dark theme"></button>
 </header>
 <div class="s-wrap">
   <aside class="s-side" id="side">
     <div class="s-brand">
-      <a class="s-logo" href="#overview"><span class="s-mark">M</span><b>Mudra</b><span class="s-ver">1.1</span></a>
-      <button class="s-iconbtn" id="modeBtn" aria-label="Toggle light or dark theme"></button>
+      <a class="s-logo" href="#overview"><span class="s-mark">M</span><b>Mudra</b></a>
+      <button class="s-iconbtn s-off" data-navoff aria-label="Hide the navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M9.5 4.5v15"/></svg></button>
     </div>
     <div class="s-search">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -30,11 +31,16 @@
       <div class="s-res" id="qres" role="listbox"></div>
     </div>
     <nav class="s-nav" id="nav" aria-label="Design system pages"></nav>
+    <div class="s-end"><div class="s-modes" role="group" aria-label="Theme"><button data-modeset="light">Light</button><button data-modeset="dark">Dark</button></div><span>Version 1.2</span></div>
   </aside>
   <div class="s-scrim"></div>
-  <main class="s-main" id="main" tabindex="-1"><p style="color:#6b7385">Loading the design system…</p></main>
-  <aside class="s-toc" id="toc" aria-label="On this page"></aside>
+  <div class="s-col">
+    <main class="s-main" id="main" tabindex="-1"><p>Loading the design system…</p></main>
+    <footer class="s-foot"><span>Mudra, designed by AK</span><a href="https://github.com/aanandkarthikeyan/mudra-ds" target="_blank" rel="noopener">GitHub</a><button data-top>Back to top</button></footer>
+  </div>
 </div>
+<button class="s-iconbtn s-on" data-navoff aria-label="Show the navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="M9.5 4.5v15"/></svg></button>
+<nav class="dock" id="dock" aria-label="Sections on this page"></nav>
 <script src="dist/site.js"></script>
 <script>boot();</script>
 </body>

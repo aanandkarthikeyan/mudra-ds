@@ -36,7 +36,8 @@ function demo(title, html, o = {}) {
 }
 function tidy(h) { return h.replace(/<svg class="i[^"]*" width="(\d+)"[^>]*>[\s\S]*?<\/svg>/g, (m, s) => `<Icon size={${s}} />`).replace(/\n\s*\n/g, '\n').replace(/>\s*</g, '>\n<').trim(); }
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const sec = (title, desc, body) => `<section class="sec"><h2 id="${slug(title)}">${title}</h2>${desc ? `<p class="d">${desc}</p>` : ''}${body || ''}</section>`;
+/* Heading on the left, content on the right (stacked on small screens) */
+const sec = (title, desc, body) => `<section class="sec"><div class="sec-h"><h2 id="${slug(title)}">${title}</h2>${desc ? `<p class="d">${desc}</p>` : ''}</div>${body ? `<div class="sec-b">${body}</div>` : ''}</section>`;
 const states = (list, cls = '') => `<div class="grid-states ${cls}">${list.map(([l, h, c]) => `<div class="st ${c || ''}"><span class="l">${l}</span>${h}</div>`).join('')}</div>`;
 const usage = u => `<div class="guide">${u.when ? `<div class="gcard when"><h4>${I('InformationCircle', 18)}When to use</h4><ul>${u.when.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}${u.do ? `<div class="gcard do"><h4>${I('CheckmarkCircle02', 18)}Do</h4><ul>${u.do.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}${u.dont ? `<div class="gcard dont"><h4>${I('CancelCircle', 18)}Don’t</h4><ul>${u.dont.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}</div>`;
 const table = (head, rows, cls = 'doc') => `<div class="tbl-wrap"><table class="${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -68,7 +69,6 @@ function designTab(p) {
   let h = '';
   if (s.hero !== false && s.mobile && s.mobile.length) h += `<div class="hero-stage">${s.hero || s.mobile[0].html}</div>`;
   if (s.overview) h += sec('Overview', '', `<div class="prose"><p>${s.overview}</p></div>`);
-  if (s.alt) h += `<div class="tbl-wrap" style="margin-top:20px"><table class="doc"><thead><tr><th>Canonical name</th><th>Also known as</th></tr></thead><tbody><tr><td><b style="color:var(--text-primary)">${p.title}</b></td><td>${s.alt}</td></tr></tbody></table></div>`;
   if (s.redline) h += sec('Anatomy and spacing', 'Measured at 2× scale. Every number is a token, so the same spec holds in Figma, on web and on mobile.', `<div class="spec-stage">${redline(s.redline)}</div>`);
   { const b = typeof p.body === 'function' ? p.body() : (p.body || []); h += Array.isArray(b) ? b.join('') : b; }
   if (s.sizes) h += sec('Sizes and spacing', s.sizesNote || 'Heights, padding and gaps for every size. Sizes under 44px get an invisible touch target that extends to 44 × 44px on mobile.', table(s.sizes[0], s.sizes.slice(1).map(r => r.map((c, i) => i ? `<code>${c}</code>` : `<b style="color:var(--text-primary)">${c}</b>`))));
@@ -123,19 +123,21 @@ function redline(o) {
 
 function renderPage(p, tab) {
   const s = SPEC[p.id] || {}, sect = sectionOf(p), tabs = hasTabs(p);
-  let h = `<header class="p-head"><nav class="p-crumb" aria-label="Breadcrumb"><span>${sect.name}</span>${p.group !== sect.name ? `${I('ArrowRight01', 14)}<span>${p.group}</span>` : ''}</nav><div class="p-tl"><h1 class="p-title">${p.title}</h1>${tabs ? `<span class="badge solid primary p-status">${s.status || 'Stable'} · v1.1</span>` : ''}</div>${p.intro ? `<p class="p-intro">${p.intro}</p>` : ''}${p.meta ? `<div class="p-meta">${p.meta}</div>` : ''}</header>`;
-  if (tabs) {
-    h += `<div class="p-tabs" role="tablist">${[['design', 'Design', 'PaintBrush01'], ['code', 'Code', 'Command']].map(t => `<a role="tab" href="#${p.id}${t[0] === 'code' ? '-code' : ''}" class="${tab === t[0] ? 'on' : ''}" aria-selected="${tab === t[0]}">${I(t[2], 16)}${t[1]}</a>`).join('')}</div>`;
-    const d = designTab(p);
-    h += tab === 'code' ? codeTab(p, d) : d;
-  } else {
+  const d = tabs ? designTab(p) : '', n = (d.match(/class="demo[ "]/g) || []).length;
+  const facts = (p.x_ ? [['Movement', p.x_.motion], ['Timing', p.x_.timing], ['Code', 'HTML, React, TypeScript'], ['Needs', 'Nothing else']]
+    : tabs ? [['Status', s.status || 'Stable'], ['Also called', s.alt], ['Examples', n], ['Props', p.props?.length], ['Tokens', p.tokens?.length]] : []).filter(f => f[1]);
+  let h = band({ kind: sect.id, label: p.group !== sect.name ? `${sect.name}<i>/</i>${p.group}` : sect.name, title: p.title, text: p.intro });
+  const tabBar = tabs ? `<div class="p-tabs" role="tablist">${[['design', 'Design', 'PaintBrush01'], ['code', 'Code', 'Command']].map(t => `<a role="tab" href="#${p.id}${t[0] === 'code' ? '-code' : ''}" class="${tab === t[0] ? 'on' : ''}" aria-selected="${tab === t[0]}">${I(t[2], 16)}${t[1]}</a>`).join('')}</div>` : '';
+  if (tabBar || facts.length || p.meta) h += `<div class="p-bar">${tabBar}${p.meta ? `<div class="p-meta">${p.meta}</div>` : ''}${facts.length ? `<dl class="p-facts">${facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>` : ''}</div>`;
+  if (tabs) h += tab === 'code' ? codeTab(p, d) : d;
+  else {
     const b = typeof p.body === 'function' ? p.body() : (p.body || []); h += Array.isArray(b) ? b.join('') : b;
     if (p.usage) h += sec('Usage guidelines', p.usageDesc || 'How and when to reach for this.', usage(p.usage));
     if (p.a11y) h += sec('Accessibility', '', `<div class="prose"><ul>${p.a11y.map(a => `<li>${a}</li>`).join('')}</ul></div>`);
     if (p.tokens) h += sec('Design tokens', '', `<div class="row">${p.tokens.map(tk).join('')}</div>`);
   }
   const i = PAGES.indexOf(p), pr = PAGES[i - 1], nx = PAGES[i + 1];
-  h += `<nav class="pager">${pr ? `<a href="#${pr.id}"><small>Previous</small>${pr.title}</a>` : ''}${nx ? `<a class="nx" href="#${nx.id}"><small>Next</small>${nx.title}</a>` : ''}</nav>`;
+  h += `<nav class="pager" aria-label="More pages">${pr ? `<a href="#${pr.id}"><i>${I('ArrowLeft01', 20)}</i><span><small>Previous</small><b>${pr.title}</b></span></a>` : ''}${nx ? `<a class="nx" href="#${nx.id}"><span><small>Next</small><b>${nx.title}</b></span><i>${I('ArrowRight01', 20)}</i></a>` : ''}</nav>`;
   return h;
 }
 
@@ -143,52 +145,56 @@ function renderPage(p, tab) {
 const root = document.documentElement;
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 function sysMode() { const t = root.getAttribute('data-theme'); if (t === 'dark' || t === 'light') return t; return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-function setMode(m, save) { root.setAttribute('data-mode', m); if (save) store('ak-mode', m); const b = document.getElementById('modeBtn'); if (b) b.innerHTML = I(m === 'dark' ? 'Sun03' : 'Moon02', 20); document.querySelectorAll('.demo').forEach(syncDemoMode); }
+function setMode(m, save) { root.setAttribute('data-mode', m); if (save) store('ak-mode', m); document.querySelectorAll('[data-modebtn]').forEach(b => { b.innerHTML = I(m === 'dark' ? 'Sun03' : 'Moon02', 20); }); document.querySelectorAll('[data-modeset]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.modeset === m); }); document.querySelectorAll('.demo').forEach(syncDemoMode); }
 function syncDemoMode(d) { const m = d.getAttribute('data-mode') || root.getAttribute('data-mode'); d.querySelectorAll('[data-dmode]').forEach(b => b.classList.toggle('on', b.dataset.dmode === m)); }
 setMode(store('ak-mode') || sysMode());
 new MutationObserver(() => { if (!store('ak-mode')) setMode(sysMode()); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
 /* ───── Nav + router ───── */
-const navEl = document.getElementById('nav'), main = document.getElementById('main'), tocEl = document.getElementById('toc');
-let curPage = null, curTab = 'design';
+const navEl = document.getElementById('nav'), main = document.getElementById('main');
+let curPage = null, curTab = 'design', openSect = null;
 const openGroups = new Set(JSON.parse(store('ak-open') || '[]'));
+/* One section is open at a time. Inside it, groups fold on their own. */
 function buildNav() {
-  navEl.innerHTML = SECTIONS.map(sc => `<div class="s-sec"><div class="s-sechead">${sc.name}</div>${sc.groups.map(gn => {
-    const ps = PAGES.filter(p => p.group === gn); if (!ps.length) return '';
-    const flat = sc.groups.length === 1 || ['Overview', 'Explore'].includes(gn);
-    const open = flat || openGroups.has(gn) || ps.includes(curPage);
-    const items = ps.map(p => { const on = p === curPage; return `<a href="#${p.id}" data-id="${p.id}" class="${on ? 'on' : ''}"${on ? ' aria-current="page"' : ''}>${p.title}</a>`; }).join('');
-    return flat ? `<div class="s-group open flat">${items}</div>` : `<div class="s-group ${open ? 'open' : ''}" data-g="${esc(gn)}"><button class="s-gh" aria-expanded="${open}"><span>${gn}</span><span class="s-cnt">${ps.length}</span>${I('ArrowDown01', 14)}</button><div class="s-items">${items}</div></div>`;
-  }).join('')}</div>`).join('');
+  navEl.innerHTML = SECTIONS.map(sc => {
+    const all = PAGES.filter(p => sc.groups.includes(p.group)), open = openSect === sc.id;
+    const inner = sc.groups.map(gn => {
+      const ps = PAGES.filter(p => p.group === gn); if (!ps.length) return '';
+      const flat = sc.groups.length === 1 || ['Overview', 'Explore'].includes(gn), show = flat || openGroups.has(gn) || ps.includes(curPage);
+      const items = ps.map(p => { const on = p === curPage; return `<a href="#${p.id}" data-id="${p.id}" class="${on ? 'on' : ''}"${on ? ' aria-current="page"' : ''}>${p.title}</a>`; }).join('');
+      return flat ? `<div class="s-group open flat">${items}</div>` : `<div class="s-group ${show ? 'open' : ''}" data-g="${esc(gn)}"><button class="s-gh" aria-expanded="${show}"><span>${gn}</span>${I('ArrowDown01', 14)}</button><div class="s-items">${items}</div></div>`;
+    }).join('');
+    return `<div class="s-sec ${open ? 'open' : ''}" data-s="${sc.id}"><button class="s-sechead ${sectionOf(curPage) === sc ? 'cur' : ''}" aria-expanded="${open}"><span class="s-ic">${I(SECT_ICON[sc.id], 17)}</span><span>${sc.name}</span><span class="s-cnt">${all.length}</span></button><div class="s-fold"><div>${inner}</div></div></div>`;
+  }).join('');
 }
-navEl.addEventListener('click', e => { const b = e.target.closest('.s-gh'); if (!b) return; const g = b.parentNode, n = g.dataset.g; g.classList.toggle('open'); b.setAttribute('aria-expanded', g.classList.contains('open')); g.classList.contains('open') ? openGroups.add(n) : openGroups.delete(n); store('ak-open', JSON.stringify([...openGroups])); });
-function buildToc() {
-  const hs = [...main.querySelectorAll('.sec > h2')];
-  tocEl.innerHTML = hs.length > 2 ? `<div class="toc-h">On this page</div>${hs.map(h => `<a href="#${curPage.id}${curTab === 'code' ? '-code' : ''}" data-to="${h.id}">${h.textContent}</a>`).join('')}` : '';
-}
-tocEl.addEventListener('click', e => { const a = e.target.closest('[data-to]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.to); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
-let tocObs;
-function watchToc() {
-  if (tocObs) tocObs.disconnect();
-  tocObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) tocEl.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.to === en.target.id)); }), { rootMargin: '-80px 0px -70% 0px' });
-  main.querySelectorAll('.sec > h2').forEach(h => tocObs.observe(h));
-}
+navEl.addEventListener('click', e => {
+  let b = e.target.closest('.s-sechead');
+  if (b) {
+    const s = b.parentNode, id = s.dataset.s; openSect = openSect === id ? null : id;
+    navEl.querySelectorAll('.s-sec').forEach(x => { const on = x.dataset.s === openSect; x.classList.toggle('open', on); x.firstChild.setAttribute('aria-expanded', on); });
+    return;
+  }
+  b = e.target.closest('.s-gh'); if (!b) return;
+  const g = b.parentNode, n = g.dataset.g; g.classList.toggle('open'); b.setAttribute('aria-expanded', g.classList.contains('open')); g.classList.contains('open') ? openGroups.add(n) : openGroups.delete(n); store('ak-open', JSON.stringify([...openGroups]));
+});
+document.addEventListener('click', e => { const a = e.target.closest('[data-to]'); if (!a) return; e.preventDefault(); document.getElementById(a.dataset.to)?.closest('.sec').scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth' }); });
 function route() {
   let id = (location.hash || '').slice(1) || 'overview', tab = 'design';
   if (id.endsWith('-code') && PAGES.find(x => x.id === id.slice(0, -5))) { id = id.slice(0, -5); tab = 'code'; }
   const p = PAGES.find(x => x.id === id) || PAGES[0];
   const same = curPage === p;
   curPage = p; curTab = tab; demoN = 0;
-  main.innerHTML = renderPage(p, tab); nameControls(main); { const nc = document.getElementById('pagecount'); if (nc) nc.textContent = PAGES.length; }
-  main.classList.toggle('wide', !!p.wide);
+  openSect = same ? openSect : sectionOf(p).id;
+  main.innerHTML = p.hub ? p.body() : renderPage(p, tab); dress(main); nameControls(main); { const nc = document.getElementById('pagecount'); if (nc) nc.textContent = PAGES.length; }
+  document.body.classList.toggle('home', !!p.hub);
   document.title = (p.id === 'overview' ? 'Mudra' : p.title + ' · Mudra');
-  buildNav(); buildToc(); watchToc();
+  buildNav();
   const on = navEl.querySelector('a.on'); if (on && !same) { const r = on.getBoundingClientRect(), nr = navEl.getBoundingClientRect(); if (r.top < nr.top || r.bottom > nr.bottom) on.scrollIntoView({ block: 'center' }); }
   document.querySelectorAll('.demo').forEach(syncDemoMode);
   document.body.classList.remove('nav-open');
-  if (!same) window.scrollTo(0, 0); else { const t = main.querySelector('.p-tabs'); if (t && scrollY > t.offsetTop) window.scrollTo(0, t.offsetTop - 80); }
+  if (!same) window.scrollTo(0, 0); else { const t = main.querySelector('.p-bar'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView(); }
   if (p.after && tab === 'design') { try { p.after(main); } catch (e) { console.warn(e); } }
-  initDynamic(main);
+  initDynamic(main); shell();
 }
 addEventListener('hashchange', route);
 
@@ -269,7 +275,7 @@ document.addEventListener('click', e => {
   if ((el = t.closest('[data-vp]'))) { const d = el.closest('.demo'); d.classList.toggle('mobile', el.dataset.vp === 'mobile'); el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); return; }
   if ((el = t.closest('[data-code]'))) { el.closest('.demo').classList.toggle('code'); el.classList.toggle('on'); return; }
   if ((el = t.closest('[data-copy]'))) { const txt = el.dataset.copy || el.closest('.cblock,.demo-code,.demo').querySelector('pre').innerText; navigator.clipboard?.writeText(txt).then(() => { el.innerHTML = I('Tick02', 14) + ' Copied'; setTimeout(() => el.innerHTML = I('Copy01', 14) + ' Copy', 1400); }).catch(() => { }); return; }
-  if (t.closest('#modeBtn')) { setMode(root.dataset.mode === 'dark' ? 'light' : 'dark', 1); return; }
+  if (t.closest('[data-modebtn]')) { setMode(root.dataset.mode === 'dark' ? 'light' : 'dark', 1); return; }
   if (t.closest('#menuBtn') || t.closest('.s-scrim')) { document.body.classList.toggle('nav-open'); return; }
   if ((el = t.closest('[data-toast]'))) { toast(el.dataset.toast); }
   if ((el = t.closest('[data-close-toast]'))) { el.closest('.toast').remove(); return; }

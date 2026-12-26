@@ -121,7 +121,9 @@ Object.entries(T).forEach(([k, v]) => S(k, { thumb: v }));
 const short = t => { t = (t || '').split('. ')[0].replace(/<[^>]+>/g, '').replace(/\.$/, ''); return t.length < 78 ? t : t.slice(0, 74).replace(/[\s,;:]+\S*$/, '') + '…'; };
 window.catalog = () => {
   const comp = [...SECTIONS.find(s => s.id === 'comp').groups.filter(g => g !== 'Overview'), 'Conversation', 'Trust & safety', 'Agents', 'In your product', 'Data visualisation'];
-  return comp.map(g => sec(g, '', `<div class="catalog">${PAGES.filter(p => p.group === g).map(p => `<a class="cat-card" href="#${p.id}"><span class="thumb" aria-hidden="true">${((SPEC[p.id] || {}).thumb || I('Layers01', 32)).replace(/<a\b/g, '<span').replace(/<\/a>/g, '</span>')}</span><b>${p.title}</b><small>${short(p.intro)}</small></a>`).join('')}</div>`)).join('');
+  const card = p => `<a class="cat-card" href="#${p.id}"><span class="thumb" aria-hidden="true">${((SPEC[p.id] || {}).thumb || I('Layers01', 32)).replace(/<a\b/g, '<span').replace(/<\/a>/g, '</span>')}</span><b>${p.title}</b><small>${short(p.intro)}</small></a>`;
+  const sets = comp.map(g => [g, PAGES.filter(p => p.group === g)]), all = sets.reduce((n, s) => n + s[1].length, 0);
+  return `<div class="p-bar"><div class="chips-bar" role="group" aria-label="Filter by group"><button data-cg="" aria-pressed="true">All<small>${all}</small></button>${sets.map(s => `<button data-cg="${s[0]}" aria-pressed="false">${s[0]}<small>${s[1].length}</small></button>`).join('')}</div></div>` + sets.map(s => sec(s[0], '', `<div class="catalog">${s[1].map(card).join('')}</div>`).replace('<section', `<section data-cgroup="${s[0]}"`)).join('');
 };
 }
 if (SPEC['empty-state']) { delete SPEC['empty-state'].mobile; }

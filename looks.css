@@ -102,5 +102,5 @@
 html[data-look] body{background:var(--l-scene) fixed}
 html[data-look] .lk-stage:not([data-look]){background:none}
 @media(max-width:760px){.lk-stage,.lk-make{grid-template-columns:minmax(0,1fr)}.lk-stage{padding:20px 14px}.lk-roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-html[data-look] .p-tabs{background:var(--l-float);border:var(--l-line) solid var(--l-float-edge);border-radius:12px;padding-inline:14px;-webkit-backdrop-filter:var(--l-blur);backdrop-filter:var(--l-blur)}
+html[data-look]{--canvas:#0000;--panel:color-mix(in srgb,var(--bg-surface) 42%,transparent)}
 @media(max-width:640px){.lk-top .chips{flex-basis:100%}}

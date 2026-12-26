@@ -86,15 +86,15 @@ const fmtBar = () => `<span class="xg-fmt"><span>Copy as</span><span class="seg-
 /* The wall opens with the richest pieces, then takes one from each group in turn so no screen looks the same */
 const FIRST = ['fund-story', 'glass-tabs', 'bell-notify', 'swipe-deck', 'magnetic', 'aurora', 'dynamic-island', 'pay-success', 'glass-player'].map(byId).filter(Boolean);
 const MIXED = [...new Set([...FIRST, ...Array.from({ length: 20 }, (_, i) => XG.map(g => XM.filter(m => m.group === g && !FIRST.includes(m))[i])).flat().filter(Boolean)])];
-PAGES.push({ id: 'interactive', title: 'All interactive components', group: 'Explore', keys: 'react bits animated motion copy paste gallery button micro interaction gsap', wide: 1,
-  intro: `${XM.length} animated components you can copy into any project. No library to install, no licence key, and every one works in light, dark and with reduced motion.`,
-  body: () => `<div class="xg-bar"><div class="ctl sm search">${I('Search01', 16)}<input data-xq type="search" placeholder="Search ${XM.length} components" aria-label="Search interactive components"></div>${fmtBar()}</div><div class="xg-chips" role="group" aria-label="Filter by group"><button class="chip sel" data-xg="">All</button>${XG.map(g => `<button class="chip" data-xg="${g}">${g}</button>`).join('')}</div><div class="xg">${MIXED.map(tile).join('')}</div><p class="xg-none" hidden>Nothing matches that. Try “card”, “button” or “loading”.</p>`,
+PAGES.push({ id: 'interactive', title: 'Interactive components', group: 'Explore', keys: 'react bits animated motion copy paste gallery button micro interaction gsap',
+  intro: `${XM.length} animated components to copy into any project, with no library to install. Each one works in light and dark, and stays still for people who prefer less motion.`,
+  body: () => `<div class="p-bar"><div class="chips-bar" role="group" aria-label="Filter by group"><button data-xg="">All<small>${XM.length}</small></button>${XG.map(g => `<button data-xg="${g}">${g}<small>${XM.filter(m => m.group === g).length}</small></button>`).join('')}</div><div class="xg-bar"><div class="ctl sm search">${I('Search01', 16)}<input data-xq type="search" placeholder="Search ${XM.length} components" aria-label="Search interactive components"></div>${fmtBar()}</div></div><div class="xg">${MIXED.map(tile).join('')}</div><p class="xg-none" hidden>Nothing matches that. Try “card”, “button” or “loading”.</p>`,
   after: m => {
     const q = m.querySelector('[data-xq]'), chips = [...m.querySelectorAll('[data-xg]')];
     let g = sessionStorage.getItem('mudra-xg') || '';
     const draw = () => {
       const t = q.value.trim().toLowerCase(); let n = 0;
-      chips.forEach(c => { const on = c.dataset.xg === g; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on); });
+      chips.forEach(c => { const on = c.dataset.xg === g; c.setAttribute('aria-pressed', on); });
       m.querySelectorAll('.xg-t').forEach(el => { const x = byId(el.dataset.x), ok = (!g || x.group === g) && (!t || [x.title, x.group, x.motion, x.about].join(' ').toLowerCase().includes(t)); el.hidden = !ok; n += ok; });
       m.querySelector('.xg-none').hidden = n > 0;
     };
@@ -182,7 +182,7 @@ XM.forEach(m => PAGES.push(detail(m)));
 /* ───────── In the Motion group: the same components, by type of motion ───────── */
 PAGES.push({ id: 'motion-components', title: 'Components in motion', group: 'Motion', keys: 'interactive follow spring stagger morph reveal progress drag burst loop story scroll', wide: 1,
     intro: `Every interactive component, sorted by how it moves. Pick the kind of motion first, then the component that already does it.`,
-    body: () => `<div class="xg-bar">${fmtBar()}</div>` + Object.keys(TYPES).map(t => { const l = XM.filter(m => m.motion === t); return l.length ? sec(t, TYPES[t], `<div class="xg">${l.map(tile).join('')}</div>`) : ''; }).join(''),
+    body: () => `<div class="p-bar"><div class="xg-bar">${fmtBar()}</div></div>` + Object.keys(TYPES).map(t => { const l = XM.filter(m => m.motion === t); return l.length ? sec(t, TYPES[t], `<div class="xg">${l.map(tile).join('')}</div>`) : ''; }).join(''),
     after: watchTiles });
-window.XPAGE = { tile, watchTiles, loadX, mount, byId };
+window.XPAGE = { mixed: MIXED, tile, watchTiles, loadX, mount, byId };
 }
