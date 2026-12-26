@@ -2339,7 +2339,7 @@
    "secret",
    "login"
   ],
-  "description": "A text field that hides its value, with a show/hide toggle and an optional strength meter.",
+  "description": "A field that hides what people type, with a way to see it, a live strength check and quicker ways in.",
   "do": [
    "Let people reveal the password.",
    "Show requirements up front, not after an error."
@@ -6424,5 +6424,42 @@
    "Each new answer is announced once when it finishes."
   ],
   "url": "https://aanandkarthikeyan.github.io/mudra-ds/#ai-assistant"
+ },
+ {
+  "id": "cart-checkout",
+  "name": "Cart & checkout",
+  "section": "Patterns",
+  "group": "App screens",
+  "keywords": [
+   "food",
+   "delivery",
+   "bag",
+   "basket",
+   "order",
+   "bill",
+   "coupon",
+   "tip",
+   "upi",
+   "pay",
+   "track",
+   "swiggy"
+  ],
+  "description": "One order from the menu to the doorstep. Every screen is live: change a quantity, a tip or a coupon and the bill follows.",
+  "do": [
+   "Show the full price from the first cart screen.",
+   "Keep pay method and total in the same bar.",
+   "Say how much people saved in money, not points."
+  ],
+  "dont": [
+   "Add fees on the last screen.",
+   "Pre-select a tip above the usual one.",
+   "Hide the coupon that would save the most."
+  ],
+  "accessibility": [
+   "Changing a quantity announces the new count.",
+   "Slide to pay is a range input, so arrow keys work.",
+   "Vegetarian marks have a text name."
+  ],
+  "url": "https://aanandkarthikeyan.github.io/mudra-ds/#cart-checkout"
  }
 ]

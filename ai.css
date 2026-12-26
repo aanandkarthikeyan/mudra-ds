@@ -1,5 +1,5 @@
 /* Mudra — AI components. Built only from tokens, so they follow light/dark and stay on-brand. */
-.ai-ava{width:28px;height:28px;border-radius:calc(8px*var(--rs));display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--blue-600),var(--indigo-600));color:#fff}
+.ai-ava{width:28px;height:28px;border-radius:calc(8px*var(--rs));display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--blue-600),#0284c7);color:#fff}
 .ai-ava.sm{width:22px;height:22px;border-radius:calc(6px*var(--rs))}
 
 /* Conversation + message */
@@ -155,7 +155,7 @@
 .ai-label .pv b{display:block;color:var(--text-primary);font-size:14px;margin-bottom:6px}
 .ai-label .pv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:12px}
 .ai-label .pv dt{color:var(--text-tertiary)}.ai-label .pv dd{margin:0;color:var(--text-primary)}
-.ai-gen{border-radius:var(--radius-md);background:linear-gradient(var(--bg-surface),var(--bg-surface)) padding-box,linear-gradient(135deg,var(--blue-300),var(--indigo-500)) border-box;border:1px solid transparent}
+.ai-gen{border-radius:var(--radius-md);background:linear-gradient(var(--bg-surface),var(--bg-surface)) padding-box,linear-gradient(135deg,var(--blue-300),#0ea5e9) border-box;border:1px solid transparent}
 
 /* Confidence */
 .ai-conf{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500}
@@ -379,7 +379,7 @@
 .ai-art .ic.doc{background:var(--info-subtle);color:var(--info-text)}.ai-art .ic.code{background:var(--secondary-subtle);color:var(--secondary-text)}
 .ai-art .tt{flex:1;min-width:0}.ai-art .tt b{display:block;font-size:14px;font-weight:500}.ai-art .tt small{font-size:12px;color:var(--text-tertiary)}
 .ai-art.img{flex-direction:column;align-items:stretch;padding:6px}
-.ai-art.img .pv{height:150px;border-radius:calc(8px*var(--rs));background:radial-gradient(120px 80px at 30% 40%,var(--viz-2),transparent 70%),radial-gradient(140px 90px at 70% 60%,var(--viz-5),transparent 70%),linear-gradient(135deg,var(--blue-500),var(--indigo-600))}
+.ai-art.img .pv{height:150px;border-radius:calc(8px*var(--rs));background:radial-gradient(120px 80px at 30% 40%,var(--viz-2),transparent 70%),radial-gradient(140px 90px at 70% 60%,var(--viz-5),transparent 70%),linear-gradient(135deg,var(--blue-500),#0369a1)}
 .ai-art .row2{display:flex;align-items:center;gap:8px;padding:4px 4px 2px}
 /* Usage */
 .ai-usage{display:flex;flex-direction:column;gap:6px;width:100%}

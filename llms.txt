@@ -1,6 +1,6 @@
 # Mudra
 
-> A design system built for people and for AI: 268 pages of components, patterns and foundations, with light and dark themes, for web and mobile.
+> A design system built for people and for AI: 269 pages of components, patterns and foundations, with light and dark themes, for web and mobile.
 
 - Styles: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.css, behaviours: https://aanandkarthikeyan.github.io/mudra-ds/dist/mudra.js
 - Tokens: https://aanandkarthikeyan.github.io/mudra-ds/dist/tokens.json, component facts: https://aanandkarthikeyan.github.io/mudra-ds/dist/components.json
@@ -166,7 +166,7 @@
 - [Text input](https://aanandkarthikeyan.github.io/mudra-ds/#text-input): Single-line text entry. Always with a visible label. Helper text explains, error text tells people how to fix it.
 - [Textarea](https://aanandkarthikeyan.github.io/mudra-ds/#textarea): Multi-line text for comments, descriptions and messages. Resizes vertically and can show a character count.
 - [Search](https://aanandkarthikeyan.github.io/mudra-ds/#search): A text field tuned for finding things: a leading search icon, a clear button and optional keyboard shortcut.
-- [Password](https://aanandkarthikeyan.github.io/mudra-ds/#password): A text field that hides its value, with a show/hide toggle and an optional strength meter.
+- [Password](https://aanandkarthikeyan.github.io/mudra-ds/#password): A field that hides what people type, with a way to see it, a live strength check and quicker ways in.
 - [OTP input](https://aanandkarthikeyan.github.io/mudra-ds/#otp): A row of single-digit boxes for one-time codes. Typing moves forward, Backspace moves back, and paste fills every box.
 - [Number stepper](https://aanandkarthikeyan.github.io/mudra-ds/#number-stepper): A number field with minus and plus buttons, for small quantities where tapping beats typing.
 - [Select](https://aanandkarthikeyan.github.io/mudra-ds/#select): Pick one option from a list. Opens a menu of choices with the current one ticked.
@@ -361,3 +361,7 @@
 
 - [AI chatbot widget](https://aanandkarthikeyan.github.io/mudra-ds/#ai-chatbot): A ready-made chatbot people can drop into any site and make their own: bubble shape, colours, borders, and whether it floats in a corner or sits inside the page.
 - [AI assistant](https://aanandkarthikeyan.github.io/mudra-ds/#ai-assistant): How the AI components work together in one screen: history on the left, the conversation with reasoning, tool calls and citations in the middle, and the composer at the bottom.
+
+## App screens
+
+- [Cart & checkout](https://aanandkarthikeyan.github.io/mudra-ds/#cart-checkout): One order from the menu to the doorstep. Every screen is live: change a quantity, a tip or a coupon and the bill follows.

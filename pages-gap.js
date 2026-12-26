@@ -1,10 +1,10 @@
 /* Pieces shadcn/ui has and Mudra did not */
 {
-const pic = (a, b) => `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hills at sunrise"><rect width="160" height="90" fill="${a}"/><circle cx="112" cy="34" r="13" fill="#fff" opacity=".9"/><path d="M0 66 38 36l26 22 24-18 72 38v12H0z" fill="${b}"/><path d="M0 78c40-14 90-10 160 0v12H0z" fill="#0f172a" opacity=".35"/></svg>`;
+const pic = n => photo(n, 'Landscape');
 const ratio = (r, inner, st = '') => `<div class="gp-ratio" style="--ratio:${r};${st}">${inner}</div>`;
-page('Data display', 'aspect-ratio', 'Aspect ratio', 'image video embed frame 16:9 shape', 'Keeps a picture, video or map in one shape at every width, and saves its space before it loads so the page never jumps.', ratio('16/9', pic('#f59e0b', '#9a3412'), 'width:170px'), () => [
-  demo('16:9', ratio('16/9', pic('#f59e0b', '#9a3412'), 'max-width:480px')),
-  sec('Common shapes', '', demo('Shapes', `<div class="gp-grid">${[['1/1', 'Square', 'Avatars, products'], ['4/3', '4:3', 'Photos'], ['16/9', '16:9', 'Video, covers'], ['3/4', '3:4', 'Portraits, stories']].map((x, i) => `<figure>${ratio(x[0], pic(['#38bdf8', '#34d399', '#f59e0b', '#fb7185'][i], ['#075985', '#065f46', '#9a3412', '#881337'][i]))}<figcaption><b>${x[1]}</b><br>${x[2]}</figcaption></figure>`).join('')}</div>`)),
+page('Data display', 'aspect-ratio', 'Aspect ratio', 'image video embed frame 16:9 shape', 'Keeps a picture, video or map in one shape at every width, and saves its space before it loads so the page never jumps.', ratio('16/9', pic('fjord'), 'width:170px'), () => [
+  demo('16:9', ratio('16/9', pic('fjord'), 'max-width:480px')),
+  sec('Common shapes', '', demo('Shapes', `<div class="gp-grid">${[['1/1', 'Square', 'Avatars, products'], ['4/3', '4:3', 'Photos'], ['16/9', '16:9', 'Video, covers'], ['3/4', '3:4', 'Portraits, stories']].map((x, i) => `<figure>${ratio(x[0], pic(['protea', 'bikes', 'lake', 'luthier'][i]))}<figcaption><b>${x[1]}</b><br>${x[2]}</figcaption></figure>`).join('')}</div>`)),
   demo('While loading', ratio('16/9', `<span class="skel" style="border-radius:0"></span>`, 'max-width:480px'))],
   ['Set the ratio before the picture loads.', 'Crop to the centre, or move the focus with object-position.'], ['Stretch a picture to fill the shape.', 'Mix many ratios in one row of cards.'], ['The frame adds nothing for screen readers. Describe the picture itself with alt text.']);
 
@@ -39,7 +39,7 @@ document.addEventListener('keydown', e => { const n = e.key === 'Escape' && e.ta
 const scroll = (inner, o = {}) => `<div class="gp-scroll ${o.x ? 'x' : 'down'}" data-gscroll style="--w:${o.w || '320px'}"><div tabindex="0" role="region" aria-label="${o.l}">${inner}</div></div>`;
 page('Data display', 'scroll-area', 'Scroll area', 'overflow scrollbar fade list box horizontal', 'A box that scrolls on its own. The edges fade to show there is more, and the scrollbar stays thin and quiet.', `<div class="gp-scroll down" style="--w:170px;height:96px"><div style="overflow:hidden">${['v2.4', 'v2.3', 'v2.2'].map(x => `<p>${x}</p>`).join('')}</div></div>`, () => [
   demo('Up and down', scroll(Array.from({ length: 14 }, (_, i) => `<p>Version 2.${14 - i}</p>`).join(''), { l: 'Versions' })),
-  demo('Sideways', scroll([['#f59e0b', '#9a3412'], ['#38bdf8', '#075985'], ['#34d399', '#065f46'], ['#fb7185', '#881337'], ['#a3e635', '#3f6212']].map(c => ratio('3/4', pic(...c))).join(''), { x: 1, w: '440px', l: 'Photos' }))],
+  demo('Sideways', scroll(['lake', 'protea', 'coast-road', 'bikes', 'snow'].map(c => ratio('3/4', pic(c))).join(''), { x: 1, w: '440px', l: 'Photos' }))],
   ['Cut the last row in half, so it is clear there is more.', 'Give the box a name for screen readers.'], ['Put one scroll area inside another in the same direction.', 'Use it to hide text people must read, such as terms.'], ['The box can be reached with Tab and moved with the arrow keys.', 'It is the browser’s own scrolling, so touch and trackpads feel normal.']);
 document.addEventListener('scroll', e => { const w = e.target.parentElement; if (!w?.matches?.('[data-gscroll]:not(.x)')) return; const t = e.target; w.classList.toggle('up', t.scrollTop > 4); w.classList.toggle('down', t.scrollTop + t.clientHeight < t.scrollHeight - 4); }, true);
 

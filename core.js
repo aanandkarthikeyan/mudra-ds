@@ -31,18 +31,20 @@ function demo(title, html, o = {}) {
     <div class="seg-mini"><button data-code title="Show code">${I('Command', 15)}<span>Code</span></button></div>
   </div>
   <div class="demo-stage ${o.bg || ''}" style="${o.pad != null ? 'padding:' + o.pad : ''}"><div class="demo-inner" style="${o.max ? 'max-width:' + o.max : ''}">${html}</div></div>
-  <div class="demo-code"><button class="btn xs outline copy" data-copy>${I('Copy01', 14)} Copy</button><pre><code>${esc(tidy(code))}</code></pre></div>
+  <div class="demo-code"><button class="btn xs outline copy" data-copy>${I('Copy01', 14)} Copy</button><pre><code>${esc(tidy(code).replaceAll('src="photos/', 'src="' + PHOTO_URL))}</code></pre></div>
 </figure>`;
 }
 function tidy(h) { return h.replace(/<svg class="i[^"]*" width="(\d+)"[^>]*>[\s\S]*?<\/svg>/g, (m, s) => `<Icon size={${s}} />`).replace(/\n\s*\n/g, '\n').replace(/>\s*</g, '>\n<').trim(); }
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Heading on the left, content on the right (stacked on small screens) */
+const PHOTO_URL = 'https://aanandkarthikeyan.github.io/mudra-ds/photos/';
+const photo = (n, alt = '') => `<img class="ph-img" src="photos/${n}.webp" alt="${alt}" loading="lazy">`;
 const sec = (title, desc, body) => `<section class="sec"><div class="sec-h"><h2 id="${slug(title)}">${title}</h2>${desc ? `<p class="d">${desc}</p>` : ''}</div>${body ? `<div class="sec-b">${body}</div>` : ''}</section>`;
 const states = (list, cls = '') => `<div class="grid-states ${cls}">${list.map(([l, h, c]) => `<div class="st ${c || ''}"><span class="l">${l}</span>${h}</div>`).join('')}</div>`;
 const usage = u => `<div class="guide">${u.when ? `<div class="gcard when"><h4>${I('InformationCircle', 18)}When to use</h4><ul>${u.when.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}${u.do ? `<div class="gcard do"><h4>${I('CheckmarkCircle02', 18)}Do</h4><ul>${u.do.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}${u.dont ? `<div class="gcard dont"><h4>${I('CancelCircle', 18)}Don’t</h4><ul>${u.dont.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}</div>`;
 const table = (head, rows, cls = 'doc') => `<div class="tbl-wrap"><table class="${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const tk = n => `<code class="tk">${n}</code>`;
-const codeBlock = (txt, lang = '') => `<div class="cblock"><div class="cbh"><span>${lang}</span><button class="btn xs ghost" data-copy>${I('Copy01', 14)} Copy</button></div><pre><code>${esc(txt)}</code></pre></div>`;
+const codeBlock = (txt, lang = '') => `<div class="cblock"><div class="cbh"><span>${lang}</span><button class="btn xs ghost" data-copy>${I('Copy01', 14)} Copy</button></div><pre><code>${esc(txt.replaceAll('src="photos/', 'src="' + PHOTO_URL))}</code></pre></div>`;
 
 /* Site sections (top bar) → groups (side nav) → pages. */
 const SECTIONS = [
@@ -50,7 +52,7 @@ const SECTIONS = [
   { id: 'x', name: 'Interactive', groups: ['Explore', 'Animated buttons', 'Micro-interactions', 'Fintech in motion', 'Moving cards', 'Moving text', 'Moving navigation', 'Backgrounds', 'Pointer and scroll', 'Liquid Glass'] },
   { id: 'found', name: 'Foundations', groups: ['Foundations', 'Motion'] },
   { id: 'comp', name: 'Components', groups: ['Overview', 'Forms', 'Data display', 'Tables', 'Feedback', 'Overlays', 'Navigation', 'Mobile', 'Fintech'] },
-  { id: 'pat', name: 'Patterns', groups: ['Data visualisation', 'Illustrations & banners'] },
+  { id: 'pat', name: 'Patterns', groups: ['App screens', 'Data visualisation', 'Illustrations & banners'] },
   { id: 'ai', name: 'AI', groups: ['Conversation', 'Trust & safety', 'Agents', 'In your product', 'AI patterns'] },
 ];
 const sectionOf = p => SECTIONS.find(s => s.groups.includes(p.group)) || SECTIONS[0];
@@ -61,13 +63,16 @@ const key = (k, c = '') => `<button class="${c}" ${/^</.test(k) ? '' : `data-k="
 const kbd = { text: () => ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div>${i === 2 ? key(I('ArrowUp02', 18), 'w') : ''}${[...r].map(k => key(k)).join('')}${i === 2 ? key(I('Cancel01', 18), 'w') : ''}</div>`).join('') + `<div>${key('123', 'w')}${key(I('Smile', 18), 'w')}<button class="sp" tabindex="-1">space</button>${key('return', 'x')}</div>`, num: () => [[1, 2, 3], [4, 5, 6], [7, 8, 9], ['', 0, I('Cancel01', 20)]].map(r => `<div>${r.map(k => k === '' ? '<i></i>' : key(k)).join('')}</div>`).join(''), email: () => ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => `<div>${[...r].map(k => key(k)).join('')}</div>`).join('') + `<div>${key('123', 'w')}<button class="sp" tabindex="-1">space</button>${key('@')}${key('.')}${key('next', 'x')}</div>` };
 window.keyboard = k => `<div class="mb-kb ${k}" aria-hidden="true">${kbd[k]()}</div>`;
 }
+/* Status bar shared by every phone: signal, wifi, battery */
+const PST = '<div class="pst"><span>9:41</span><span><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.3 4.2a10.300 10.300 0 0 1 14.400 0M4 7.100a6.400 6.400 0 0 1 9 0"/><circle cx="8.500" cy="10.300" r="1.400" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.500" fill="currentColor"/><path d="M24 4.500v4c.8-.3 1.400-1.100 1.400-2s-.6-1.700-1.400-2Z" fill="currentColor" opacity=".5"/></svg></span></div>';
 const SPEC = {};   /* filled by pages-specs.js: sizes, redline, mobile screens, thumbnails, status */
 
 /* Design tab: hero phone, examples, spec, mobile, usage, a11y. */
 function designTab(p) {
   const s = SPEC[p.id] || {};
   let h = '';
-  if (s.hero !== false && s.mobile && s.mobile.length) h += `<div class="hero-stage">${s.hero || s.mobile[0].html}</div>`;
+  const show = window.SHOW && SHOW[p.id], phone = s.hero !== false && s.mobile && s.mobile.length ? s.hero || s.mobile[0].html : '';
+  if (show || phone) h += `<div class="hero-stage ${show && show.tone || ''}"><div class="show-w ${show && phone ? 'has-ph' : ''}">${show ? `<div class="show ${show.fit}">${show.html}</div>` : ''}${phone ? `<div class="show-ph">${phone}</div>` : ''}</div></div>`;
   if (s.overview) h += sec('Overview', '', `<div class="prose"><p>${s.overview}</p></div>`);
   if (s.redline) h += sec('Anatomy and spacing', 'Measured at 2× scale. Every number is a token, so the same spec holds in Figma, on web and on mobile.', `<div class="spec-stage">${redline(s.redline)}</div>`);
   { const b = typeof p.body === 'function' ? p.body() : (p.body || []); h += Array.isArray(b) ? b.join('') : b; }
@@ -361,6 +366,7 @@ function initDynamic(scope) {
   scope.querySelectorAll('input[data-indet]').forEach(i => i.indeterminate = true);
   scope.querySelectorAll('.time .colm').forEach(m => { const s = m.querySelector('.sel'); if (s) m.scrollTop = s.offsetTop - m.offsetTop; });
   scope.querySelectorAll('.fit-pop').forEach(d => { const pn = d.querySelector('.pop-wrap.open>.panel'), st = d.querySelector('.demo-stage'); if (pn) { const w = pn.parentNode; st.style.paddingBottom = Math.max(40, pn.offsetTop + pn.offsetHeight - w.offsetHeight + 40) + 'px'; } });
+  MudraCharts.mount(scope); MudraFields.mount(scope);
   scope.querySelectorAll('[data-chart]').forEach(el => CHARTS[el.dataset.chart] && CHARTS[el.dataset.chart](el));
 }
 

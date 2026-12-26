@@ -1,7 +1,7 @@
 /* Mudra — AI components and AI patterns. Built from the same tokens and parts as the rest of the system. */
 {
 const SPECX = (id, o) => { SPEC[id] = Object.assign(SPEC[id] || {}, { status: 'New', hero: false }, o); };
-const PHA = (content, overlay = '') => `<div class="phone"><div class="notch"></div><div class="scr"><div class="pst"><span>9:41</span><span>${I('Globe', 12)}<i></i></span></div>${content}</div>${overlay}</div>`;
+const PHA = (content, overlay = '') => `<div class="phone"><div class="notch"></div><div class="scr">${PST}${content}</div>${overlay}</div>`;
 const pbar = (title, r = 'MoreHorizontal') => `<div class="pbar"><button class="btn icon ghost sm" aria-label="Back">${I('ArrowLeft01', 20)}</button><h5>${title}</h5><button class="btn icon ghost sm" aria-label="More">${I(r, 20)}</button></div>`;
 const ava = (s = '') => `<span class="ai-ava ${s}">${I('Sparkles', s ? 13 : 16)}</span>`;
 const fav = (t, c) => `<span class="ai-fav" style="background:var(--viz-${c})">${t}</span>`;

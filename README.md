@@ -2,7 +2,7 @@
 
 # Mudra
 
-A design system built for people and for AI: 268 pages of foundations, components and patterns for web and mobile, with 79 animated components to copy, six style packs, and light and dark themes. Live docs: https://aanandkarthikeyan.github.io/mudra-ds/
+A design system built for people and for AI: 269 pages of foundations, components and patterns for web and mobile, with 79 animated components to copy, six style packs, and light and dark themes. Live docs: https://aanandkarthikeyan.github.io/mudra-ds/
 
 ## Use it
 
